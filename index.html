@@ -234,4 +234,401 @@ section.on .pol{animation:drop .8s cubic-bezier(.2,1.3,.4,1) both;animation-dela
 #lb.on{opacity:1;visibility:visible;transition:opacity .4s}
 #lb .pol{
   opacity:1;animation:none;max-width:min(88vw,480px);
-  transform:scale(.8) rotate(-3deg);transition:transform .5s cubic-bezier(.2
+  transform:scale(.8) rotate(-3deg);transition:transform .5s cubic-bezier(.2,1.3,.4,1);cursor:default;
+}
+#lb.on .pol{transform:scale(1) rotate(0)}
+#lb .pol .im{aspect-ratio:auto;max-height:68vh;min-height:220px;width:100%;object-fit:contain;background:#230c1e}
+
+/* extras */
+.shoot{
+  position:fixed;z-index:0;height:2px;width:120px;pointer-events:none;
+  background:linear-gradient(90deg,#fff,transparent);transform:rotate(35deg);animation:sh 1.3s ease-out forwards;
+}
+@keyframes sh{from{opacity:1;transform:translate(0,0) rotate(35deg)}to{opacity:0;transform:translate(320px,230px) rotate(35deg)}}
+.sp{position:fixed;z-index:9;pointer-events:none;font-size:14px;animation:spk .8s ease-out forwards}
+@keyframes spk{to{transform:translateY(24px) scale(.2);opacity:0}}
+.fw{position:fixed;z-index:25;pointer-events:none;font-size:20px;animation:fwk 1.6s ease-out forwards}
+@keyframes fwk{to{transform:translate(var(--x),var(--y));opacity:0}}
+
+/* carta en burbujas */
+.hero{text-align:center;margin-bottom:34px}
+.hero .lat{font-size:3.2rem;animation:lat 1.3s infinite}
+.hero p{margin:0;opacity:.92}
+.baja{margin-top:14px;font-size:.85rem;opacity:.75;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.bub{
+  position:relative;overflow:hidden;
+  background:rgba(28,12,30,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.24);border-radius:24px;padding:26px 20px 18px;margin:0 0 34px;
+  box-shadow:0 14px 36px rgba(0,0,0,.28);opacity:0;transform:translateX(var(--sx)) scale(.94);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.2,1.2,.4,1);
+}
+.bub.l{--sx:-46px;margin-right:16px;border-top-left-radius:6px}
+.bub.r{--sx:46px;margin-left:16px;border-top-right-radius:6px}
+.bub.vis,.quote.vis,.final.vis{opacity:1;transform:none}
+.bub::before{
+  content:attr(data-i);position:absolute;top:10px;width:36px;height:36px;border-radius:50%;
+  background:var(--acc);color:#2a0f26;display:grid;place-items:center;font-size:1.15rem;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);animation:lat 2.2s infinite;
+}
+.bub.l::before{right:14px}.bub.r::before{left:14px}
+.bub p{margin:12px 0 0;font-size:1.06rem}
+.bub p::first-letter{font:italic 700 1.9rem var(--serif);color:var(--gold)}
+mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);color:inherit;padding:0 2px;border-radius:3px}
+.quote{
+  text-align:center;font:italic 700 1.85rem/1.25 var(--serif);color:var(--acc);margin:0 6px 38px;padding:6px 4px;
+  opacity:0;transform:scale(.8);transition:opacity .9s,transform .9s cubic-bezier(.2,1.3,.4,1);text-shadow:0 0 22px var(--acc);
+}
+.quote::before,.quote::after{
+  content:"♥  ♡  ♥";display:block;font:400 .8rem var(--sans);letter-spacing:.4em;color:#ff7eb6;opacity:.85;text-shadow:none;
+}
+.quote::before{margin-bottom:10px}.quote::after{margin-top:10px}
+.final{text-align:center;margin:10px 0 10px;opacity:0;transform:scale(.8);transition:opacity 1s,transform 1s}
+.big2{font-size:4.5rem;animation:lat 1.2s infinite}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+}
+</style>
+</head>
+<body data-t="carta">
+<div class="sky on" data-k="carta"></div>
+<div class="sky" data-k="historia"></div>
+<div class="sky" data-k="fotos"></div>
+<div class="sky" data-k="tiempo"></div>
+<div class="sky" data-k="jueves19"></div>
+<div class="sky" data-k="pregunta"></div>
+
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div id="hearts" aria-hidden="true"></div>
+
+<div id="intro">
+  <button class="sobre" id="abrir" aria-label="Abrir">💌</button>
+  <h2>Para <span class="nombre">Caricia</span></h2>
+  <p>Toca el sobre para abrirlo</p>
+</div>
+
+<nav>
+  <button class="on" data-go="carta">💌 Carta</button>
+  <button data-go="historia">📅 Historia</button>
+  <button data-go="fotos">📸 Fotos</button>
+  <button data-go="tiempo">⏳ Tiempo</button>
+  <button data-go="jueves19">🌹 Jueves 19</button>
+  <button data-go="pregunta">💖 Pregunta</button>
+</nav>
+
+<main>
+  <section id="carta" class="on">
+    <div class="card hero">
+      <div class="lat">💗</div>
+      <h1>Hola, <span class="nombre">Caricia</span></h1>
+      <p>Esto lo escribí para ti.</p>
+      <div class="baja">desliza hacia abajo ↓</div>
+    </div>
+    <div class="bub l" data-i="💗"><p>Quizá se te haga raro leer esto, y más porque lo escribo después de que me contaste tus miedos. Tal vez no creas lo que voy a decir, pero no te prometo nada que no sea verdad: me gustas, y poco a poco me gustas más. Hasta me dan ganas de decirte tantas cosas.</p></div>
+    <div class="quote">Me gustas, y poco a poco me gustas más.</div>
+    <div class="bub r" data-i="🌹"><p>Al principio quería parecer alguien serio pero divertido, aparentar ser más maduro. Al final no tuve que fingir nada: <mark class="hl">solo ser yo y verte ser tú</mark>. Eres tan dulce, tan sensible y tantas cosas más que no acabaría de explicarlas.</p></div>
+    <div class="bub l" data-i="✨"><p>Me preguntaste qué pasaría si con el tiempo me canso, y <mark class="hl">eso no va a pasar</mark>. Esa madrugada en que nos dimos nuestro primer beso no podía creerlo, y aún sigo sin poder creerlo. Eres tan hermosa, y cada vez que nos vemos no sé qué hacer ni cómo esperarte, porque me pones nervioso. Me gusta ese sentimiento que causas en mí, y <mark class="hl">mientras más te conozco, más me gustas</mark>, en todos los sentidos.</p></div>
+    <div class="bub r" data-i="💌"><p>Aunque tal vez sea muy pronto para decirlo, espero poder estar junto a ti. A veces soy lento o me trabo, ya te diste cuenta. Lo que más quiero ahora es disfrutar y recordar los momentos que tenemos. Quiero estar ahí, pero sin que te sientas presionada: libre, y poder ser esa persona que eliges siempre, porque <mark class="hl">yo siempre te elegiré</mark>.</p></div>
+    <div class="quote">Siempre te elegiré.</div>
+    <div class="bub l" data-i="🦋"><p>Me preguntaste por qué me gustas. Es algo instantáneo, que pasa como el aire que está ahí, como el agua que fluye; se siente en la piel y en el estómago, surge y no desaparece.</p></div>
+    <div class="quote">Como el aire, como el agua: surge y no desaparece.</div>
+    <div class="bub r" data-i="💫"><p>No sé si me creas, pero me estaba rindiendo de encontrar a alguien. Creía que ya había terminado para mí. Sé que no soy alguien especial, ni el más atractivo, ni tengo una vida perfecta, ni sé usar bien las palabras. <mark class="hl">Pero contigo siento que puedo dar algo real</mark>. No solo quiero estar en los momentos felices: quiero estar en los malos también, en todos, si me lo permites.</p></div>
+    <div class="bub l" data-i="🌷"><p>A veces pienso que me hubiera gustado conocerte antes, pero a la vez creo que antes lo habría arruinado. Me gustó coincidir contigo ahora, y siento que todos estos años por fin valieron la pena.</p></div>
+    <div class="bub r" data-i="💞"><p><mark class="hl">Quiero estar contigo de verdad</mark>. No un día, no una semana, no un mes, no un año: sin pensar en el mañana. No quiero ser alguien más en tu vida; quiero ser ese hombre que te abraza cuando lo necesitas, e incluso cuando no, y que te recuerda cada vez que <mark class="hl">eres hermosa</mark>, no solo por fuera sino por dentro. Que me muestres cada parte de ti, no solo lo mejor sino también lo que tú consideres malo, y que sepas que todo de ti me va a encantar. Vivir todo tipo de experiencias, desde las más tranquilas hasta las más locas. Que no te alejes de nadie, que tengas tus amigos, porque me gusta igual cuando me cuentas tus historias. Que seas libre, pero que siempre me elijas, así como <mark class="hl">yo siempre te elegiré</mark>.</p></div>
+    <div class="quote">Quiero estar contigo de verdad.</div>
+    <div class="bub l" data-i="🌙"><p>No recuerdo la primera vez que entraste a mi trabajo, te mentiría si dijera que sí. Pero en algún punto te volviste la razón de esperar a que entres y de alegrarme las noches. No olvidaré la primera vez que salimos, ese martes, ni mucho menos ese primer beso que nos dimos.</p></div>
+    <div class="bub r" data-i="💖"><p>Hoy, aunque haya un millón de personas en el mundo, <mark class="hl">solo quiero ver tu sonrisa</mark>, charlar y hablar de lo que sea. Y la verdad, quiero ir caminando por la calle y que digan: «wow, ¿cómo es que un chico como él sale con una chica como ella?». En la vida todo es un riesgo, y como dicen, el que no se arriesga puede perder, y no quiero perder la oportunidad de estar contigo. Apuesto por ti, y créeme: <mark class="hl">estoy dispuesto a quedarme acá para ti</mark>.</p></div>
+    <div class="quote">Apuesto por ti.</div>
+    <div class="final"><div class="big2">💞</div><div class="firma">— Erick</div></div>
+  </section>
+
+  <section id="historia"><div class="card">
+    <h1>Nuestra historia</h1>
+    <div class="tl">
+      <div class="ev" data-e="🍕"><b>29/09</b><span>Pizza. Nuestra primera salida.</span></div>
+      <div class="ev" data-e="🔥"><b>04/10</b><span>Planchita</span></div>
+      <div class="ev" data-e="🐥"><b>07/10</b><span>Pollito</span></div>
+      <div class="ev" data-e="☕"><b>28/10</b><span>Café</span></div>
+      <div class="ev" data-e="🧖"><b>31/10</b><span>Sauna</span></div>
+      <div class="ev" data-e="🎬"><b>02/11</b><span>Cine</span></div>
+      <div class="ev beso" data-e="💋"><b>03/11</b><span>Nuestro primer beso, en la madrugada</span></div>
+      <div class="ev prox" data-e="🌟"><b>Jueves 19</b><span>¿El siguiente capítulo? Mira la pestaña Jueves 19.</span></div>
+    </div>
+  </div></section>
+
+  <section id="fotos"><div class="card">
+    <h1>Nuestros momentos</h1>
+    <p>Toca una foto para verla grande.</p>
+    <div class="gal" id="gal"></div>
+  </div></section>
+
+  <section id="tiempo"><div class="card">
+    <h1>Desde nuestra primera salida</h1>
+    <p>Cada segundo desde esa pizza del 29 de septiembre:</p>
+    <div class="grid">
+      <div class="n"><b id="d">0</b><span>días</span></div>
+      <div class="n"><b id="h">0</b><span>horas</span></div>
+      <div class="n"><b id="m">0</b><span>minutos</span></div>
+      <div class="n"><b id="s">0</b><span>segundos</span></div>
+    </div>
+  </div></section>
+
+  <section id="jueves19"><div class="card">
+    <div class="q">
+      <div class="fecha">Jueves 19</div>
+      <div class="cuenta" id="faltan"></div>
+      <h1>¿Salimos juntos este jueves 19?</h1>
+      <p>Un plan bonito, tranquilo y solo tú y yo. Tú eliges qué hacer y yo me encargo de que sea un momento inolvidable.</p>
+      <div class="acciones">
+        <button class="btn si">Sí, vamos 🌹</button>
+        <button class="btn no">Lo pienso</button>
+      </div>
+    </div>
+    <div class="ok">
+      <div class="big">🌹</div>
+      <h1>¡Quedamos para el jueves 19!</h1>
+      <p>Escríbeme para coordinar la hora y el plan.</p>
+    </div>
+  </div></section>
+
+  <section id="pregunta"><div class="card">
+    <div class="q">
+      <h1>¿Me das una oportunidad?</h1>
+      <p>Piénsalo con calma… o no tanto.</p>
+      <div class="acciones">
+        <button class="btn si">Sí 💖</button>
+        <button class="btn no">No</button>
+      </div>
+    </div>
+    <div class="ok">
+      <div class="big">💖</div>
+      <h1>Me hiciste el día</h1>
+      <p>Gracias por elegirme. Yo te elegiré siempre.</p>
+    </div>
+  </div></section>
+</main>
+
+<div id="lb" onclick="this.classList.remove('on')"></div>
+
+<script>
+/* ====== EDITA AQUÍ ====== */
+const NOMBRE = "Caricia";
+const FECHA  = "2026-09-29T00:00:00"; // primera salida (pizza)
+
+// Calcula automáticamente el próximo día 19 (o usa una fecha fija si prefieres, ej. "2026-12-19T16:00:00")
+function getProximoDia19(){
+  const ahora = new Date();
+  let anio = ahora.getFullYear();
+  let mes = ahora.getMonth();
+  let candidato = new Date(anio, mes, 19, 16, 0, 0);
+  if (candidato <= ahora) {
+    mes += 1;
+    candidato = new Date(anio, mes, 19, 16, 0, 0);
+  }
+  return candidato;
+}
+const FECHA_JUEVES_19 = getProximoDia19();
+
+// Imágenes reales de Unsplash relacionadas con cada momento
+const FOTOS = [
+  ["https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80","Nuestra primera pizza 🍕"],
+  ["https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80","Planchita 🔥"],
+  ["https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=900&q=80","Pollito 🐥"],
+  ["https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80","Un café ☕"],
+  ["https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80","Sauna 🧖"],
+  ["https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80","Cine 🎬"],
+  ["https://images.unsplash.com/photo-1516589091380-5d8e87df9c99?auto=format&fit=crop&w=900&q=80","Nuestro primer beso 💋"],
+  ["https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80","Tú y yo 💖"]
+];
+/* ======================== */
+
+document.querySelectorAll('.nombre').forEach(e=>e.textContent=NOMBRE);
+
+const btns=[...document.querySelectorAll('nav button')];
+btns.forEach(b=>b.onclick=()=>{
+  const id=b.dataset.go;
+  btns.forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.body.dataset.t=id;
+  document.querySelectorAll('.sky').forEach(k=>k.classList.toggle('on',k.dataset.k===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  burst(8);
+  if(id==='carta')setTimeout(armCarta,500);
+});
+
+const ini=new Date(FECHA).getTime();
+function tick(){
+  const t=Math.max(0,Date.now()-ini)/1000;
+  d.textContent=Math.floor(t/86400);
+  h.textContent=Math.floor(t%86400/3600);
+  m.textContent=Math.floor(t%3600/60);
+  s.textContent=Math.floor(t%60);
+
+  const diffMs = FECHA_JUEVES_19.getTime() - Date.now();
+  const f = Math.ceil(diffMs / 864e5);
+  faltan.textContent = f > 1
+    ? `Faltan ${f} días (${FECHA_JUEVES_19.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})})`
+    : f === 1 ? 'Es mañana' : f === 0 ? 'Es hoy' : 'Pronto nos vemos';
+}
+tick();setInterval(tick,1000);
+
+// Botón "No" que se escapa sin salirse del contenedor
+document.querySelectorAll('#pregunta .card,#jueves19 .card').forEach(card=>{
+  const no=card.querySelector('.no'),box=no.parentElement;
+  function huir(e){
+    e.preventDefault();
+    const maxX = Math.max(40, (box.clientWidth - no.offsetWidth) * 0.42);
+    const maxY = 48;
+    const x = (Math.random()*2 - 1) * maxX;
+    const y = (Math.random()*2 - 1) * maxY;
+    no.style.transition='transform .28s ease';
+    no.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;
+  }
+  no.addEventListener('mouseenter',huir);
+  no.addEventListener('touchstart',huir,{passive:false});
+  no.addEventListener('click',huir);
+  card.querySelector('.si').onclick=()=>{
+    card.querySelector('.q').style.display='none';
+    card.querySelector('.ok').style.display='block';
+    burst(40);
+  };
+});
+
+function burst(n){
+  const box=document.getElementById('hearts');
+  for(let i=0;i<n;i++){
+    const e=document.createElement('div');
+    e.className='h';
+    e.textContent=['💖','💗','🌸','✨','💕'][Math.floor(Math.random()*5)];
+    e.style.left=Math.random()*100+'%';
+    e.style.fontSize=14+Math.random()*22+'px';
+    e.style.animationDuration=4+Math.random()*4+'s';
+    e.style.animationDelay=Math.random()*.8+'s';
+    box.appendChild(e);
+    setTimeout(()=>e.remove(),9000);
+  }
+}
+
+// Estrellas
+for(let i=0;i<45;i++){
+  const e=document.createElement('div');e.className='star';
+  e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';
+  e.style.animationDelay=Math.random()*3+'s';e.style.animationDuration=2+Math.random()*3+'s';
+  document.body.appendChild(e);
+}
+
+// Pétalos que caen
+function petal(){
+  const e=document.createElement('div');e.className='petal';
+  e.textContent=['🌸','🌹','💮'][Math.floor(Math.random()*3)];
+  e.style.left=Math.random()*100+'%';e.style.fontSize=12+Math.random()*14+'px';
+  e.style.setProperty('--dx',(Math.random()*160-80)+'px');
+  e.style.setProperty('--r',(Math.random()*540-270)+'deg');
+  e.style.animationDuration=7+Math.random()*6+'s';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),14000);
+}
+setInterval(petal,1400);
+
+// Corazón donde toques
+addEventListener('pointerdown',ev=>{
+  const e=document.createElement('div');e.className='tap';e.textContent='💗';
+  e.style.left=ev.clientX-11+'px';e.style.top=ev.clientY-11+'px';
+  e.style.setProperty('--dx',(Math.random()*60-30)+'px');
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),1200);
+});
+
+// Sobre de bienvenida y revelación al deslizar
+const intro=document.getElementById('intro');
+const rv=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting&&intro.classList.contains('out')&&document.getElementById('carta').classList.contains('on')&&!e.target.classList.contains('vis')){
+    e.target.classList.add('vis');
+    const r=e.target.getBoundingClientRect();
+    for(let i=0;i<5;i++){
+      const h=document.createElement('div');h.className='tap';h.textContent=['💗','💕','✨'][i%3];
+      h.style.left=r.left+r.width*Math.random()+'px';
+      h.style.top=Math.min(r.top+r.height/2,innerHeight-40)+'px';
+      h.style.setProperty('--dx',(Math.random()*80-40)+'px');
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),1200);
+    }
+  }
+}),{threshold:.2});
+
+function armCarta(){
+  document.querySelectorAll('#carta .bub,#carta .quote,#carta .final').forEach(e=>{
+    e.classList.remove('vis');rv.unobserve(e);rv.observe(e);
+  });
+}
+document.getElementById('abrir').onclick=()=>{
+  intro.classList.add('out');burst(35);setTimeout(armCarta,450);
+};
+
+// Galería de polaroids + visor
+const gal=document.getElementById('gal'),lb=document.getElementById('lb');
+function polaroid(src,cap){
+  const d=document.createElement('div');d.className='pol';
+  const im=document.createElement('img');im.className='im';im.src=src;im.alt=cap;im.loading='lazy';
+  im.onerror=()=>{
+    const f=document.createElement('div');f.className='im';f.textContent='💗';im.replaceWith(f);
+  };
+  const c=document.createElement('span');c.textContent=cap;
+  d.append(im,c);
+  return d;
+}
+
+FOTOS.forEach(([src,cap],i)=>{
+  const d=polaroid(src,cap);
+  d.style.setProperty('--r',(Math.random()*8-4).toFixed(1)+'deg');
+  d.style.setProperty('--d',(.25+i*.14)+'s');
+  d.onclick=()=>{
+    lb.innerHTML='';
+    const g=polaroid(src,cap);g.onclick=e=>e.stopPropagation();
+    lb.appendChild(g);
+    requestAnimationFrame(()=>lb.classList.add('on'));
+    burst(6);
+  };
+  gal.appendChild(d);
+});
+
+// Estrellas fugaces
+setInterval(()=>{
+  const e=document.createElement('div');e.className='shoot';
+  e.style.left=Math.random()*60+'%';e.style.top=Math.random()*40+'%';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),1400);
+},5000);
+
+// Rastro de destellos al deslizar
+let lastSp=0;
+addEventListener('pointermove',ev=>{
+  const n=Date.now();if(n-lastSp<75)return;lastSp=n;
+  const e=document.createElement('div');e.className='sp';e.textContent='✨';
+  e.style.left=ev.clientX+'px';e.style.top=ev.clientY+'px';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),850);
+});
+
+// Fuegos artificiales al decir que sí
+function fireworks(){
+  for(let k=0;k<4;k++)setTimeout(()=>{
+    const cx=innerWidth*(.2+Math.random()*.6),cy=innerHeight*(.2+Math.random()*.4);
+    for(let i=0;i<22;i++){
+      const e=document.createElement('div');e.className='fw';
+      e.textContent=['💖','✨','🌟','💗'][i%4];
+      e.style.left=cx+'px';e.style.top=cy+'px';
+      const a=i/22*Math.PI*2,r=90+Math.random()*60;
+      e.style.setProperty('--x',Math.cos(a)*r+'px');
+      e.style.setProperty('--y',Math.sin(a)*r+'px');
+      document.body.appendChild(e);
+      setTimeout(()=>e.remove(),1700);
+    }
+  },k*500);
+}
+document.querySelectorAll('.si').forEach(b=>b.addEventListener('click',fireworks));
+burst(10);
+</script>
+</body>
+</html>
