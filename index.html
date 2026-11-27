@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Para ti 💌</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg1:#3b1233;--bg2:#7a2a55;--acc:#ffc2d4;--gold:#ffd98e;--ink:#fff4f7;
-  --bg-img:url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1400&q=75");
+  --bg-img:url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80");
   --serif:'Cormorant Garamond',Georgia,serif;
   --sans:'Quicksand',system-ui,sans-serif;
   --yes-scale:1;
@@ -19,13 +19,13 @@ body{
   background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;
   transition:background 1s ease;
   display:flex;flex-direction:column;align-items:center;
-  padding:max(20px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));
+  padding:max(20px,env(safe-area-inset-top)) 16px max(48px,env(safe-area-inset-bottom));
   overflow-x:hidden;
 }
 
 body[data-t="carta"]{
-  --bg1:#3b1233;--bg2:#7a2a55;--acc:#ffc2d4;
-  --bg-img:url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1400&q=75");
+  --bg1:#241438;--bg2:#6d315c;--acc:#ffd1e3;
+  --bg-img:url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80");
 }
 body[data-t="historia"]{
   --bg1:#10203f;--bg2:#4a3a8c;--acc:#c9c2ff;
@@ -43,9 +43,9 @@ body[data-t="tiempo"]{
   --bg1:#4a1d1d;--bg2:#b5543a;--acc:#ffd0a8;
   --bg-img:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=75");
 }
-body[data-t="jueves19"]{
-  --bg1:#4a2a0d;--bg2:#c0762c;--acc:#ffe2a8;
-  --bg-img:url("https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1400&q=75");
+body[data-t="sabado19"]{
+  --bg1:#213d25;--bg2:#7b6b28;--acc:#ffe699;
+  --bg-img:url("https://images.unsplash.com/photo-1526401485004-46910ecc8e51?auto=format&fit=crop&w=1400&q=80");
 }
 body[data-t="pregunta"]{
   --bg1:#1d3b36;--bg2:#2f7a6a;--acc:#b8f5df;
@@ -58,13 +58,13 @@ body[data-t="pregunta"]{
 }
 .sky::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(160deg,color-mix(in srgb,var(--bg1) 74%,transparent),color-mix(in srgb,var(--bg2) 78%,transparent));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--bg1) 70%,transparent),color-mix(in srgb,var(--bg2) 74%,transparent));
   backdrop-filter:blur(2px);
 }
 .sky.on{opacity:1}
 .sky[data-k="carta"]{
-  background-image:radial-gradient(circle at 20% 15%,rgba(255,126,182,.35),transparent 55%),
-    url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1400&q=75");
+  background-image:radial-gradient(circle at 25% 15%,rgba(255,190,220,.38),transparent 55%),
+    url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80");
 }
 .sky[data-k="historia"]{
   background-image:radial-gradient(circle at 80% 10%,rgba(167,139,250,.35),transparent 55%),
@@ -82,16 +82,16 @@ body[data-t="pregunta"]{
   background-image:radial-gradient(circle at 50% 100%,rgba(255,178,122,.35),transparent 60%),
     url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=75");
 }
-.sky[data-k="jueves19"]{
-  background-image:radial-gradient(circle at 70% 20%,rgba(255,211,122,.35),transparent 55%),
-    url("https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1400&q=75");
+.sky[data-k="sabado19"]{
+  background-image:radial-gradient(circle at 70% 20%,rgba(255,225,130,.38),transparent 55%),
+    url("https://images.unsplash.com/photo-1526401485004-46910ecc8e51?auto=format&fit=crop&w=1400&q=80");
 }
 .sky[data-k="pregunta"]{
   background-image:radial-gradient(circle at 15% 85%,rgba(89,209,176,.35),transparent 55%),
     url("https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1400&q=75");
 }
 
-.orb{position:fixed;border-radius:50%;filter:blur(44px);opacity:.32;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.orb{position:fixed;border-radius:50%;filter:blur(44px);opacity:.3;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
 .o1{width:260px;height:260px;background:#ff7eb6;left:-60px;top:12%}
 .o2{width:300px;height:300px;background:#ffd98e;right:-90px;top:50%;animation-duration:18s}
 .o3{width:220px;height:220px;background:#b58cff;left:30%;bottom:-70px;animation-duration:16s}
@@ -101,19 +101,19 @@ body[data-t="pregunta"]{
 .h{position:absolute;bottom:-40px;opacity:0;animation:up linear forwards}
 @keyframes up{10%{opacity:.78}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 
-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 20px;position:relative;z-index:12}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 22px;position:relative;z-index:12}
 nav button{
   font:600 .88rem var(--sans);color:var(--ink);cursor:pointer;
-  background:rgba(20,10,25,.42);backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;transition:.35s;
+  background:rgba(18,10,24,.46);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.28);padding:9px 14px;border-radius:999px;transition:.35s;
 }
 nav button:hover{background:rgba(255,255,255,.22)}
 nav button.on{
-  background:var(--acc);color:#2a0f26;border-color:var(--acc);
-  transform:scale(1.06);box-shadow:0 6px 24px rgba(0,0,0,.35);animation:lat 2.4s infinite;
+  background:var(--acc);color:#261224;border-color:var(--acc);
+  transform:scale(1.06);box-shadow:0 6px 24px rgba(0,0,0,.38);animation:lat 2.4s infinite;
 }
 
-main{width:100%;max-width:620px;position:relative;z-index:2}
+main{width:100%;max-width:650px;position:relative;z-index:2}
 section{
   position:absolute;inset:0 0 auto 0;opacity:0;visibility:hidden;
   transform:translateY(24px) scale(.97);filter:blur(6px);
@@ -128,19 +128,19 @@ section#carta.on.opening{
   animation:cartaAbrir 1.05s cubic-bezier(.16,1,.3,1) both;
 }
 @keyframes cartaAbrir{
-  0%{opacity:0;transform:scale(.82) rotateX(18deg);filter:blur(10px)}
+  0%{opacity:0;transform:scale(.84) rotateX(16deg);filter:blur(10px)}
   60%{opacity:1;transform:scale(1.02) rotateX(0deg);filter:blur(0)}
   100%{opacity:1;transform:scale(1) rotateX(0deg);filter:blur(0)}
 }
 
 .card{
   position:relative;overflow:hidden;
-  background:rgba(25,12,28,.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.24);border-radius:26px;padding:28px 22px;
-  box-shadow:0 20px 50px rgba(0,0,0,.32);animation:halo 4s ease-in-out infinite;
+  background:rgba(22,12,26,.52);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:30px 24px;
+  box-shadow:0 22px 54px rgba(0,0,0,.35);animation:halo 4s ease-in-out infinite;
 }
 .card::before{
-  content:"";position:absolute;inset:0;z-index:0;opacity:.16;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:0;opacity:.18;pointer-events:none;
   background:var(--bg-img) center/cover no-repeat;
 }
 .card > *{position:relative;z-index:1}
@@ -152,33 +152,41 @@ section.full-stage.on{
   overflow:hidden;
 }
 section.full-stage .card{
-  width:min(94vw,660px);min-height:min(80dvh,660px);
+  width:min(94vw,660px);min-height:min(82dvh,680px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  padding:34px 24px;border-radius:32px;
-  background:rgba(20,10,24,.55);
-  box-shadow:0 28px 80px rgba(0,0,0,.48),0 0 60px color-mix(in srgb,var(--acc) 32%,transparent);
+  padding:32px 24px;border-radius:32px;
+  background:rgba(18,12,24,.58);
+  box-shadow:0 28px 80px rgba(0,0,0,.5),0 0 60px color-mix(in srgb,var(--acc) 32%,transparent);
 }
 section.full-stage h1{
-  font-size:clamp(2.4rem,6vw,3.3rem);
-  margin-bottom:16px;
+  font-size:clamp(2.3rem,5.8vw,3.2rem);
+  margin-bottom:14px;
 }
 section.full-stage p{
-  font-size:clamp(1.06rem,2.6vw,1.22rem);
-  max-width:460px;
+  font-size:clamp(1.02rem,2.5vw,1.18rem);
+  max-width:480px;
 }
 .stage-badge{
   display:inline-flex;align-items:center;gap:8px;
-  padding:7px 16px;border-radius:999px;margin-bottom:14px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
-  font:700 .86rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);
+  padding:7px 16px;border-radius:999px;margin-bottom:12px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);
+  font:700 .84rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);
 }
 .stage-emoji{
-  font-size:3.6rem;margin-bottom:10px;animation:floatHeart 2.4s ease-in-out infinite;
+  font-size:3.5rem;margin-bottom:8px;animation:floatHeart 2.4s ease-in-out infinite;
 }
 @keyframes floatHeart{50%{transform:translateY(-8px) scale(1.08)}}
 .pista-no{
-  min-height:30px;margin-top:12px;font:italic 700 1.22rem var(--serif);
+  min-height:28px;margin-top:10px;font:italic 700 1.2rem var(--serif);
   color:var(--gold);opacity:.98;transition:transform .25s;
+}
+
+.picnic-pill-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 14px;
+}
+.picnic-pill{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+  padding:6px 13px;border-radius:999px;font-size:.88rem;font-weight:600;color:#fff8e6;
 }
 
 h1{
@@ -223,7 +231,7 @@ section.on .ev:nth-child(9){transition-delay:1.34s}
 .ev.beso{background:rgba(255,255,255,.16);border-radius:16px;padding:12px;margin-left:-6px;animation:lat 2s infinite}
 .ev.beso b{font-size:1.4rem}
 .ev.prox b{color:var(--acc)}
-.ev.prox{opacity:.9}
+.ev.prox{opacity:.95}
 @keyframes lat{50%{transform:scale(1.03)}}
 
 .razones-top{display:flex;justify-content:center;margin:10px 0 18px}
@@ -250,15 +258,15 @@ section.on .ev:nth-child(9){transition-delay:1.34s}
 
 .acciones{
   display:flex;gap:18px;justify-content:center;align-items:center;
-  min-height:120px;position:relative;margin-top:18px;flex-wrap:wrap;width:100%;
+  min-height:110px;position:relative;margin-top:14px;flex-wrap:wrap;width:100%;
 }
 .btn{
-  font:700 1.08rem var(--sans);border:0;border-radius:999px;padding:15px 30px;
+  font:700 1.06rem var(--sans);border:0;border-radius:999px;padding:15px 30px;
   cursor:pointer;transition:transform .28s cubic-bezier(.2,1.35,.4,1),box-shadow .25s,background .25s;
 }
 .si{
   position:relative;z-index:12;
-  background:var(--acc);color:#2a1a08;
+  background:var(--acc);color:#261a08;
   box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 24px color-mix(in srgb,var(--acc) 55%,transparent);
   transform:scale(var(--yes-scale));
   animation:pulseYes 2s infinite;
@@ -282,14 +290,14 @@ section.on .ev:nth-child(9){transition-delay:1.34s}
 }
 .ok{display:none;text-align:center;animation:zoomOk .7s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes zoomOk{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:none}}
-.ok .big{font-size:5rem;animation:lat 1s infinite;margin-bottom:8px}
+.ok .big{font-size:4.6rem;animation:lat 1s infinite;margin-bottom:6px}
 .ok-chip{
-  display:inline-block;margin-top:14px;padding:10px 20px;border-radius:999px;
+  display:inline-block;margin-top:12px;padding:10px 20px;border-radius:999px;
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
   font:600 .95rem var(--sans);color:var(--gold);
 }
-.fecha{font:italic 700 1.65rem var(--serif);color:var(--gold);text-align:center;margin-bottom:4px}
-.cuenta{text-align:center;font-size:.98rem;margin-bottom:12px;color:var(--acc)}
+.fecha{font:italic 700 1.7rem var(--serif);color:var(--gold);text-align:center;margin-bottom:4px}
+.cuenta{text-align:center;font-size:.96rem;margin-bottom:10px;color:var(--acc)}
 
 .star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;z-index:0;pointer-events:none;animation:tw 3s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.1}50%{opacity:1;box-shadow:0 0 8px #fff}}
@@ -315,28 +323,57 @@ section.on .ev:nth-child(9){transition-delay:1.34s}
 
 #intro{
   position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:28px;
-  background:linear-gradient(160deg,rgba(42,12,38,.84),rgba(138,47,94,.84)),
-    url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1400&q=75") center/cover no-repeat;
+  text-align:center;padding:24px;
+  background:linear-gradient(180deg,rgba(18,12,28,.55) 0%,rgba(44,18,46,.72) 60%,rgba(22,10,24,.88) 100%),
+    url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85") center/cover no-repeat;
   transition:opacity .95s ease,transform .95s cubic-bezier(.2,1.2,.4,1),filter .95s ease,visibility 0s .95s;
 }
 #intro.out{
-  opacity:0;transform:scale(1.24);filter:blur(10px);
+  opacity:0;transform:scale(1.18);filter:blur(10px);
   visibility:hidden;pointer-events:none;
 }
-#intro .sobre{
-  font-size:clamp(6.8rem,18vw,9rem);line-height:1;
-  animation:lat 1.5s infinite;cursor:pointer;background:none;border:0;
-  filter:drop-shadow(0 16px 36px rgba(0,0,0,.45));
-  transition:transform .35s;
+.intro-landscape-box{
+  position:relative;max-width:440px;width:100%;
+  padding:34px 24px 30px;border-radius:32px;
+  background:rgba(24,14,32,.48);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3);
 }
-#intro .sobre:hover{transform:scale(1.12)}
+.intro-scenery-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:999px;margin-bottom:16px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);
+  font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);
+}
+.envelope-wrap{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:134px;height:134px;border-radius:50%;margin:4px auto 12px;
+  background:radial-gradient(circle,rgba(255,217,142,.35),rgba(255,126,182,.15) 68%,transparent 72%);
+  cursor:pointer;border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 16px 38px rgba(0,0,0,.4);
+  transition:transform .35s cubic-bezier(.2,1.35,.4,1);
+}
+.envelope-wrap:hover{transform:scale(1.08)}
+#intro .sobre{
+  font-size:4.6rem;line-height:1;
+  animation:lat 1.6s infinite;cursor:pointer;background:none;border:0;
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,.45));
+}
 #intro h2{
-  font:italic 700 clamp(3rem,8vw,4.2rem)/1.05 var(--serif);
-  color:var(--acc);margin:14px 0 8px;
+  font:italic 700 clamp(2.7rem,7vw,3.6rem)/1.05 var(--serif);
+  color:var(--acc);margin:8px 0 8px;
   text-shadow:0 0 28px rgba(255,194,212,.55);
 }
-#intro p{font-size:1.15rem;opacity:.94}
+#intro p{font-size:1.05rem;opacity:.94;margin-bottom:18px}
+.btn-abrir-carta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:999px;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--acc),var(--gold));color:#2a1224;
+  font:700 1rem var(--sans);box-shadow:0 12px 28px rgba(0,0,0,.4);
+  transition:transform .25s,box-shadow .25s;
+}
+.btn-abrir-carta:hover{transform:translateY(-2px) scale(1.04)}
 
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px;margin-top:10px}
 .pol{
@@ -380,38 +417,145 @@ section.on .pol{animation:drop .8s cubic-bezier(.2,1.3,.4,1) both;animation-dela
 .fw{position:fixed;z-index:25;pointer-events:none;font-size:22px;animation:fwk 1.6s ease-out forwards}
 @keyframes fwk{to{transform:translate(var(--x),var(--y));opacity:0}}
 
-.hero{
-  text-align:center;margin-bottom:36px;padding:38px 24px;border-radius:30px;
+.letter-cover{
+  position:relative;overflow:hidden;border-radius:30px;margin-bottom:28px;
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  background:rgba(24,14,34,.55);
 }
-.hero .lat{font-size:4.2rem;animation:lat 1.3s infinite;margin-bottom:6px}
-.hero h1{font-size:clamp(2.8rem,7.5vw,3.8rem)}
-.hero p{margin:0;opacity:.94;font-size:1.12rem}
-.sub-frase{font:italic 500 1.38rem/1.4 var(--serif);color:var(--gold);margin-top:10px!important}
-.baja{margin-top:16px;font-size:.9rem;opacity:.78;animation:bob 1.6s ease-in-out infinite}
+.letter-banner{
+  position:relative;height:230px;width:100%;
+  background:url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85") center/cover no-repeat;
+}
+.letter-banner::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,10,30,.12) 0%,rgba(24,14,34,.95) 100%);
+}
+.letter-seal{
+  position:relative;z-index:2;
+  width:78px;height:78px;margin:-42px auto 10px;border-radius:50%;
+  background:linear-gradient(135deg,#ff8fb8,#ffd98e);
+  color:#2a1024;display:grid;place-items:center;font-size:2.3rem;
+  box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.14);
+  animation:lat 1.8s infinite;
+}
+.letter-cover-body{
+  position:relative;z-index:2;
+  padding:0 24px 30px;text-align:center;
+}
+.letter-meta{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;
+  font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;
+}
+.letter-cover-body h1{font-size:clamp(2.6rem,7vw,3.6rem);margin-bottom:10px}
+.sub-frase{font:italic 600 1.38rem/1.4 var(--serif);color:var(--gold);margin-top:8px!important}
+.baja{margin-top:16px;font-size:.9rem;opacity:.82;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 
+.music-card{
+  position:relative;overflow:hidden;
+  margin:0 0 28px;border-radius:26px;padding:20px;
+  background:linear-gradient(145deg,rgba(32,16,44,.78),rgba(68,24,58,.72));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 20px 46px rgba(0,0,0,.4),0 0 32px rgba(255,140,190,.18);
+}
+.music-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;
+}
+.music-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
+  font-size:.82rem;font-weight:700;color:var(--gold);letter-spacing:.05em;text-transform:uppercase;
+}
+.eq-bars{display:inline-flex;align-items:flex-end;gap:3px;height:14px}
+.eq-bars span{
+  width:3px;background:var(--acc);border-radius:2px;
+  animation:eq 1s ease-in-out infinite alternate;
+}
+.eq-bars span:nth-child(2){animation-delay:.25s;height:12px}
+.eq-bars span:nth-child(3){animation-delay:.5s;height:8px}
+@keyframes eq{from{height:4px}to{height:14px}}
+.music-title{
+  font:italic 700 1.55rem/1.2 var(--serif);color:var(--acc);margin-bottom:4px;
+}
+.music-desc{
+  font-size:.95rem;opacity:.9;margin-bottom:14px;
+}
+.yt-stage{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:0 14px 32px rgba(0,0,0,.45);
+  background:#120816;
+}
+.yt-poster{
+  position:relative;width:100%;height:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.yt-poster img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s ease,filter .4s ease;
+}
+.yt-poster:hover img{transform:scale(1.05);filter:brightness(1.06)}
+.yt-poster::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,8,20,.15),rgba(15,8,20,.65));
+}
+.yt-play-btn{
+  position:absolute;z-index:2;
+  display:flex;align-items:center;gap:10px;
+  padding:14px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.45);
+  background:rgba(28,12,32,.78);backdrop-filter:blur(10px);
+  color:#fff;font:700 1rem var(--sans);
+  box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 28px rgba(255,126,182,.45);
+  transition:transform .25s,background .25s;
+}
+.yt-poster:hover .yt-play-btn{transform:scale(1.07);background:rgba(255,105,165,.9);color:#220b1c}
+.yt-stage iframe{
+  width:100%;height:100%;border:0;display:block;
+}
+.yt-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap;
+}
+.yt-note{font:italic 600 1.05rem var(--serif);color:var(--gold)}
+.yt-ext-link{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 15px;border-radius:999px;text-decoration:none;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  color:var(--ink);font-size:.86rem;font-weight:700;transition:.25s;
+}
+.yt-ext-link:hover{background:var(--acc);color:#261024}
+
+.paper-sheet{
+  position:relative;
+  background:linear-gradient(180deg,rgba(32,16,38,.62),rgba(24,12,30,.68));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:30px;padding:24px 18px 28px;
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
 .bub{
   position:relative;overflow:hidden;
-  background:rgba(28,12,30,.54);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.24);border-radius:24px;padding:28px 22px 20px;margin:0 0 22px;
-  box-shadow:0 14px 36px rgba(0,0,0,.28);opacity:0;transform:translateX(var(--sx)) scale(.94);
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:26px 20px 18px;margin:0 0 20px;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);opacity:0;transform:translateX(var(--sx)) scale(.95);
   transition:opacity .9s ease,transform .9s cubic-bezier(.2,1.2,.4,1);
 }
-.bub.l{--sx:-46px;margin-right:16px;border-top-left-radius:6px}
-.bub.r{--sx:46px;margin-left:16px;border-top-right-radius:6px}
+.bub.l{--sx:-38px;margin-right:10px;border-top-left-radius:6px}
+.bub.r{--sx:38px;margin-left:10px;border-top-right-radius:6px}
 .bub.vis,.quote.vis,.final.vis,.frase-img.vis{opacity:1;transform:none}
 .bub::before{
-  content:attr(data-i);position:absolute;top:10px;width:36px;height:36px;border-radius:50%;
-  background:var(--acc);color:#2a0f26;display:grid;place-items:center;font-size:1.15rem;
+  content:attr(data-i);position:absolute;top:10px;width:34px;height:34px;border-radius:50%;
+  background:var(--acc);color:#2a0f26;display:grid;place-items:center;font-size:1.1rem;
   box-shadow:0 6px 16px rgba(0,0,0,.35);animation:lat 2.2s infinite;
 }
 .bub.l::before{right:14px}.bub.r::before{left:14px}
-.bub p{margin:12px 0 0;font-size:1.08rem}
+.bub p{margin:10px 0 0;font-size:1.06rem}
 .bub p::first-letter{font:italic 700 1.95rem var(--serif);color:var(--gold)}
 mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);color:inherit;padding:0 2px;border-radius:3px}
 
 .quote{
-  text-align:center;font:italic 700 1.95rem/1.25 var(--serif);color:var(--acc);margin:14px 6px 18px;padding:6px 4px;
+  text-align:center;font:italic 700 1.9rem/1.25 var(--serif);color:var(--acc);margin:14px 6px 18px;padding:6px 4px;
   opacity:0;transform:scale(.82);transition:opacity .9s,transform .9s cubic-bezier(.2,1.3,.4,1);text-shadow:0 0 22px var(--acc);
 }
 .quote::before,.quote::after{
@@ -420,8 +564,8 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
 .quote::before{margin-bottom:10px}.quote::after{margin-top:10px}
 
 .frase-img{
-  margin:0 auto 36px;max-width:440px;
-  background:rgba(255,248,242,.95);color:#4a2038;padding:10px 10px 14px;border-radius:14px;
+  margin:0 auto 30px;max-width:440px;
+  background:rgba(255,248,242,.95);color:#4a2038;padding:10px 10px 14px;border-radius:16px;
   box-shadow:0 16px 40px rgba(0,0,0,.38);
   opacity:0;transform:translateY(22px) scale(.95);
   transition:opacity .85s ease,transform .85s cubic-bezier(.2,1.25,.4,1);
@@ -433,8 +577,8 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
   display:block;text-align:center;font:italic 700 1.15rem var(--serif);margin-top:8px;color:#5a2444;
 }
 
-.final{text-align:center;margin:14px 0 14px;opacity:0;transform:scale(.8);transition:opacity 1s,transform 1s}
-.big2{font-size:4.8rem;animation:lat 1.2s infinite}
+.final{text-align:center;margin:14px 0 6px;opacity:0;transform:scale(.8);transition:opacity 1s,transform 1s}
+.big2{font-size:4.6rem;animation:lat 1.2s infinite}
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.01s!important}
@@ -447,16 +591,22 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
 <div class="sky" data-k="razones"></div>
 <div class="sky" data-k="fotos"></div>
 <div class="sky" data-k="tiempo"></div>
-<div class="sky" data-k="jueves19"></div>
+<div class="sky" data-k="sabado19"></div>
 <div class="sky" data-k="pregunta"></div>
 
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <div id="hearts" aria-hidden="true"></div>
 
 <div id="intro">
-  <button class="sobre" id="abrir" aria-label="Abrir">💌</button>
-  <h2>Para <span class="nombre">Caricia</span></h2>
-  <p>Toca el sobre grande para abrir la carta</p>
+  <div class="intro-landscape-box">
+    <div class="intro-scenery-tag">🌅 Un rincón especial para ti</div>
+    <div class="envelope-wrap" id="abrir-wrap">
+      <button class="sobre" id="abrir" aria-label="Abrir carta">💌</button>
+    </div>
+    <h2>Para <span class="nombre">Caricia</span></h2>
+    <p>Preparé este pequeño paisaje y unas palabras escritas con el corazón.</p>
+    <button class="btn-abrir-carta" id="btn-abrir-intro">Abrir carta ✨</button>
+  </div>
 </div>
 
 <nav>
@@ -465,68 +615,99 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
   <button data-go="razones">🌷 Razones</button>
   <button data-go="fotos">📸 Fotos</button>
   <button data-go="tiempo">⏳ Tiempo</button>
-  <button data-go="jueves19">🌹 Jueves 19</button>
+  <button data-go="sabado19">🧺 Sábado 19</button>
   <button data-go="pregunta">💖 Pregunta</button>
 </nav>
 
 <main>
   <section id="carta" class="on">
-    <div class="card hero">
-      <div class="lat">💗</div>
-      <h1>Hola, <span class="nombre">Caricia</span></h1>
-      <p>Esto lo escribí desde lo más sincero y profundo de mí, con el corazón en la mano.</p>
-      <p class="sub-frase" id="frase-rotativa">Cada momento contigo se siente como un regalo.</p>
-      <div class="baja">desliza hacia abajo ↓</div>
+    <div class="letter-cover">
+      <div class="letter-banner"></div>
+      <div class="letter-seal">💌</div>
+      <div class="letter-cover-body">
+        <div class="letter-meta">
+          <span>✨ Carta abierta</span>
+          <span>•</span>
+          <span>Con el corazón en la mano</span>
+        </div>
+        <h1>Hola, <span class="nombre">Caricia</span></h1>
+        <p>Esto lo escribí desde lo más sincero y profundo de mí, pensando en cada momento contigo.</p>
+        <p class="sub-frase" id="frase-rotativa">Cada momento contigo se siente como un regalo.</p>
+        <div class="baja">desliza hacia abajo ↓</div>
+      </div>
     </div>
 
-    <div class="bub l" data-i="💗"><p>Quizá se te haga raro leer esto, y más porque lo escribo después de que me contaste tus miedos. Tal vez no creas lo que voy a decir, pero no te prometo nada que no sea verdad: me gustas, y poco a poco me gustas más. Hasta me dan ganas de decirte tantas cosas que a veces se me agolpan en el pecho.</p></div>
-    <div class="quote">Me gustas, y poco a poco me gustas más.</div>
-    <div class="frase-img">
-      <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80" alt="Corazones y cariño" loading="lazy">
-      <span>Cada vez que hablamos me gustas un poquito más</span>
+    <div class="music-card">
+      <div class="music-top">
+        <div class="music-badge">
+          <span class="eq-bars"><span></span><span></span><span></span></span>
+          Melodía para acompañar esta carta
+        </div>
+      </div>
+      <div class="music-title">Dale play mientras lees 🎶</div>
+      <p class="music-desc">Elegí este video porque siento que encaja perfecto con lo que quiero decirte hoy.</p>
+      <div class="yt-stage" id="yt-stage">
+        <div class="yt-poster" id="yt-play-trigger" role="button" tabindex="0" aria-label="Reproducir video de YouTube">
+          <img src="https://i.ytimg.com/vi/ObmXb67MWwc/hqdefault.jpg" alt="Vista previa del video musical">
+          <div class="yt-play-btn">▶ Reproducir aquí</div>
+        </div>
+      </div>
+      <div class="yt-footer">
+        <span class="yt-note">✨ Música y palabras para ti</span>
+        <a class="yt-ext-link" href="https://youtu.be/ObmXb67MWwc?si=37k_1gz1g6pwqrum" target="_blank" rel="noopener noreferrer">Abrir en YouTube ↗</a>
+      </div>
     </div>
 
-    <div class="bub r" data-i="🌹"><p>Al principio quería parecer alguien serio pero divertido, aparentar ser más maduro. Al final no tuve que fingir nada: <mark class="hl">solo ser yo y verte ser tú</mark>. Eres tan dulce, tan sensible y tantas cosas más que no acabaría de explicarlas. Cuando estás cerca, todo lo demás se vuelve más suave y más luminoso.</p></div>
-    <div class="bub l" data-i="✨"><p>Me preguntaste qué pasaría si con el tiempo me canso, y <mark class="hl">eso no va a pasar</mark>. Esa madrugada en que nos dimos nuestro primer beso no podía creerlo, y aún sigo sin poder creerlo. Eres tan hermosa, y cada vez que nos vemos no sé qué hacer ni cómo esperarte, porque me pones nervioso. Me gusta ese sentimiento que causas en mí, y <mark class="hl">mientras más te conozco, más me gustas</mark>, en todos los sentidos.</p></div>
-    <div class="bub r" data-i="💌"><p>Aunque tal vez sea muy pronto para decirlo, espero poder estar junto a ti. A veces soy lento o me trabo, ya te diste cuenta. Lo que más quiero ahora es disfrutar y recordar los momentos que tenemos. Quiero estar ahí, pero sin que te sientas presionada: libre, y poder ser esa persona que eliges siempre, porque <mark class="hl">yo siempre te elegiré</mark>.</p></div>
-    <div class="quote">Siempre te elegiré.</div>
-    <div class="frase-img">
-      <img src="https://images.unsplash.com/photo-1516589091380-5d8e87df9c99?auto=format&fit=crop&w=900&q=80" alt="Manos entrelazadas" loading="lazy">
-      <span>Elegirte siempre es lo más natural para mí</span>
-    </div>
+    <div class="paper-sheet">
+      <div class="bub l" data-i="💗"><p>Quizá se te haga raro leer esto, y más porque lo escribo después de que me contaste tus miedos. Tal vez no creas lo que voy a decir, pero no te prometo nada que no sea verdad: me gustas, y poco a poco me gustas más. Hasta me dan ganas de decirte tantas cosas que a veces se me agolpan en el pecho.</p></div>
+      <div class="quote">Me gustas, y poco a poco me gustas más.</div>
+      <div class="frase-img">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Paisaje al atardecer" loading="lazy">
+        <span>Cada vez que hablamos me gustas un poquito más</span>
+      </div>
 
-    <div class="bub l" data-i="🦋"><p>Me preguntaste por qué me gustas. Es algo instantáneo, que pasa como el aire que está ahí, como el agua que fluye; se siente en la piel y en el estómago, surge y no desaparece. No es una casualidad pasajera: es una certeza tranquila que se queda.</p></div>
-    <div class="quote">Como el aire, como el agua: surge y no desaparece.</div>
-    <div class="frase-img">
-      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Agua y horizonte" loading="lazy">
-      <span>Algo que fluye y se queda en el alma</span>
-    </div>
+      <div class="bub r" data-i="🌹"><p>Al principio quería parecer alguien serio pero divertido, aparentar ser más maduro. Al final no tuve que fingir nada: <mark class="hl">solo ser yo y verte ser tú</mark>. Eres tan dulce, tan sensible y tantas cosas más que no acabaría de explicarlas. Cuando estás cerca, todo lo demás se vuelve más suave y más luminoso.</p></div>
+      <div class="bub l" data-i="✨"><p>Me preguntaste qué pasaría si con el tiempo me canso, y <mark class="hl">eso no va a pasar</mark>. Esa madrugada en que nos dimos nuestro primer beso no podía creerlo, y aún sigo sin poder creerlo. Eres tan hermosa, y cada vez que nos vemos no sé qué hacer ni cómo esperarte, porque me pones nervioso. Me gusta ese sentimiento que causas en mí, y <mark class="hl">mientras más te conozco, más me gustas</mark>, en todos los sentidos.</p></div>
+      <div class="bub r" data-i="💌"><p>Aunque tal vez sea muy pronto para decirlo, espero poder estar junto a ti. A veces soy lento o me trabo, ya te diste cuenta. Lo que más quiero ahora es disfrutar y recordar los momentos que tenemos. Quiero estar ahí, pero sin que te sientas presionada: libre, y poder ser esa persona que eliges siempre, porque <mark class="hl">yo siempre te elegiré</mark>.</p></div>
+      <div class="quote">Siempre te elegiré.</div>
+      <div class="frase-img">
+        <img src="https://images.unsplash.com/photo-1516589091380-5d8e87df9c99?auto=format&fit=crop&w=900&q=80" alt="Manos entrelazadas" loading="lazy">
+        <span>Elegirte siempre es lo más natural para mí</span>
+      </div>
 
-    <div class="bub r" data-i="💫"><p>No sé si me creas, pero me estaba rindiendo de encontrar a alguien. Creía que ya había terminado para mí. Sé que no soy alguien especial, ni el más atractivo, ni tengo una vida perfecta, ni sé usar bien las palabras. <mark class="hl">Pero contigo siento que puedo dar algo real</mark>. No solo quiero estar en los momentos felices: quiero estar en los malos también, en todos, si me lo permites.</p></div>
-    <div class="bub l" data-i="🌷"><p>A veces pienso que me hubiera gustado conocerte antes, pero a la vez creo que antes lo habría arruinado. Me gustó coincidir contigo ahora, y siento que todos estos años por fin valieron la pena. Cada tropiezo del pasado parece haberme traído hasta este instante contigo.</p></div>
-    <div class="bub r" data-i="💞"><p><mark class="hl">Quiero estar contigo de verdad</mark>. No un día, no una semana, no un mes, no un año: sin pensar en el mañana. No quiero ser alguien más en tu vida; quiero ser ese hombre que te abraza cuando lo necesitas, e incluso cuando no, y que te recuerda cada vez que <mark class="hl">eres hermosa</mark>, no solo por fuera sino por dentro. Que me muestres cada parte de ti, no solo lo mejor sino también lo que tú consideres malo, y que sepas que todo de ti me va a encantar. Vivir todo tipo de experiencias, desde las más tranquilas hasta las más locas. Que no te alejes de nadie, que tengas tus amigos, porque me gusta igual cuando me cuentas tus historias. Que seas libre, pero que siempre me elijas, así como <mark class="hl">yo siempre te elegiré</mark>.</p></div>
-    <div class="quote">Quiero estar contigo de verdad.</div>
-    <div class="frase-img">
-      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="Momento romántico" loading="lazy">
-      <span>Estar ahí en cada instante, sin prisa y de verdad</span>
-    </div>
+      <div class="bub l" data-i="🦋"><p>Me preguntaste por qué me gustas. Es algo instantáneo, que pasa como el aire que está ahí, como el agua que fluye; se siente en la piel y en el estómago, surge y no desaparece. No es una casualidad pasajera: es una certeza tranquila que se queda.</p></div>
+      <div class="quote">Como el aire, como el agua: surge y no desaparece.</div>
+      <div class="frase-img">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Agua y horizonte" loading="lazy">
+        <span>Algo que fluye y se queda en el alma</span>
+      </div>
 
-    <div class="bub l" data-i="🌙"><p>No recuerdo la primera vez que entraste a mi trabajo, te mentiría si dijera que sí. Pero en algún punto te volviste la razón de esperar a que entres y de alegrarme las noches. No olvidaré la primera vez que salimos, ese martes 29 de septiembre a las 9 de la noche, ni mucho menos ese primer beso que nos dimos.</p></div>
-    <div class="bub r" data-i="🕊️"><p>Me encanta la paz que siento cuando estamos compartiendo algo sencillo, incluso en los silencios. Si algún día dudas de lo que vales o de lo que significas para mí, ojalá puedas mirar esto y recordar que <mark class="hl">tienes un lugar muy especial en mi vida</mark> y en mis pensamientos de cada día.</p></div>
-    <div class="quote">Tu presencia hace que todo tenga más sentido.</div>
-    <div class="frase-img">
-      <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80" alt="Flores delicadas" loading="lazy">
-      <span>Pequeños detalles que florecen cuando estás cerca</span>
-    </div>
+      <div class="bub r" data-i="💫"><p>No sé si me creas, pero me estaba rindiendo de encontrar a alguien. Creía que ya había terminado para mí. Sé que no soy alguien especial, ni el más atractivo, ni tengo una vida perfecta, ni sé usar bien las palabras. <mark class="hl">Pero contigo siento que puedo dar algo real</mark>. No solo quiero estar en los momentos felices: quiero estar en los malos también, en todos, si me lo permites.</p></div>
+      <div class="bub l" data-i="🌷"><p>A veces pienso que me hubiera gustado conocerte antes, pero a la vez creo que antes lo habría arruinado. Me gustó coincidir contigo ahora, y siento que todos estos años por fin valieron la pena. Cada tropiezo del pasado parece haberme traído hasta este instante contigo.</p></div>
+      <div class="bub r" data-i="💞"><p><mark class="hl">Quiero estar contigo de verdad</mark>. No un día, no una semana, no un mes, no un año: sin pensar en el mañana. No quiero ser alguien más en tu vida; quiero ser ese hombre que te abraza cuando lo necesitas, e incluso cuando no, y que te recuerda cada vez que <mark class="hl">eres hermosa</mark>, no solo por fuera sino por dentro. Que me muestres cada parte de ti, no solo lo mejor sino también lo que tú consideres malo, y que sepas que todo de ti me va a encantar. Vivir todo tipo de experiencias, desde las más tranquilas hasta las más locas. Que no te alejes de nadie, que tengas tus amigos, porque me gusta igual cuando me cuentas tus historias. Que seas libre, pero que siempre me elijas, así como <mark class="hl">yo siempre te elegiré</mark>.</p></div>
+      <div class="quote">Quiero estar contigo de verdad.</div>
+      <div class="frase-img">
+        <img src="https://images.unsplash.com/photo-1526401485004-46910ecc8e51?auto=format&fit=crop&w=900&q=80" alt="Pícnic al aire libre" loading="lazy">
+        <span>Estar ahí en cada instante, sin prisa y de verdad</span>
+      </div>
 
-    <div class="bub l" data-i="💖"><p>Hoy, aunque haya un millón de personas en el mundo, <mark class="hl">solo quiero ver tu sonrisa</mark>, charlar y hablar de lo que sea. Y la verdad, quiero ir caminando por la calle y que digan: «wow, ¿cómo es que un chico como él sale con una chica como ella?». En la vida todo es un riesgo, y como dicen, el que no se arriesga puede perder, y no quiero perder la oportunidad de estar contigo. Apuesto por ti, y créeme: <mark class="hl">estoy dispuesto a quedarme acá para ti</mark>.</p></div>
-    <div class="quote">Apuesto por ti.</div>
-    <div class="frase-img">
-      <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80" alt="Rosas y promesa" loading="lazy">
-      <span>Hoy y siempre, apuesto por ti</span>
-    </div>
+      <div class="bub l" data-i="🌙"><p>No recuerdo la primera vez que entraste a mi trabajo, te mentiría si dijera que sí. Pero en algún punto te volviste la razón de esperar a que entres y de alegrarme las noches. No olvidaré la primera vez que salimos, ese martes 29 de septiembre a las 9 de la noche, ni mucho menos ese primer beso que nos dimos.</p></div>
+      <div class="bub r" data-i="🕊️"><p>Me encanta la paz que siento cuando estamos compartiendo algo sencillo, incluso en los silencios. Si algún día dudas de lo que vales o de lo que significas para mí, ojalá puedas mirar esto y recordar que <mark class="hl">tienes un lugar muy especial en mi vida</mark> y en mis pensamientos de cada día.</p></div>
+      <div class="quote">Tu presencia hace que todo tenga más sentido.</div>
+      <div class="frase-img">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80" alt="Flores delicadas" loading="lazy">
+        <span>Pequeños detalles que florecen cuando estás cerca</span>
+      </div>
 
-    <div class="final"><div class="big2">💞</div><p class="sub-frase">Gracias por existir, por tu dulzura y por hacerme sentir tanto.</p><div class="firma">— Erick</div></div>
+      <div class="bub l" data-i="💖"><p>Hoy, aunque haya un millón de personas en el mundo, <mark class="hl">solo quiero ver tu sonrisa</mark>, charlar y hablar de lo que sea. Y la verdad, quiero ir caminando por la calle y que digan: «wow, ¿cómo es que un chico como él sale con una chica como ella?». En la vida todo es un riesgo, y como dicen, el que no se arriesga puede perder, y no quiero perder la oportunidad de estar contigo. Apuesto por ti, y créeme: <mark class="hl">estoy dispuesto a quedarme acá para ti</mark>.</p></div>
+      <div class="quote">Apuesto por ti.</div>
+      <div class="frase-img">
+        <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80" alt="Rosas y promesa" loading="lazy">
+        <span>Hoy y siempre, apuesto por ti</span>
+      </div>
+
+      <div class="final"><div class="big2">💞</div><p class="sub-frase">Gracias por existir, por tu dulzura y por hacerme sentir tanto.</p><div class="firma">— Erick</div></div>
+    </div>
   </section>
 
   <section id="historia"><div class="card">
@@ -540,7 +721,7 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
       <div class="ev" data-e="🎬"><b>02/11</b><span>Cine</span></div>
       <div class="ev beso" data-e="💋"><b>03/11</b><span>Nuestro primer beso, en la madrugada</span></div>
       <div class="ev" data-e="🍗"><b>19/11</b><span>Pollito en Pollos Copacabana</span></div>
-      <div class="ev prox" data-e="🌟"><b>Jueves 19</b><span>¿El siguiente capítulo? Mira la pestaña Jueves 19.</span></div>
+      <div class="ev prox" data-e="🧺"><b>Sábado 19 de diciembre</b><span>¿Un pícnic juntos? Mira la pestaña Sábado 19.</span></div>
     </div>
   </div></section>
 
@@ -575,25 +756,30 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
     </div>
   </div></section>
 
-  <section id="jueves19" class="full-stage"><div class="card">
+  <section id="sabado19" class="full-stage"><div class="card">
     <div class="q">
       <div class="stage-badge">✨ Invitación especial ✨</div>
-      <div class="stage-emoji">🌹</div>
-      <div class="fecha">Jueves 19</div>
+      <div class="stage-emoji">🧺</div>
+      <div class="fecha">Sábado 19 de diciembre</div>
       <div class="cuenta" id="faltan"></div>
-      <h1>¿Salimos juntos este jueves 19?</h1>
-      <p>Un plan bonito, tranquilo y solo tú y yo. Tú eliges qué hacer y yo me encargo de que sea un momento inolvidable.</p>
+      <h1>¿Hacemos un pícnic este sábado 19 de diciembre?</h1>
+      <div class="picnic-pill-row">
+        <span class="picnic-pill">🌿 Aire libre</span>
+        <span class="picnic-pill">🍓 Cosas ricas</span>
+        <span class="picnic-pill">☀️ Solo tú y yo</span>
+      </div>
+      <p>Una manta, algo rico para compartir, buena charla y un paisaje bonito. Tú eliges tus antojos favoritos y yo me encargo de preparar todo para que sea inolvidable.</p>
       <div class="pista-no"></div>
       <div class="acciones">
-        <button class="btn si">Sí, vamos 🌹</button>
+        <button class="btn si">Sí, vamos al pícnic 🧺</button>
         <button class="btn no">Lo pienso</button>
       </div>
     </div>
     <div class="ok">
-      <div class="big">🌹</div>
-      <h1>¡Quedamos para el jueves 19!</h1>
-      <p>Ya quiero que llegue ese día para verte, reírnos y disfrutar cada instante contigo.</p>
-      <div class="ok-chip">💌 Escríbeme para coordinar la hora</div>
+      <div class="big">🧺</div>
+      <h1>¡Quedamos para el sábado 19 de diciembre!</h1>
+      <p>Ya quiero que llegue ese sábado para armar nuestro pícnic, reírnos y disfrutar cada instante contigo.</p>
+      <div class="ok-chip">💌 Escríbeme para coordinar la hora y lo que te gustaría comer</div>
     </div>
   </div></section>
 
@@ -623,6 +809,7 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
 <script>
 const NOMBRE = "Caricia";
 const FECHA  = "2026-09-29T21:00:00";
+const YT_ID  = "ObmXb67MWwc";
 
 const FRASES = [
   "Cada momento contigo se siente como un regalo.",
@@ -645,7 +832,7 @@ const FRASES_NO_BOTON = [
   "Mira el botón Sí 👉",
   "¡Casi le atinas! 😄",
   "¡Ya casi se hace gigante! 💖",
-  "Mejor dale al Sí 🌹"
+  "Mejor dale al Sí 🧺"
 ];
 
 const FRASES_PISTA = [
@@ -656,18 +843,16 @@ const FRASES_PISTA = [
   "El destino ya eligió por ti: ¡Sí! ✨"
 ];
 
-function getProximoDia19(){
+function getSabado19Diciembre(){
   const ahora = new Date();
   let anio = ahora.getFullYear();
-  let mes = ahora.getMonth();
-  let candidato = new Date(anio, mes, 19, 16, 0, 0);
-  if (candidato <= ahora) {
-    mes += 1;
-    candidato = new Date(anio, mes, 19, 16, 0, 0);
+  let candidato = new Date(anio, 11, 19, 15, 0, 0);
+  if (candidato < new Date(anio, ahora.getMonth(), ahora.getDate(), 0, 0, 0)) {
+    candidato = new Date(anio + 1, 11, 19, 15, 0, 0);
   }
   return candidato;
 }
-const FECHA_JUEVES_19 = getProximoDia19();
+const FECHA_SABADO_19 = getSabado19Diciembre();
 
 const FOTOS = [
   ["https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80","Nuestra primera pizza (29/09 - 9 p. m.) 🍕"],
@@ -681,6 +866,21 @@ const FOTOS = [
 ];
 
 document.querySelectorAll('.nombre').forEach(e=>e.textContent=NOMBRE);
+
+function cargarVideoYouTube(){
+  const stage = document.getElementById('yt-stage');
+  if(!stage || stage.dataset.loaded) return;
+  stage.dataset.loaded = '1';
+  stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${YT_ID}?autoplay=1&rel=0" title="Video musical para ti" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  burst(14);
+}
+const ytTrigger = document.getElementById('yt-play-trigger');
+if(ytTrigger){
+  ytTrigger.addEventListener('click', cargarVideoYouTube);
+  ytTrigger.addEventListener('keydown', e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();cargarVideoYouTube();}
+  });
+}
 
 let idxFrase = 0;
 const fraseEl = document.getElementById('frase-rotativa');
@@ -742,11 +942,16 @@ function tick(){
   m.textContent=Math.floor(t%3600/60);
   s.textContent=Math.floor(t%60);
 
-  const diffMs = FECHA_JUEVES_19.getTime() - Date.now();
-  const f = Math.ceil(diffMs / 864e5);
+  const hoyInicio = new Date();
+  hoyInicio.setHours(0,0,0,0);
+  const objetivoInicio = new Date(FECHA_SABADO_19.getFullYear(), FECHA_SABADO_19.getMonth(), FECHA_SABADO_19.getDate());
+  const f = Math.round((objetivoInicio.getTime() - hoyInicio.getTime()) / 864e5);
+
   faltan.textContent = f > 1
-    ? `Faltan ${f} días (${FECHA_JUEVES_19.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})})`
-    : f === 1 ? 'Es mañana' : f === 0 ? 'Es hoy' : 'Pronto nos vemos';
+    ? `Faltan ${f} días (sábado 19 de diciembre)`
+    : f === 1 ? '¡Es mañana, sábado 19 de diciembre!'
+    : f === 0 ? '¡Es hoy, sábado 19 de diciembre!'
+    : 'Sábado 19 de diciembre';
 }
 tick();setInterval(tick,1000);
 
@@ -775,7 +980,7 @@ function pulseRing(x,y){
   setTimeout(()=>r.remove(),1150);
 }
 
-document.querySelectorAll('#pregunta .card,#jueves19 .card').forEach(card=>{
+document.querySelectorAll('#pregunta .card,#sabado19 .card').forEach(card=>{
   const no=card.querySelector('.no');
   const si=card.querySelector('.si');
   const pista=card.querySelector('.pista-no');
@@ -918,12 +1123,17 @@ function armCarta(){
     e.classList.remove('vis');rv.unobserve(e);rv.observe(e);
   });
 }
-document.getElementById('abrir').onclick=()=>{
+
+function abrirTodo(){
+  if(intro.classList.contains('out')) return;
   intro.classList.add('out');
   activarEfectoAbrirCarta();
   burst(40);
   setTimeout(armCarta,350);
-};
+}
+document.getElementById('abrir').onclick=abrirTodo;
+document.getElementById('abrir-wrap').onclick=abrirTodo;
+document.getElementById('btn-abrir-intro').onclick=abrirTodo;
 
 const gal=document.getElementById('gal'),lb=document.getElementById('lb');
 function closeLb(){lb.classList.remove('on')}
