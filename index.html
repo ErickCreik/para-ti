@@ -22,7 +22,6 @@ body{
   overflow-x:hidden;
 }
 
-/* Temas por pestaña */
 body[data-t="carta"]{
   --bg1:#3b1233;--bg2:#7a2a55;--acc:#ffc2d4;
   --bg-img:url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1400&q=75");
@@ -48,7 +47,6 @@ body[data-t="pregunta"]{
   --bg-img:url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1400&q=75");
 }
 
-/* Fondos románticos con imagen por opción */
 .sky{
   position:fixed;inset:0;opacity:0;transition:opacity 1.2s ease;z-index:0;
   background-size:cover;background-position:center;pointer-events:none;
@@ -92,12 +90,12 @@ body[data-t="pregunta"]{
 
 #hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .h{position:absolute;bottom:-40px;opacity:0;animation:up linear forwards}
-@keyframes up{10%{opacity:.7}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes up{10%{opacity:.72}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 
 nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 20px;position:relative;z-index:2}
 nav button{
   font:600 .9rem var(--sans);color:var(--ink);cursor:pointer;
-  background:rgba(20,10,25,.35);backdrop-filter:blur(8px);
+  background:rgba(20,10,25,.38);backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.28);padding:10px 14px;border-radius:999px;transition:.35s;
 }
 nav button:hover{background:rgba(255,255,255,.22)}
@@ -119,7 +117,7 @@ section.on{
 
 .card{
   position:relative;overflow:hidden;
-  background:rgba(25,12,28,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:rgba(25,12,28,.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:1px solid rgba(255,255,255,.24);border-radius:26px;padding:28px 22px;
   box-shadow:0 20px 50px rgba(0,0,0,.32);animation:halo 4s ease-in-out infinite;
 }
@@ -139,7 +137,6 @@ h1{
 p{line-height:1.75;font-size:1.05rem;margin-bottom:14px}
 .firma{font:italic 500 1.6rem var(--serif);text-align:right;color:var(--gold)}
 
-/* historia */
 .tl{position:relative;margin:10px 0 0 14px;padding-left:26px;border-left:2px solid rgba(255,255,255,.32)}
 .ev{position:relative;margin-bottom:18px;opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}
 section.on .ev{opacity:1;transform:none}
@@ -163,13 +160,11 @@ section.on .ev:nth-child(8){transition-delay:1.3s}
 .ev.prox{opacity:.88}
 @keyframes lat{50%{transform:scale(1.03)}}
 
-/* tiempo */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 6px}
 .n{background:rgba(255,255,255,.14);border-radius:18px;padding:16px 8px;text-align:center}
 .n b{display:block;font:700 2.3rem var(--serif);color:var(--gold)}
 .n span{font-size:.85rem}
 
-/* preguntas */
 .acciones{
   display:flex;gap:14px;justify-content:center;align-items:center;
   min-height:130px;position:relative;margin-top:16px;flex-wrap:wrap;
@@ -193,7 +188,6 @@ section.on .ev:nth-child(8){transition-delay:1.3s}
 .tap{position:fixed;z-index:9;pointer-events:none;font-size:22px;animation:pop 1.1s ease-out forwards}
 @keyframes pop{to{transform:translate(var(--dx),-90px) scale(1.6);opacity:0}}
 
-/* sobre de bienvenida */
 #intro{
   position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:24px;
@@ -206,7 +200,6 @@ section.on .ev:nth-child(8){transition-delay:1.3s}
 #intro h2{font:italic 700 2.6rem/1.1 var(--serif);color:var(--acc);margin:10px 0}
 #intro p{opacity:.92}
 
-/* fotos */
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px;margin-top:10px}
 .pol{
   background:#fff8f2;color:#4a2038;padding:8px 8px 10px;border-radius:8px;cursor:pointer;
@@ -239,7 +232,6 @@ section.on .pol{animation:drop .8s cubic-bezier(.2,1.3,.4,1) both;animation-dela
 #lb.on .pol{transform:scale(1) rotate(0)}
 #lb .pol .im{aspect-ratio:auto;max-height:68vh;min-height:220px;width:100%;object-fit:contain;background:#230c1e}
 
-/* extras */
 .shoot{
   position:fixed;z-index:0;height:2px;width:120px;pointer-events:none;
   background:linear-gradient(90deg,#fff,transparent);transform:rotate(35deg);animation:sh 1.3s ease-out forwards;
@@ -250,7 +242,6 @@ section.on .pol{animation:drop .8s cubic-bezier(.2,1.3,.4,1) both;animation-dela
 .fw{position:fixed;z-index:25;pointer-events:none;font-size:20px;animation:fwk 1.6s ease-out forwards}
 @keyframes fwk{to{transform:translate(var(--x),var(--y));opacity:0}}
 
-/* carta en burbujas */
 .hero{text-align:center;margin-bottom:34px}
 .hero .lat{font-size:3.2rem;animation:lat 1.3s infinite}
 .hero p{margin:0;opacity:.92}
@@ -325,7 +316,7 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
       <p>Esto lo escribí para ti.</p>
       <div class="baja">desliza hacia abajo ↓</div>
     </div>
-    <div class="bub l" data-i="💗"><p>Quizá se te haga raro leer esto, y más porque lo escribo después de que me contaste tus miedos. Tal vez no creas lo que voy a decir, pero no te prometo nada que no sea verdad: me gustas, y poco a poco me gustas más. Hasta me dan ganas de decirte tantas cosas.</p></div>
+    <div class="bub l" data-i="💗"><p>Se qu eso talvez ya te lo dije pero te lo volvere a decir las veces que sea encesario .Tal vez no creas lo que voy a decir, pero no te prometo nada que no sea verdad: me gustas, y poco a poco me gustas más. Hasta me dan ganas de decirte tantas cosas.</p></div>
     <div class="quote">Me gustas, y poco a poco me gustas más.</div>
     <div class="bub r" data-i="🌹"><p>Al principio quería parecer alguien serio pero divertido, aparentar ser más maduro. Al final no tuve que fingir nada: <mark class="hl">solo ser yo y verte ser tú</mark>. Eres tan dulce, tan sensible y tantas cosas más que no acabaría de explicarlas.</p></div>
     <div class="bub l" data-i="✨"><p>Me preguntaste qué pasaría si con el tiempo me canso, y <mark class="hl">eso no va a pasar</mark>. Esa madrugada en que nos dimos nuestro primer beso no podía creerlo, y aún sigo sin poder creerlo. Eres tan hermosa, y cada vez que nos vemos no sé qué hacer ni cómo esperarte, porque me pones nervioso. Me gusta ese sentimiento que causas en mí, y <mark class="hl">mientras más te conozco, más me gustas</mark>, en todos los sentidos.</p></div>
@@ -409,14 +400,12 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
   </div></section>
 </main>
 
-<div id="lb" onclick="this.classList.remove('on')"></div>
+<div id="lb"></div>
 
 <script>
-/* ====== EDITA AQUÍ ====== */
 const NOMBRE = "Caricia";
-const FECHA  = "2026-09-29T00:00:00"; // primera salida (pizza)
+const FECHA  = "2026-09-29T00:00:00";
 
-// Calcula automáticamente el próximo día 19 (o usa una fecha fija si prefieres, ej. "2026-12-19T16:00:00")
 function getProximoDia19(){
   const ahora = new Date();
   let anio = ahora.getFullYear();
@@ -430,7 +419,6 @@ function getProximoDia19(){
 }
 const FECHA_JUEVES_19 = getProximoDia19();
 
-// Imágenes reales de Unsplash relacionadas con cada momento
 const FOTOS = [
   ["https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80","Nuestra primera pizza 🍕"],
   ["https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80","Planchita 🔥"],
@@ -441,7 +429,6 @@ const FOTOS = [
   ["https://images.unsplash.com/photo-1516589091380-5d8e87df9c99?auto=format&fit=crop&w=900&q=80","Nuestro primer beso 💋"],
   ["https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80","Tú y yo 💖"]
 ];
-/* ======================== */
 
 document.querySelectorAll('.nombre').forEach(e=>e.textContent=NOMBRE);
 
@@ -473,7 +460,6 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 
-// Botón "No" que se escapa sin salirse del contenedor
 document.querySelectorAll('#pregunta .card,#jueves19 .card').forEach(card=>{
   const no=card.querySelector('.no'),box=no.parentElement;
   function huir(e){
@@ -510,7 +496,6 @@ function burst(n){
   }
 }
 
-// Estrellas
 for(let i=0;i<45;i++){
   const e=document.createElement('div');e.className='star';
   e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';
@@ -518,7 +503,6 @@ for(let i=0;i<45;i++){
   document.body.appendChild(e);
 }
 
-// Pétalos que caen
 function petal(){
   const e=document.createElement('div');e.className='petal';
   e.textContent=['🌸','🌹','💮'][Math.floor(Math.random()*3)];
@@ -531,7 +515,6 @@ function petal(){
 }
 setInterval(petal,1400);
 
-// Corazón donde toques
 addEventListener('pointerdown',ev=>{
   const e=document.createElement('div');e.className='tap';e.textContent='💗';
   e.style.left=ev.clientX-11+'px';e.style.top=ev.clientY-11+'px';
@@ -540,7 +523,6 @@ addEventListener('pointerdown',ev=>{
   setTimeout(()=>e.remove(),1200);
 });
 
-// Sobre de bienvenida y revelación al deslizar
 const intro=document.getElementById('intro');
 const rv=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting&&intro.classList.contains('out')&&document.getElementById('carta').classList.contains('on')&&!e.target.classList.contains('vis')){
@@ -566,8 +548,11 @@ document.getElementById('abrir').onclick=()=>{
   intro.classList.add('out');burst(35);setTimeout(armCarta,450);
 };
 
-// Galería de polaroids + visor
 const gal=document.getElementById('gal'),lb=document.getElementById('lb');
+function closeLb(){lb.classList.remove('on')}
+lb.addEventListener('click',closeLb);
+addEventListener('keydown',ev=>{if(ev.key==='Escape')closeLb()});
+
 function polaroid(src,cap){
   const d=document.createElement('div');d.className='pol';
   const im=document.createElement('img');im.className='im';im.src=src;im.alt=cap;im.loading='lazy';
@@ -593,7 +578,6 @@ FOTOS.forEach(([src,cap],i)=>{
   gal.appendChild(d);
 });
 
-// Estrellas fugaces
 setInterval(()=>{
   const e=document.createElement('div');e.className='shoot';
   e.style.left=Math.random()*60+'%';e.style.top=Math.random()*40+'%';
@@ -601,7 +585,6 @@ setInterval(()=>{
   setTimeout(()=>e.remove(),1400);
 },5000);
 
-// Rastro de destellos al deslizar
 let lastSp=0;
 addEventListener('pointermove',ev=>{
   const n=Date.now();if(n-lastSp<75)return;lastSp=n;
@@ -611,7 +594,6 @@ addEventListener('pointermove',ev=>{
   setTimeout(()=>e.remove(),850);
 });
 
-// Fuegos artificiales al decir que sí
 function fireworks(){
   for(let k=0;k<4;k++)setTimeout(()=>{
     const cx=innerWidth*(.2+Math.random()*.6),cy=innerHeight*(.2+Math.random()*.4);
