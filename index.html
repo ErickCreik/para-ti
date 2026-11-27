@@ -191,6 +191,17 @@ h1{
 p{line-height:1.75;font-size:1.05rem;margin-bottom:14px}
 .firma{font:italic 500 1.65rem var(--serif);text-align:right;color:var(--gold);margin-top:8px}
 
+.nota-fotos{
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:18px;
+  padding:14px 16px;
+  margin-bottom:16px;
+  font:italic 600 1.25rem/1.35 var(--serif);
+  color:var(--gold);
+  text-align:center;
+}
+
 .tl{position:relative;margin:10px 0 0 14px;padding-left:26px;border-left:2px solid rgba(255,255,255,.32)}
 .ev{position:relative;margin-bottom:18px;opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}
 section.on .ev{opacity:1;transform:none}
@@ -514,14 +525,14 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
   <section id="historia"><div class="card">
     <h1>Nuestra historia</h1>
     <div class="tl">
-      <div class="ev" data-e="🍕"><b>29/09</b><span>Pizza. Nuestra primera salida.</span></div>
+      <div class="ev" data-e="🍕"><b>29/09 — 9:00 p. m.</b><span>Pizza. Nuestra primera salida.</span></div>
       <div class="ev" data-e="🔥"><b>04/10</b><span>Planchita</span></div>
       <div class="ev" data-e="🐥"><b>07/10</b><span>Pollito</span></div>
       <div class="ev" data-e="☕"><b>28/10</b><span>Café</span></div>
       <div class="ev" data-e="🧖"><b>31/10</b><span>Sauna</span></div>
       <div class="ev" data-e="🎬"><b>02/11</b><span>Cine</span></div>
       <div class="ev beso" data-e="💋"><b>03/11</b><span>Nuestro primer beso, en la madrugada</span></div>
-      <div class="ev" data-e="🚶"><b>19/11</b><span>Caminata por pollito</span></div>
+      <div class="ev" data-e="🍗"><b>19/11</b><span>Pollito en Pollos Copacabana</span></div>
       <div class="ev prox" data-e="🌟"><b>Jueves 19</b><span>¿El siguiente capítulo? Mira la pestaña Jueves 19.</span></div>
     </div>
   </div></section>
@@ -541,13 +552,14 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
 
   <section id="fotos"><div class="card">
     <h1>Nuestros momentos</h1>
-    <p>Toca una foto para verla grande.</p>
+    <div class="nota-fotos">No tengo fotos de esos días, pero sí están en mi mente y en mi corazón. 💗</div>
+    <p>Toca una imagen para verla grande.</p>
     <div class="gal" id="gal"></div>
   </div></section>
 
   <section id="tiempo"><div class="card">
     <h1>Desde nuestra primera salida</h1>
-    <p>Cada segundo desde esa pizza del 29 de septiembre:</p>
+    <p>Cada segundo desde esa pizza del 29 de septiembre a las 9 de la noche:</p>
     <div class="grid">
       <div class="n"><b id="d">0</b><span>días</span></div>
       <div class="n"><b id="h">0</b><span>horas</span></div>
@@ -603,7 +615,7 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
 
 <script>
 const NOMBRE = "Caricia";
-const FECHA  = "2026-09-29T00:00:00";
+const FECHA  = "2026-09-29T21:00:00";
 
 const FRASES = [
   "Cada momento contigo se siente como un regalo.",
@@ -651,14 +663,14 @@ function getProximoDia19(){
 const FECHA_JUEVES_19 = getProximoDia19();
 
 const FOTOS = [
-  ["https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80","Nuestra primera pizza 🍕"],
+  ["https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80","Nuestra primera pizza (29/09 - 9 p. m.) 🍕"],
   ["https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80","Planchita 🔥"],
   ["https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=900&q=80","Pollito 🐥"],
   ["https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80","Un café ☕"],
   ["https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80","Sauna 🧖"],
   ["https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80","Cine 🎬"],
   ["https://images.unsplash.com/photo-1516589091380-5d8e87df9c99?auto=format&fit=crop&w=900&q=80","Nuestro primer beso 💋"],
-  ["https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80","Tú y yo 💖"]
+  ["https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=80","19/11 · Pollito en Pollos Copacabana 🍗"]
 ];
 
 document.querySelectorAll('.nombre').forEach(e=>e.textContent=NOMBRE);
