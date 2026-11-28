@@ -18,16 +18,64 @@
   --card-bg:rgba(253,249,255,.90);
   --serif:'Fraunces',Georgia,serif;
   --sans:'Plus Jakarta Sans',system-ui,sans-serif;
-  --glow:rgba(147,51,234,.28);
+  --glow:rgba(147,51,234,.30);
+
+  --bg-a:rgba(192,132,252,.36);
+  --bg-b:rgba(232,121,249,.28);
+  --bg-c:rgba(139,92,246,.24);
+  --bg-top:#faf2ff;
+  --bg-bot:#efe2ff;
+  --badge-sec:"CARTA · LILA DE INICIO";
 }
 
-body[data-sec="historia"]{ --rose:#7e22ce; --rose-soft:rgba(126,34,206,.15); --glow:rgba(126,34,206,.28); }
-body[data-sec="razones"]{ --rose:#a855f7; --rose-soft:rgba(168,85,247,.16); --glow:rgba(168,85,247,.30); }
-body[data-sec="fotos"]{ --rose:#6b21a8; --rose-soft:rgba(107,33,168,.16); --glow:rgba(107,33,168,.28); }
-body[data-sec="tiempo"]{ --rose:#9d174d; --rose-soft:rgba(157,23,77,.15); --glow:rgba(157,23,77,.26); }
-body[data-sec="sabado19"]{ --rose:#7c3aed; --rose-soft:rgba(124,58,237,.16); --glow:rgba(124,58,237,.30); }
-body[data-sec="pregunta"]{ --rose:#6d28d9; --rose-soft:rgba(109,40,217,.17); --glow:rgba(109,40,217,.32); }
-body[data-sec="detalles"]{ --rose:#c026d3; --rose-soft:rgba(192,38,211,.15); --glow:rgba(192,38,211,.28); }
+body[data-sec="carta"]{
+  --rose:#9333ea; --rose-soft:rgba(147,51,234,.15); --brass:#c026d3; --glow:rgba(147,51,234,.30);
+  --bg-a:rgba(192,132,252,.38); --bg-b:rgba(232,121,249,.26); --bg-c:rgba(139,92,246,.22);
+  --bg-top:#faf2ff; --bg-bot:#efe2ff;
+  --badge-sec:"CARTA · LILA BRUMA";
+}
+body[data-sec="historia"]{
+  --rose:#7e22ce; --rose-soft:rgba(126,34,206,.16); --brass:#a855f7; --glow:rgba(126,34,206,.32);
+  --bg-a:rgba(168,85,247,.38); --bg-b:rgba(129,140,248,.28); --bg-c:rgba(192,132,252,.26);
+  --bg-top:#f5efff; --bg-bot:#e4d4ff;
+  --badge-sec:"HISTORIA · LILA CREPÚSCULO";
+}
+body[data-sec="razones"]{
+  --rose:#a855f7; --rose-soft:rgba(168,85,247,.17); --brass:#db2777; --glow:rgba(168,85,247,.34);
+  --bg-a:rgba(217,70,239,.34); --bg-b:rgba(192,132,252,.36); --bg-c:rgba(244,114,182,.24);
+  --bg-top:#fdf2ff; --bg-bot:#f3dcff;
+  --badge-sec:"RAZONES · LILA ORQUÍDEA";
+}
+body[data-sec="fotos"]{
+  --rose:#6b21a8; --rose-soft:rgba(107,33,168,.16); --brass:#9333ea; --glow:rgba(107,33,168,.30);
+  --bg-a:rgba(139,92,246,.34); --bg-b:rgba(167,139,250,.30); --bg-c:rgba(99,102,241,.22);
+  --bg-top:#f3ecff; --bg-bot:#dfd0ff;
+  --badge-sec:"RECUERDOS · LILA VIOLETA";
+}
+body[data-sec="tiempo"]{
+  --rose:#86198f; --rose-soft:rgba(134,25,143,.16); --brass:#c026d3; --glow:rgba(134,25,143,.30);
+  --bg-a:rgba(232,121,249,.34); --bg-b:rgba(168,85,247,.28); --bg-c:rgba(192,38,211,.22);
+  --bg-top:#fcf0ff; --bg-bot:#edd4ff;
+  --badge-sec:"TIEMPO · LILA MAGENTA";
+}
+body[data-sec="detalles"]{
+  --rose:#7e22ce; --rose-soft:rgba(126,34,206,.16); --brass:#9333ea; --glow:rgba(126,34,206,.30);
+  --bg-a:rgba(196,181,253,.38); --bg-b:rgba(192,132,252,.30); --bg-c:rgba(216,180,254,.26);
+  --bg-top:#f7f2ff; --bg-bot:#e7d9ff;
+  --badge-sec:"LO QUE CUIDO · LILA LAVANDA";
+}
+body[data-sec="sabado19"]{
+  --rose:#6d28d9; --rose-soft:rgba(109,40,217,.17); --brass:#a855f7; --glow:rgba(109,40,217,.34);
+  --bg-a:rgba(139,92,246,.38); --bg-b:rgba(192,132,252,.32); --bg-c:rgba(124,58,237,.26);
+  --bg-top:#f2ecff; --bg-bot:#dcd0ff;
+  --badge-sec:"SÁBADO 19 · LILA ÍNDIGO";
+}
+body[data-sec="pregunta"]{
+  --rose:#701a75; --rose-soft:rgba(112,26,117,.18); --brass:#c026d3; --glow:rgba(112,26,117,.35);
+  --bg-a:rgba(217,70,239,.36); --bg-b:rgba(147,51,234,.32); --bg-c:rgba(240,171,252,.28);
+  --bg-top:#fdf0ff; --bg-bot:#ead0ff;
+  --badge-sec:"ENAMORADA · LILA CORAZÓN";
+}
 
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -35,15 +83,32 @@ body{
   font-family:var(--sans);
   color:var(--ink);
   background:
-    radial-gradient(circle at 12% 10%, rgba(192,132,252,.34), transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(232,121,249,.26), transparent 48%),
-    radial-gradient(circle at 50% 92%, rgba(139,92,246,.22), transparent 54%),
-    linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    radial-gradient(circle at 12% 10%, var(--bg-a), transparent 48%),
+    radial-gradient(circle at 88% 18%, var(--bg-b), transparent 50%),
+    radial-gradient(circle at 50% 92%, var(--bg-c), transparent 56%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
   min-height:100vh;
   padding:max(14px,env(safe-area-inset-top)) 14px max(82px,env(safe-area-inset-bottom));
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
-  transition:background .35s ease;
+  transition:background .55s ease;
+}
+
+#flash-pestana{
+  position:fixed;
+  inset:0;
+  z-index:55;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle at 50% 25%, var(--glow), transparent 68%);
+  will-change:opacity,transform;
+}
+#flash-pestana.activo{
+  animation:destelloSec .42s ease-out forwards;
+}
+@keyframes destelloSec{
+  0%{opacity:.55;transform:scale(.97)}
+  100%{opacity:0;transform:scale(1.04)}
 }
 
 .wrap{
@@ -53,7 +118,6 @@ body{
   position:relative;
 }
 
-/* Portada vibrante lila */
 #portada{
   min-height:calc(100dvh - 48px);
   display:flex;
@@ -123,7 +187,6 @@ body{
 .btn-entrar:hover{transform:translate3d(0,-2px,0) scale(1.02)}
 .btn-entrar:active{transform:scale(.96)}
 
-/* App principal */
 #app{display:none}
 #app.visible{
   display:block;
@@ -136,9 +199,9 @@ body{
 
 .top-header{
   display:flex;
-  align-items:baseline;
+  align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:10px;
   padding:6px 2px 14px;
   border-bottom:1px solid var(--rule);
   margin-bottom:14px;
@@ -152,6 +215,27 @@ body{
   color:var(--ink);
 }
 .brand-title span{color:var(--rose)}
+.header-derecha{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.sello-ambiente{
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--rose);
+  background:var(--rose-soft);
+  border:1px solid rgba(147,51,234,.25);
+  padding:5px 11px;
+  border-radius:999px;
+  transition:all .35s ease;
+}
+.sello-ambiente::before{
+  content:var(--badge-sec);
+}
 .btn-volver-portada{
   background:rgba(255,255,255,.85);
   border:1px solid var(--rule);
@@ -184,7 +268,7 @@ nav button{
   border-radius:999px;
   padding:8px 15px;
   cursor:pointer;
-  transition:background .2s ease, color .2s ease, border-color .2s ease, transform .18s ease, box-shadow .2s ease;
+  transition:background .25s ease, color .25s ease, border-color .25s ease, transform .18s ease, box-shadow .25s ease;
   touch-action:manipulation;
 }
 nav button:hover{transform:translate3d(0,-1px,0)}
@@ -200,19 +284,24 @@ nav button.on{
 section{display:none}
 section.on{
   display:block;
-  animation:aparicionViva .3s ease both;
+  animation:entradaPestana .34s cubic-bezier(.2,1.2,.4,1) both;
+}
+@keyframes entradaPestana{
+  from{opacity:0;transform:translate3d(10px,8px,0) scale(.99)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
 
 .hoja{
   background:var(--card-bg);
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.76);
+  border:1px solid rgba(255,255,255,.78);
+  border-top:4px solid var(--rose);
   border-radius:24px;
   padding:24px 20px;
   margin-bottom:18px;
   box-shadow:0 14px 32px rgba(27,18,36,.08), 0 0 24px var(--rose-soft);
-  transition:box-shadow .25s ease;
+  transition:box-shadow .3s ease, border-top-color .35s ease;
 }
 
 h2.sec-titulo{
@@ -382,7 +471,7 @@ h2.sec-titulo{
   color:var(--rose);
 }
 
-/* Historia con detalle animado/GIF sobresaliente por fecha */
+/* Historia */
 .cronologia{
   display:flex;
   flex-direction:column;
@@ -427,7 +516,6 @@ h2.sec-titulo{
   line-height:1.4;
 }
 
-/* Detalle/GIF sobresaliente en cada fecha */
 .hito-badge-gif{
   position:relative;
   flex-shrink:0;
@@ -494,7 +582,31 @@ h2.sec-titulo{
   .hito-fecha{grid-column:1 / -1}
 }
 
-/* Razones expresivas sin puntos ni comas */
+/* Razones con filtros por faceta, buscador y lista de 65+ razones */
+.filtros-razones{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.filtro-btn{
+  border:1px solid var(--rule);
+  background:#ffffff;
+  color:var(--ink-soft);
+  border-radius:999px;
+  padding:6px 12px;
+  font:700 .78rem var(--sans);
+  cursor:pointer;
+  transition:all .18s ease;
+  touch-action:manipulation;
+}
+.filtro-btn.on{
+  background:var(--rose);
+  color:#ffffff;
+  border-color:var(--rose);
+  box-shadow:0 4px 12px var(--glow);
+}
+
 .razon-destacada-card{
   background:#ffffff;
   border:1px solid var(--rule);
@@ -502,6 +614,19 @@ h2.sec-titulo{
   padding:20px 18px;
   margin-bottom:14px;
   box-shadow:0 8px 22px var(--rose-soft);
+  animation:pulsoTarjeta .28s ease;
+}
+@keyframes pulsoTarjeta{
+  from{transform:scale(.98);opacity:.7}
+  to{transform:scale(1);opacity:1}
+}
+.razon-meta-fila{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
 }
 .razon-numero{
   font-size:.76rem;
@@ -509,39 +634,75 @@ h2.sec-titulo{
   letter-spacing:.1em;
   text-transform:uppercase;
   color:var(--brass);
-  margin-bottom:6px;
+}
+.razon-faceta-tag{
+  font-size:.72rem;
+  font-weight:800;
+  color:var(--rose);
+  background:var(--rose-soft);
+  padding:3px 10px;
+  border-radius:999px;
 }
 .razon-frase{
   font-family:var(--serif);
   font-style:italic;
   font-weight:700;
-  font-size:clamp(1.48rem, 5vw, 1.98rem);
+  font-size:clamp(1.42rem, 4.8vw, 1.92rem);
   line-height:1.25;
   color:var(--rose);
   margin-bottom:6px;
 }
 .razon-sub{
-  font-size:.98rem;
+  font-size:.96rem;
   color:var(--ink);
   font-weight:600;
+  line-height:1.45;
 }
 .razones-controles{
   display:flex;
   gap:10px;
   flex-wrap:wrap;
-  margin-bottom:18px;
+  align-items:center;
+  margin-bottom:14px;
+}
+.buscador-razon{
+  flex:1 1 200px;
+  padding:11px 15px;
+  border-radius:999px;
+  border:1px solid var(--rule);
+  background:#ffffff;
+  font:500 .9rem var(--sans);
+  color:var(--ink);
+  outline:none;
+}
+.buscador-razon:focus{
+  border-color:var(--rose);
+  box-shadow:0 0 0 3px var(--rose-soft);
+}
+.contador-filtrados{
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--ink-soft);
+  margin-bottom:10px;
 }
 .razones-lista{
   display:grid;
   grid-template-columns:1fr;
-  gap:9px;
+  gap:8px;
+  max-height:460px;
+  overflow-y:auto;
+  padding-right:4px;
 }
 .razon-fila{
-  padding:13px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 15px;
   border-radius:15px;
   background:#ffffff;
   border:1px solid var(--rule);
-  font-size:.98rem;
+  font-size:.95rem;
   font-weight:600;
   color:var(--ink);
   cursor:pointer;
@@ -554,6 +715,15 @@ h2.sec-titulo{
   border-color:var(--rose);
   color:var(--rose);
   box-shadow:0 4px 12px var(--rose-soft);
+}
+.razon-fila-faceta{
+  flex-shrink:0;
+  font-size:.7rem;
+  font-weight:800;
+  color:var(--ink-soft);
+  background:var(--paper);
+  padding:3px 9px;
+  border-radius:999px;
 }
 
 /* Galería */
@@ -608,7 +778,7 @@ h2.sec-titulo{
   color:var(--ink);
 }
 
-/* Sección de tiempo */
+/* Tiempo */
 .hitos-tiempo{
   display:grid;
   grid-template-columns:repeat(3, 1fr);
@@ -721,12 +891,13 @@ h2.sec-titulo{
   color:var(--ink);
 }
 
-/* Propuestas: Sábado 19 y Pregunta */
+/* Propuestas */
 .propuesta-card{
   background:var(--card-bg);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
   border:1px solid rgba(255,255,255,.78);
+  border-top:4px solid var(--rose);
   border-radius:24px;
   padding:26px 20px;
   text-align:center;
@@ -811,8 +982,8 @@ h2.sec-titulo{
   color:#ffffff;
   border:0;
   border-radius:999px;
-  padding:14px 28px;
-  font:700 1.02rem var(--sans);
+  padding:14px 24px;
+  font:700 .96rem var(--sans);
   cursor:pointer;
   box-shadow:0 10px 22px var(--glow);
   transition:font-size .18s ease, padding .18s ease, transform .18s ease;
@@ -837,7 +1008,6 @@ h2.sec-titulo{
   will-change:left,top;
 }
 
-/* Celebración al aceptar */
 .respuesta-si{
   display:none;
   padding:10px 6px;
@@ -885,7 +1055,6 @@ h2.sec-titulo{
   cursor:pointer;
 }
 
-/* Ondas y chispas animadas lila para gama media */
 .onda-toque{
   position:fixed;
   z-index:65;
@@ -926,7 +1095,6 @@ h2.sec-titulo{
   to{transform:translate3d(var(--dx), -48px, 0) scale(1.2);opacity:0}
 }
 
-/* Visor de foto */
 #visor{
   position:fixed;
   inset:0;
@@ -984,13 +1152,15 @@ h2.sec-titulo{
 </head>
 <body data-sec="carta">
 
+<div id="flash-pestana" aria-hidden="true"></div>
+
 <div class="wrap">
   <div id="portada">
     <div class="portada-marco">
       <div class="kicker">Una nota personal para ti</div>
       <h1>Hola, <em class="nombre">Caricia</em></h1>
       <p class="portada-bajada">
-        Escribí esto con calma y con verdad. No somos novios todavía pero me gustaría pedirte que seas mi enamorada y compartir contigo un espacio pensado desde lo que siento hoy.
+        Me costó bastante poner esto en palabras sin sonar raro ni forzado. No somos enamorados todavía, pero me gustaría pedirte que seas mi enamorada y mostrarte, con toda sinceridad, lo que me haces sentir.
       </p>
       <button class="btn-entrar" id="btn-entrar">Leer lo que escribí →</button>
     </div>
@@ -999,7 +1169,10 @@ h2.sec-titulo{
   <div id="app">
     <header class="top-header">
       <div class="brand-title">Para <span class="nombre">Caricia</span></div>
-      <button class="btn-volver-portada" id="btn-portada">Portada</button>
+      <div class="header-derecha">
+        <span class="sello-ambiente" id="sello-ambiente"></span>
+        <button class="btn-volver-portada" id="btn-portada">Portada</button>
+      </div>
     </header>
 
     <nav aria-label="Secciones">
@@ -1020,7 +1193,7 @@ h2.sec-titulo{
 
         <div class="video-box">
           <div class="video-top">
-            <span class="video-etiqueta">Video para acompañar la lectura</span>
+            <span class="video-etiqueta">Video que me hizo pensar en esto</span>
             <div class="video-acciones">
               <button class="btn-mini primario" id="btn-abrir-pantalla-completa">Abrir video completo</button>
               <a class="btn-mini" href="https://youtu.be/ObmXb67MWwc?si=37k_1gz1g6pwqrum" target="_blank" rel="noopener noreferrer">Abrir en YouTube ↗</a>
@@ -1040,36 +1213,36 @@ h2.sec-titulo{
         </div>
 
         <div class="carta-texto">
-          <p>Quizá se te haga raro leer esto y más porque lo escribo después de que me contaste tus miedos. Tal vez no creas lo que voy a decir pero no te prometo nada que no sea verdad: me gustas y poco a poco me gustas más. Hasta me dan ganas de decirte tantas cosas que a veces se me agolpan en el pecho.</p>
+          <p>Perdón si mando esto tarde o de madrugada, pero de verdad me toma tiempo escribir algo así. No porque quiera que suene poético o perfecto —bueno, un poco sí, jeje—, sino porque cuando estoy contigo o pienso en ti a veces se me mezcla todo y no sé bien cómo poner en palabras lo que siento. Y aun así quería escribirte después de que me contaste tus miedos, porque no quiero prometerte nada que no sea real: me gustas, y poco a poco me gustas más.</p>
+
+          <p>Me preguntaste por qué me gustas, y la verdad es que hay mil cosas, pero a veces no hace falta andar haciendo una lista ni enumerando nada. Cuando algo se siente de verdad, uno simplemente lo sabe, sin darle mil vueltas ni forzarlo. Contigo me pasa exactamente eso: no tengo que andar pensando tanto ni buscando frases rebuscadas, porque no es algo que se vaya armando de a poco. Es instantáneo; se siente en la piel, en el estómago, en las manos, en todo el cuerpo, como un río que pasa y te llena sin pedir permiso.</p>
+
+          <div class="cita-destacada">Si tienes que pensarlo, es que no lo has sentido</div>
+
+          <p>Viendo el video y pensando en todo esto, me di cuenta de que, aunque parezca loco por el tiempo que llevamos hablando, eres como esa palabra en alemán —<em>Lebenslanger Schicksalsschatz</em>, algo así como un tesoro eterno del destino—. No es una casualidad pasajera ni un capricho del momento; es una certeza tranquila que se queda.</p>
+
+          <p>Al principio yo quería parecer alguien más serio o más maduro, pero divertido, para no quedar mal. Al final no tuve que fingir nada: solo ser yo y verte ser tú. Eres tan dulce, tan sensible y tienes tantas cosas bonitas que no termino de explicarlas. Cuando estás cerca, todo se vuelve más suave.</p>
+
+          <p>Me preguntaste qué pasaría si con el tiempo me canso, y te lo digo de frente: eso no va a pasar. Estoy tan seguro de lo que siento que de verdad sería capaz de gritarlo si hiciera falta, empezando por mis compañeros de trabajo si se diera el caso. Me encanta hablar contigo, te lo he dicho y te lo voy a repetir las veces que sean necesarias.</p>
 
           <div class="cita-destacada">Me gustas y poco a poco me gustas más</div>
 
-          <p>Al principio quería parecer alguien serio pero divertido aparentar ser más maduro. Al final no tuve que fingir nada: solo ser yo y verte ser tú. Eres tan dulce tan sensible y tantas cosas más que no acabaría de explicarlas. Cuando estás cerca todo lo demás se vuelve más suave y más luminoso.</p>
+          <p>Todavía no se me olvida la madrugada en que nos dimos nuestro primer beso. Honestamente no podía creerlo y a veces sigo sin creerlo. Me pregunto si tú también sientes algo parecido o si a ti también se te quedó marcado de alguna manera. Cada vez que sé que nos vamos a ver me pongo nervioso, no sé bien cómo esperarte, y me gusta ese nervio porque significa que me importas de verdad.</p>
 
-          <p>Me preguntaste qué pasaría si con el tiempo me canso y eso no va a pasar. Esa madrugada en que nos dimos nuestro primer beso no podía creerlo y aún sigo sin poder creerlo. Eres tan hermosa y cada vez que nos vemos no sé qué hacer ni cómo esperarte porque me pones nervioso. Me gusta ese sentimiento que causas en mí y mientras más te conozco más me gustas en todos los sentidos.</p>
+          <p>Sé que tal vez no te guste hablar mucho de estos temas, o que puedas pensar que al principio todos dicen cosas bonitas y luego cambian. Entiendo esa desconfianza, pero yo no soy así y te lo voy a demostrar con hechos, no solo con palabras. Hablemos de lo que sea, o si quieres que baile en medio de una plaza o cante donde sea, créeme que soy capaz. Hagamos locuras, cosas inesperadas; no por presumir ni por probar nada, sino porque me nace hacerlas cuando se trata de ti. Déjame mostrarte hasta dónde puedo llegar y cómo puedo mejorar cada día.</p>
 
-          <p>Aunque tal vez sea muy pronto para decirlo espero poder empezar algo bonito junto a ti y dar el paso para que seas mi enamorada. A veces soy lento o me trabo ya te diste cuenta. Lo que más quiero ahora es disfrutar y recordar los momentos que tenemos. Quiero estar ahí pero sin que te sientas presionada: libre y poder ser esa persona que eliges siempre porque yo siempre te elegiré.</p>
+          <p>No sé si hoy sientas algo más que gusto por mí, y está bien; no te apuro. Como te dije, no me voy a rendir. Soy capaz de correr hacia donde sea por ti si hace falta. Y si en algún momento me gustó tanto pensar en esa historia de cómo se conocen las personas que importan, es porque contigo siento que cada tropiezo del pasado me trajo hasta este punto: verte, escucharte, reírme contigo y quererte bien.</p>
 
           <div class="cita-destacada">Siempre te elegiré</div>
 
-          <p>Me preguntaste por qué me gustas. Es algo instantáneo que pasa como el aire que está ahí como el agua que fluye: se siente en la piel y en el estómago surge y no desaparece. No es una casualidad pasajera es una certeza tranquila que se queda.</p>
+          <p>No te pido que te alejes de nadie ni que dejes de ser tú: ten tus amigos, cuéntame tus historias, sé libre. Solo quiero ser esa persona a la que eliges, así como yo siempre te voy a elegir. Quiero abrazarte cuando lo necesites y cuando no también, recordarte que eres hermosa por fuera y por dentro, y que me gusta todo de ti, incluso las partes que tú creas que son tus defectos.</p>
 
-          <p>No sé si me creas pero me estaba rindiendo de encontrar a alguien. Creía que ya había terminado para mí. Sé que no soy alguien especial ni el más atractivo ni tengo una vida perfecta ni sé usar bien las palabras. Pero contigo siento que puedo dar algo real. No solo quiero estar en los momentos felices quiero estar en los malos también en todos si me lo permites.</p>
+          <p>No recuerdo exactamente la primera vez que entraste a mi trabajo, te mentiría si dijera que sí. Pero en algún momento te volviste el motivo de esperar a que llegaras y de hacer mis noches mejores. Nunca voy a olvidar ese martes 29 de septiembre a las 9 de la noche, ni nuestra primera salida, ni nuestro primer beso.</p>
 
-          <p>A veces pienso que me hubiera gustado conocerte antes pero a la vez creo que antes lo habría arruinado. Me gustó coincidir contigo ahora y siento que todos estos años por fin valieron la pena. Cada tropiezo del pasado parece haberme traído hasta este instante contigo.</p>
-
-          <div class="cita-destacada">Quiero estar contigo de verdad</div>
-
-          <p>Quiero estar contigo de verdad. No un día no una semana no un mes no un año: sin pensar en el mañana. No quiero ser alguien más en tu vida quiero ser ese chico que te abraza cuando lo necesitas e incluso cuando no y que te recuerda cada vez que eres hermosa no solo por fuera sino por dentro. Que me muestres cada parte de ti no solo lo mejor sino también lo que tú consideres malo y que sepas que todo de ti me va a encantar. Vivir todo tipo de experiencias desde las más tranquilas hasta las más locas. Que no te alejes de nadie que tengas tus amigos porque me gusta igual cuando me cuentas tus historias. Que seas libre pero que siempre me elijas así como yo siempre te elegiré.</p>
-
-          <p>No recuerdo la primera vez que entraste a mi trabajo te mentiría si dijera que sí. Pero en algún punto te volviste la razón de esperar a que entres y de alegrarme las noches. No olvidaré la primera vez que salimos ese martes 29 de septiembre a las 9 de la noche ni mucho menos ese primer beso que nos dimos.</p>
-
-          <p>Me encanta la paz que siento cuando estamos compartiendo algo sencillo incluso en los silencios. Si algún día dudas de lo que vales o de lo que significas para mí ojalá puedas mirar esto y recordar que tienes un lugar muy especial en mi vida y en mis pensamientos de cada día.</p>
-
-          <p>Hoy aunque haya un millón de personas en el mundo solo quiero ver tu sonrisa charlar y hablar de lo que sea. Y la verdad quiero ir caminando por la calle y que digan wow cómo es que un chico como él sale con una chica como ella. En la vida todo es un riesgo y como dicen el que no se arriesga puede perder y no quiero perder la oportunidad de estar contigo. Apuesto por ti y créeme: estoy dispuesto a quedarme acá para ti.</p>
+          <p>Si algún día dudas de lo que vales o de lo que significas para mí, ojalá vuelvas aquí y recuerdes esto: tienes un lugar muy especial en mi vida y en mis pensamientos de todos los días. Apuesto por ti y estoy dispuesto a quedarme aquí para ti.</p>
 
           <div class="despedida">
-            <span class="saludo">Gracias por existir y por hacerme sentir tanto</span>
+            <span class="saludo">Que descanses bien, linda noche</span>
             <span class="firma">— Erick</span>
           </div>
         </div>
@@ -1195,18 +1368,33 @@ h2.sec-titulo{
     <section id="razones">
       <div class="hoja">
         <h2 class="sec-titulo">Lo que me encanta de ti</h2>
-        <p class="sec-sub">Toca el botón o elige una línea para ver otra razón más.</p>
+        <p class="sec-sub">Todas tus facetas me fascinan: lo tierna lo atrevida lo divertida lo directa que eres y cómo te esfuerzas en todo.</p>
 
-        <div class="razon-destacada-card">
-          <div class="razon-numero" id="razon-indice">Razón 1 de 9</div>
+        <div class="filtros-razones" id="filtros-razones">
+          <button class="filtro-btn on" data-faceta="Todas">Todas</button>
+          <button class="filtro-btn" data-faceta="Tierna">Tierna</button>
+          <button class="filtro-btn" data-faceta="Atrevida">Atrevida</button>
+          <button class="filtro-btn" data-faceta="Divertida">Divertida</button>
+          <button class="filtro-btn" data-faceta="Directa">Directa</button>
+          <button class="filtro-btn" data-faceta="Esfuerzo">Trabajo y estudio</button>
+          <button class="filtro-btn" data-faceta="Lo que quiero">Lo que quiero contigo</button>
+        </div>
+
+        <div class="razon-destacada-card" id="razon-card">
+          <div class="razon-meta-fila">
+            <span class="razon-numero" id="razon-indice">Razón 1 de 65</span>
+            <span class="razon-faceta-tag" id="razon-faceta">Tierna</span>
+          </div>
           <div class="razon-frase" id="razon-titulo">Tu dulzura sin filtro</div>
           <div class="razon-sub" id="razon-texto">Hablas con una ternura que me desarma y me hace sentir en paz</div>
         </div>
 
         <div class="razones-controles">
           <button class="btn-si" id="btn-otra-razon">Ver otra razón más</button>
+          <input type="search" class="buscador-razon" id="buscador-razon" placeholder="Buscar por palabra o faceta...">
         </div>
 
+        <div class="contador-filtrados" id="contador-filtrados">Mostrando 65 razones</div>
         <div class="razones-lista" id="razones-lista"></div>
       </div>
     </section>
@@ -1279,8 +1467,8 @@ h2.sec-titulo{
             <span>Que nunca te sientas presionada ni encerrada. Quiero ser alguien que suma tranquilidad y alegría no alguien que aprieta.</span>
           </div>
           <div class="cuidado-card">
-            <b>Decirte lo que siento sin vueltas</b>
-            <span>Que no tengas que adivinar si me importas. Prefiero demostrarte con hechos y palabras claras lo mucho que me gustas.</span>
+            <b>Demostrar que no es solo al inicio</b>
+            <span>Que veas con hechos que sigo estando ahí, mejorando cada día y disfrutando hacer cosas por ti sin que sea una carga.</span>
           </div>
           <div class="cuidado-card">
             <b>Ir paso a paso a nuestro ritmo</b>
@@ -1383,17 +1571,84 @@ const FRASES_CORTAS = [
   "Contigo todo es más bonito y más real"
 ];
 
-/* Razones expresivas sin puntos ni comas */
+/* 65 razones organizadas por facetas: Tierna, Atrevida, Divertida, Directa, Esfuerzo y Lo que quiero */
 const RAZONES = [
-  ["Tu dulzura sin filtro", "Hablas con una ternura que me desarma y me hace sentir en paz"],
-  ["Cómo me pones nervioso", "Saber que te voy a ver me acelera el corazón de la forma más bonita"],
-  ["Las charlas contigo", "Contigo cualquier tema se vuelve interesante y las horas desaparecen"],
-  ["Tu sensibilidad", "Sientes las cosas de verdad y eso hace que todo a tu lado se sienta vivo"],
-  ["Tu forma de ser tú", "No tienes que actuar ni aparentar nada y así tal cual me encantas"],
-  ["La calma que me das", "Incluso en silencio estar cerca tuyo me da una tranquilidad enorme"],
-  ["Las ganas de verte llegar", "Esperarte en mis turnos o en cada salida se volvió mi parte favorita"],
-  ["Tu mirada sincera", "Cuando me miras así siento que todo lo demás pasa a segundo plano"],
-  ["Lo real que se siente todo", "A tu lado no hace falta fingir nada y eso vale oro"]
+  /* Tierna */
+  ["Tu dulzura sin filtro", "Hablas con una ternura que me desarma y me hace sentir en paz", "Tierna"],
+  ["Cómo me pones nervioso", "Saber que te voy a ver me acelera el corazón de la forma más bonita", "Tierna"],
+  ["La calma que me das", "Incluso en silencio estar cerca tuyo me da una tranquilidad enorme", "Tierna"],
+  ["Tu mirada sincera", "Cuando me miras así siento que todo lo demás pasa a segundo plano", "Tierna"],
+  ["Lo sensible que eres", "Sientes las cosas de verdad y eso hace que todo a tu lado se sienta vivo", "Tierna"],
+  ["Cómo cuidas los detalles", "A veces un gesto chiquito tuyo me deja pensando todo el día", "Tierna"],
+  ["Tu lado más suave", "Cuando bajas la guardia y te muestras tierna me enamora más tu esencia", "Tierna"],
+  ["Los abrazos que dan hogar", "Abrazarte se siente como encontrar un lugar seguro después de todo", "Tierna"],
+  ["Tu voz cuando estás tranquila", "Tiene algo que baja el ruido del mundo y me hace escucharte con más ganas", "Tierna"],
+  ["Ese primer beso que no olvido", "Esa madrugada quedó marcada en mí de una manera que todavía me sorprende", "Tierna"],
+  ["Lo bonito de verte ser tú", "No tienes que actuar ni aparentar nada y así tal cual me encantas", "Tierna"],
+
+  /* Atrevida (lado picaresco / pervertidito / cómplice) */
+  ["Tu lado pervertidito", "Que pases de lo más tierna a tirar comentarios picarescos me toma desprevenido y me encanta", "Atrevida"],
+  ["El contraste de tus facetas", "Tener esa mezcla entre dulzura y picardía hace que contigo nunca haya monotonía", "Atrevida"],
+  ["Cómo sueltas indirectas con chispa", "Cuando dices algo con doble sentido y mantienes la calma me haces reír y ponerme atento", "Atrevida"],
+  ["La química cuando nos acercamos", "Se siente en el aire y en el cuerpo cuando la conversación se vuelve más cómplice", "Atrevida"],
+  ["Tu confianza sin tabúes", "Poder hablar de cosas íntimas o atrevidas sin fingir mojigatería se siente súper real", "Atrevida"],
+  ["Esa chispa que enciende todo", "Un comentario tuyo basta para cambiar el ambiente por completo", "Atrevida"],
+  ["Cómo juegas con los silencios", "A veces no hace falta decir nada para notar lo atrevida que puedes ser", "Atrevida"],
+  ["Que no te asusta lo intenso", "Cuando hay tensión bonita o ganas reales no te escondes detrás de máscaras", "Atrevida"],
+  ["Lo impredecible de tu picardía", "Justo cuando creo que ya conozco tu lado dulce sacas tu lado más atrevido", "Atrevida"],
+  ["Cómo me haces sentir en la piel", "No es solo cabeza es sentirlo en la piel en las manos y en todo el cuerpo", "Atrevida"],
+  ["Esa complicidad a solas", "Cuando estamos solos la confianza se nota en cada mirada y cada broma", "Atrevida"],
+
+  /* Divertida */
+  ["Lo divertida que eres", "Contigo las risas salen solas sin forzar chistes ni actuar", "Divertida"],
+  ["Las charlas contigo", "Contigo cualquier tema se vuelve interesante y las horas desaparecen", "Divertida"],
+  ["Tu humor espontáneo", "Dices ocurrencias en el momento exacto y me sacas una risa genuina", "Divertida"],
+  ["Cómo me haces reír hasta tarde", "Hablando contigo se me pasa el cansancio de todo el día", "Divertida"],
+  ["Que no te tomas todo tan en serio", "Saber reírnos de cosas simples hace que estar contigo sea ligero", "Divertida"],
+  ["Tus reacciones naturales", "La forma en que te sorprendes o te ríes es súper auténtica", "Divertida"],
+  ["Las ocurrencias en cada salida", "Desde una pizza o un pollito hasta cualquier plan simple se vuelve divertido", "Divertida"],
+  ["Lo bien que encajamos charlando", "Me encanta hablar contigo y te lo repetiría mil veces sin cansarme", "Divertida"],
+  ["Tu energía cuando estás animada", "Cuando estás contenta contagias ganas de disfrutar el momento", "Divertida"],
+  ["Que haces simple lo cotidiano", "Incluso un café o una caminata contigo se siente distinto", "Divertida"],
+  ["Las ganas de hacer locuras sanas", "Contigo me nace animarme a cosas inesperadas solo porque se trata de ti", "Divertida"],
+
+  /* Directa */
+  ["Que dices las cosas directas", "No andas con rodeos raros cuando algo te gusta o te molesta y eso lo valoro muchísimo", "Directa"],
+  ["Cómo te expresas de bien", "Sabes decir lo que piensas con claridad y sin complicar las cosas", "Directa"],
+  ["Tu franqueza al hablar", "Prefiero mil veces tu sinceridad directa que palabras bonitas vacías", "Directa"],
+  ["Que no me haces adivinar todo", "Cuando hablas claro ahorras confusiones y construyes confianza real", "Directa"],
+  ["Tu seguridad para decir lo que sientes", "Tener la valentía de hablar de frente muestra carácter", "Directa"],
+  ["Cómo pones los puntos sobre las íes", "Cuando hablas serio y directo se nota que sabes lo que quieres", "Directa"],
+  ["La honestidad de tus miedos", "Contarme lo que te da miedo o te frena me hace querer cuidarte mejor", "Directa"],
+  ["Que no finges gusto donde no hay", "Si algo te gusta se nota y si no también eso es ser real", "Directa"],
+  ["Tu forma clara de comunicar", "Entenderte es fácil porque dices lo que pasa tal cual es", "Directa"],
+  ["El respeto con el que hablas", "Incluso cuando eres directa mantienes tu forma de ser", "Directa"],
+  ["Que me hablas sin máscaras", "Estar contigo no se siente como un juego de apariencias", "Directa"],
+
+  /* Esfuerzo (trabajo duro, estudio y dedicación) */
+  ["Lo mucho que trabajas", "Ver que te esfuerzas en tu trabajo me genera un respeto enorme", "Esfuerzo"],
+  ["Tu disciplina para estudiar", "Sacar tiempo y energía para estudiar dice mucho de lo que quieres lograr", "Esfuerzo"],
+  ["Cómo te esfuerzas cada día", "No te quedas esperando que las cosas caigan del cielo sino que le metes ganas", "Esfuerzo"],
+  ["Tu responsabilidad real", "Cumplir con tus obligaciones aunque estés cansada es admirable", "Esfuerzo"],
+  ["Las ganas de salir adelante", "Ver tu empuje me motiva a mí también a mejorar cada día", "Esfuerzo"],
+  ["Cómo manejas días pesados", "A pesar del cansancio del trabajo y los estudios sigues adelante", "Esfuerzo"],
+  ["Tu compromiso con tus metas", "Tomarte en serio lo que estudias y haces habla de tu madurez", "Esfuerzo"],
+  ["El valor del esfuerzo diario", "Me gusta admirar a alguien que construye lo suyo con trabajo real", "Esfuerzo"],
+  ["Cómo sacas tiempo a pesar de todo", "Que aun con tus ocupaciones busques momentos para hablar es algo que valoro", "Esfuerzo"],
+  ["Tu constancia silenciosa", "No necesitas presumir tu esfuerzo para que se note que eres luchadora", "Esfuerzo"],
+  ["Que me inspiras a ser mejor", "Ver tu esfuerzo me da ganas de demostrar con hechos hasta dónde puedo llegar", "Esfuerzo"],
+
+  /* Lo que quiero contigo */
+  ["Que seas mi enamorada", "Quiero dar el paso contigo con calma con cariño y sin presiones", "Lo que quiero"],
+  ["Pasar todo el sábado 19 contigo", "Quiero un día entero sin reloj para estar solo contigo y cuidarte", "Lo que quiero"],
+  ["Elegirnos todos los días", "Yo siempre te elegiré y quiero ser esa persona a la que tú eliges", "Lo que quiero"],
+  ["Abrazarte cuando quieras y cuando no", "Quiero abrazarte en tus días buenos y también cuando necesites un respiro", "Lo que quiero"],
+  ["Cuidar tu libertad y tus amistades", "Quiero que seas libre con tus amigos y tus historias sin que nada te limite", "Lo que quiero"],
+  ["Demostrarte con hechos que no cambio", "No quiero que quede en palabras bonitas del inicio sino en constancia real", "Lo que quiero"],
+  ["No rendirme contigo", "Aunque hoy sientas solo gusto no me voy a rendir ni a apurarte", "Lo que quiero"],
+  ["Estar en los días buenos y difíciles", "Quiero acompañarte no solo cuando todo es fácil sino también cuando pesa", "Lo que quiero"],
+  ["Seguir sumando salidas y risas", "Desde la primera pizza hasta todo lo que está por venir contigo", "Lo que quiero"],
+  ["Que sepas lo mucho que vales", "Quiero recordarte siempre lo valiosa que eres por fuera y por dentro", "Lo que quiero"]
 ];
 
 const BURLAS_NO = [
@@ -1420,10 +1675,18 @@ document.querySelectorAll(".nombre").forEach(el => el.textContent = NOMBRE);
 /* Portada <-> App */
 const portadaEl = document.getElementById("portada");
 const appEl = document.getElementById("app");
+const flashPestana = document.getElementById("flash-pestana");
+
+function dispararFlashPestana(){
+  flashPestana.classList.remove("activo");
+  void flashPestana.offsetWidth;
+  flashPestana.classList.add("activo");
+}
 
 function entrarApp(){
   portadaEl.classList.add("oculto");
   appEl.classList.add("visible");
+  dispararFlashPestana();
   window.scrollTo({top:0, behavior:"instant"});
 }
 function volverPortada(){
@@ -1444,7 +1707,7 @@ setInterval(() => {
   rotadorEl.textContent = FRASES_CORTAS[idxFrase];
 }, 4500);
 
-/* Video: apertura limpia o completa / YouTube */
+/* Video */
 const videoMarco = document.getElementById("video-marco");
 const videoPoster = document.getElementById("video-poster");
 const videoAyuda = document.getElementById("video-ayuda");
@@ -1511,44 +1774,110 @@ navBtns.forEach(btn => {
     navBtns.forEach(b => b.classList.toggle("on", b === btn));
     secciones.forEach(sec => sec.classList.toggle("on", sec.id === destino));
     document.body.dataset.sec = destino;
+    dispararFlashPestana();
     window.scrollTo({top:0, behavior:"smooth"});
   });
 });
 
-/* Razones */
-let razonActual = 0;
+/* Razones con filtros por faceta y búsqueda */
+let facetaActiva = "Todas";
+let textoBusqueda = "";
+let razonSeleccionadaGlobal = 0;
+
+const razonCardEl = document.getElementById("razon-card");
 const razonIndiceEl = document.getElementById("razon-indice");
+const razonFacetaEl = document.getElementById("razon-faceta");
 const razonTituloEl = document.getElementById("razon-titulo");
 const razonTextoEl = document.getElementById("razon-texto");
 const razonesListaEl = document.getElementById("razones-lista");
+const contadorFiltradosEl = document.getElementById("contador-filtrados");
+const buscadorRazonEl = document.getElementById("buscador-razon");
+const filtroBtns = [...document.querySelectorAll(".filtro-btn")];
 
-function renderizarRazones(){
+function obtenerRazonesFiltradas(){
+  const q = textoBusqueda.trim().toLowerCase();
+  return RAZONES
+    .map((item, globalIdx) => ({ item, globalIdx }))
+    .filter(({ item: [tit, det, fac] }) => {
+      const okFaceta = facetaActiva === "Todas" || fac === facetaActiva;
+      const okTexto = !q || tit.toLowerCase().includes(q) || det.toLowerCase().includes(q) || fac.toLowerCase().includes(q);
+      return okFaceta && okTexto;
+    });
+}
+
+function mostrarRazonGlobal(globalIdx){
+  razonSeleccionadaGlobal = ((globalIdx % RAZONES.length) + RAZONES.length) % RAZONES.length;
+  const [tit, det, fac] = RAZONES[razonSeleccionadaGlobal];
+  razonIndiceEl.textContent = `Razón ${razonSeleccionadaGlobal + 1} de ${RAZONES.length}`;
+  razonFacetaEl.textContent = fac;
+  razonTituloEl.textContent = tit;
+  razonTextoEl.textContent = det;
+  razonCardEl.style.animation = "none";
+  void razonCardEl.offsetWidth;
+  razonCardEl.style.animation = "";
+
+  [...razonesListaEl.children].forEach(el => {
+    el.classList.toggle("activa", Number(el.dataset.gidx) === razonSeleccionadaGlobal);
+  });
+}
+
+function renderizarListaRazones(){
+  const filtradas = obtenerRazonesFiltradas();
+  contadorFiltradosEl.textContent = filtradas.length === RAZONES.length
+    ? `Mostrando las ${RAZONES.length} razones`
+    : `Mostrando ${filtradas.length} de ${RAZONES.length} razones (${facetaActiva})`;
+
   razonesListaEl.innerHTML = "";
-  RAZONES.forEach(([tit], i) => {
+  if(!filtradas.length){
+    razonesListaEl.innerHTML = `<div class="razon-fila">No encontré ninguna razón con ese filtro — prueba borrar o cambiar de pestaña de faceta</div>`;
+    return;
+  }
+
+  filtradas.forEach(({ item: [tit, , fac], globalIdx }) => {
     const fila = document.createElement("div");
-    fila.className = "razon-fila" + (i === razonActual ? " activa" : "");
-    fila.textContent = tit;
-    fila.addEventListener("click", () => seleccionarRazon(i));
+    fila.className = "razon-fila" + (globalIdx === razonSeleccionadaGlobal ? " activa" : "");
+    fila.dataset.gidx = String(globalIdx);
+
+    const spanTit = document.createElement("span");
+    spanTit.textContent = tit;
+
+    const spanFac = document.createElement("span");
+    spanFac.className = "razon-fila-faceta";
+    spanFac.textContent = fac;
+
+    fila.append(spanTit, spanFac);
+    fila.addEventListener("click", () => mostrarRazonGlobal(globalIdx));
     razonesListaEl.appendChild(fila);
   });
 }
 
-function seleccionarRazon(i){
-  razonActual = ((i % RAZONES.length) + RAZONES.length) % RAZONES.length;
-  const [tit, det] = RAZONES[razonActual];
-  razonIndiceEl.textContent = `Razón ${razonActual + 1} de ${RAZONES.length}`;
-  razonTituloEl.textContent = tit;
-  razonTextoEl.textContent = det;
-  [...razonesListaEl.children].forEach((el, idx) => {
-    el.classList.toggle("activa", idx === razonActual);
+filtroBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    facetaActiva = btn.dataset.faceta;
+    filtroBtns.forEach(b => b.classList.toggle("on", b === btn));
+    renderizarListaRazones();
+    const filtradas = obtenerRazonesFiltradas();
+    if(filtradas.length){
+      mostrarRazonGlobal(filtradas[0].globalIdx);
+    }
   });
-}
+});
+
+buscadorRazonEl.addEventListener("input", () => {
+  textoBusqueda = buscadorRazonEl.value;
+  renderizarListaRazones();
+});
 
 document.getElementById("btn-otra-razon").addEventListener("click", () => {
-  seleccionarRazon(razonActual + 1);
+  const filtradas = obtenerRazonesFiltradas();
+  if(!filtradas.length) return;
+  const posActual = filtradas.findIndex(x => x.globalIdx === razonSeleccionadaGlobal);
+  const siguiente = filtradas[(posActual + 1) % filtradas.length];
+  mostrarRazonGlobal(siguiente.globalIdx);
 });
-seleccionarRazon(0);
-renderizarRazones();
+
+renderizarListaRazones();
+mostrarRazonGlobal(0);
 
 /* Fotos */
 const rejillaFotos = document.getElementById("rejilla-fotos");
@@ -1624,10 +1953,10 @@ function actualizarTiempo(){
 actualizarTiempo();
 setInterval(actualizarTiempo, 1000);
 
-/* Efectos vivos al tocar para celulares de gama media */
+/* Efectos vivos al tocar */
 let ultimoToqueEfecto = 0;
 document.addEventListener("pointerdown", e => {
-  if(e.target.closest("button, a, .hito, .razon-fila, .ficha-foto")) return;
+  if(e.target.closest("button, a, input, .hito, .razon-fila, .ficha-foto")) return;
   const ahora = Date.now();
   if(ahora - ultimoToqueEfecto < 140) return;
   ultimoToqueEfecto = ahora;
@@ -1696,8 +2025,8 @@ document.querySelectorAll(".propuesta-card").forEach(card => {
     if(e && e.cancelable) e.preventDefault();
     escapes++;
     const paso = Math.min(escapes, 6);
-    btnSi.style.fontSize = (1.02 + paso * 0.055).toFixed(2) + "rem";
-    btnSi.style.padding = (14 + paso * 1.5) + "px " + (28 + paso * 3) + "px";
+    btnSi.style.fontSize = (.96 + paso * 0.05).toFixed(2) + "rem";
+    btnSi.style.padding = (14 + paso * 1.5) + "px " + (24 + paso * 3) + "px";
     btnNo.textContent = BURLAS_NO[(escapes - 1) % BURLAS_NO.length];
     aviso.textContent = "Mira cómo crece el Sí cada vez que esquivas el botón";
 
