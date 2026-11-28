@@ -8,25 +8,25 @@
 <style>
 :root{
   --paper:#f6efe6;
-  --paper-2:#efe4d6;
+  --paper-2:#ede0cf;
   --ink:#1b1619;
   --ink-soft:#584950;
   --rose:#9e2a4b;
   --rose-soft:rgba(158,42,75,.11);
   --brass:#8f6528;
   --rule:rgba(27,22,25,.14);
-  --card-bg:rgba(255,252,247,.78);
+  --card-bg:rgba(255,252,247,.84);
   --serif:'Fraunces',Georgia,serif;
   --sans:'Plus Jakarta Sans',system-ui,sans-serif;
 }
 
-/* Cambios cromáticos sutiles al navegar, manteniendo estética editorial ligera y rápida */
 body[data-sec="historia"]{ --rose:#2c4c7e; --rose-soft:rgba(44,76,126,.11); }
 body[data-sec="razones"]{ --rose:#8e2948; --rose-soft:rgba(142,41,72,.11); }
 body[data-sec="fotos"]{ --rose:#6b3b75; --rose-soft:rgba(107,59,117,.11); }
 body[data-sec="tiempo"]{ --rose:#8c4824; --rose-soft:rgba(140,72,36,.11); }
 body[data-sec="sabado19"]{ --rose:#8b3149; --rose-soft:rgba(139,49,73,.11); }
 body[data-sec="pregunta"]{ --rose:#1f6152; --rose-soft:rgba(31,97,82,.12); }
+body[data-sec="detalles"]{ --rose:#7a3858; --rose-soft:rgba(122,56,88,.12); }
 
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -34,11 +34,11 @@ body{
   font-family:var(--sans);
   color:var(--ink);
   background:
-    radial-gradient(circle at 12% 8%, rgba(212,140,158,.16), transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(196,154,92,.14), transparent 44%),
+    radial-gradient(circle at 12% 8%, rgba(212,140,158,.18), transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(196,154,92,.16), transparent 46%),
     linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
   min-height:100vh;
-  padding:max(14px,env(safe-area-inset-top)) 14px max(72px,env(safe-area-inset-bottom));
+  padding:max(14px,env(safe-area-inset-top)) 14px max(76px,env(safe-area-inset-bottom));
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
@@ -50,27 +50,25 @@ body{
   position:relative;
 }
 
-/* Portada de entrada limpia y veloz (funciona en gama baja) */
+/* Portada de entrada refinada */
 #portada{
   min-height:calc(100dvh - 48px);
   display:flex;
   flex-direction:column;
   justify-content:center;
   padding:22px 6px;
-  transition:opacity .35s ease, transform .35s ease;
 }
-#portada.oculto{
-  display:none;
-}
+#portada.oculto{display:none}
 .portada-marco{
   background:var(--card-bg);
   border:1px solid var(--rule);
+  border-top:4px solid var(--rose);
   border-radius:24px;
-  padding:28px 22px;
-  box-shadow:0 12px 32px rgba(27,22,25,.07);
+  padding:30px 22px;
+  box-shadow:0 14px 34px rgba(27,22,25,.08);
 }
 .kicker{
-  font-size:.76rem;
+  font-size:.75rem;
   font-weight:700;
   letter-spacing:.14em;
   text-transform:uppercase;
@@ -86,10 +84,7 @@ body{
   color:var(--ink);
   margin-bottom:14px;
 }
-.portada-marco h1 em{
-  color:var(--rose);
-  font-style:italic;
-}
+.portada-marco h1 em{color:var(--rose)}
 .portada-bajada{
   font-size:1rem;
   line-height:1.68;
@@ -109,25 +104,22 @@ body{
   color:#fffaf7;
   font:700 .98rem var(--sans);
   box-shadow:0 8px 20px rgba(158,42,75,.24);
-  transition:transform .18s ease, opacity .18s ease;
+  transition:transform .16s ease, box-shadow .16s ease;
   touch-action:manipulation;
 }
 .btn-entrar:active{transform:scale(.97)}
 
 /* App principal */
-#app{
-  display:none;
-}
+#app{display:none}
 #app.visible{
   display:block;
-  animation:aparicionSuave .35s ease both;
+  animation:aparicionSuave .32s ease both;
 }
 @keyframes aparicionSuave{
-  from{opacity:0;transform:translate3d(0,10px,0)}
+  from{opacity:0;transform:translate3d(0,8px,0)}
   to{opacity:1;transform:translate3d(0,0,0)}
 }
 
-/* Barra superior tipo índice editorial */
 .top-header{
   display:flex;
   align-items:baseline;
@@ -147,7 +139,7 @@ body{
 }
 .brand-title span{color:var(--rose)}
 .btn-volver-portada{
-  background:none;
+  background:rgba(255,253,249,.75);
   border:1px solid var(--rule);
   border-radius:999px;
   padding:6px 12px;
@@ -171,12 +163,12 @@ nav button{
   flex:0 0 auto;
   font:600 .84rem var(--sans);
   color:var(--ink-soft);
-  background:rgba(255,252,247,.62);
+  background:rgba(255,252,247,.68);
   border:1px solid var(--rule);
   border-radius:999px;
   padding:8px 14px;
   cursor:pointer;
-  transition:background .18s ease, color .18s ease, border-color .18s ease;
+  transition:background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
   touch-action:manipulation;
 }
 nav button.on{
@@ -184,12 +176,13 @@ nav button.on{
   color:#fffaf7;
   border-color:var(--rose);
   font-weight:700;
+  box-shadow:0 4px 12px rgba(27,22,25,.12);
 }
 
 section{display:none}
 section.on{
   display:block;
-  animation:aparicionSuave .28s ease both;
+  animation:aparicionSuave .26s ease both;
 }
 
 .hoja{
@@ -198,7 +191,7 @@ section.on{
   border-radius:22px;
   padding:24px 20px;
   margin-bottom:18px;
-  box-shadow:0 8px 24px rgba(27,22,25,.05);
+  box-shadow:0 10px 26px rgba(27,22,25,.05);
 }
 
 h2.sec-titulo{
@@ -216,7 +209,7 @@ h2.sec-titulo{
   margin-bottom:20px;
 }
 
-/* Reproductor de video a ancho completo y apertura directa/completa */
+/* Reproductor de video */
 .video-box{
   border:1px solid var(--rule);
   border-radius:18px;
@@ -289,7 +282,7 @@ h2.sec-titulo{
 .video-play-overlay{
   position:relative;
   z-index:2;
-  background:rgba(27,22,25,.84);
+  background:rgba(27,22,25,.85);
   color:#fffaf7;
   border:1px solid rgba(255,255,255,.28);
   padding:12px 20px;
@@ -309,7 +302,7 @@ h2.sec-titulo{
   line-height:1.5;
 }
 
-/* Carta editorial en columna fluida sin adornos pesados */
+/* Carta editorial */
 .carta-texto p{
   font-size:1.02rem;
   line-height:1.78;
@@ -328,7 +321,9 @@ h2.sec-titulo{
   font-size:1.32rem;
   line-height:1.35;
   color:var(--rose);
+  transition:transform .2s ease;
 }
+.cita-destacada:hover{transform:translate3d(4px,0,0)}
 .despedida{
   margin-top:24px;
   padding-top:18px;
@@ -353,38 +348,111 @@ h2.sec-titulo{
   color:var(--rose);
 }
 
-/* Línea de tiempo limpia */
+/* Historia con detalle animado/GIF sobresaliente por fecha (tono de etapa previa a ser enamorada) */
 .cronologia{
   display:flex;
   flex-direction:column;
-  gap:10px;
+  gap:12px;
 }
 .hito{
   display:grid;
-  grid-template-columns:108px 1fr;
+  grid-template-columns:104px 1fr auto;
   gap:12px;
-  padding:14px 16px;
-  border-radius:16px;
+  padding:14px 15px;
+  border-radius:18px;
   background:#fffdf9;
   border:1px solid var(--rule);
-  align-items:baseline;
+  align-items:center;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.hito:hover{
+  transform:translate3d(0,-2px,0);
+  box-shadow:0 8px 20px rgba(27,22,25,.07);
+  border-color:rgba(44,76,126,.32);
 }
 .hito.especial{
   background:var(--rose-soft);
-  border-color:rgba(158,42,75,.28);
+  border-color:rgba(44,76,126,.34);
+  box-shadow:0 8px 22px rgba(44,76,126,.09);
 }
 .hito-fecha{
   font-weight:700;
-  font-size:.88rem;
+  font-size:.86rem;
   color:var(--rose);
 }
-.hito-desc{
-  font-size:.96rem;
+.hito-cuerpo b{
+  display:block;
+  font-size:.98rem;
   color:var(--ink);
-  line-height:1.45;
+  margin-bottom:2px;
 }
-@media (max-width:480px){
-  .hito{grid-template-columns:1fr;gap:4px}
+.hito-cuerpo span{
+  display:block;
+  font-size:.86rem;
+  color:var(--ink-soft);
+  line-height:1.4;
+}
+
+/* Detalle/GIF sobresaliente en cada fecha */
+.hito-badge-gif{
+  position:relative;
+  flex-shrink:0;
+  width:56px;
+  height:56px;
+  border-radius:14px;
+  background:linear-gradient(145deg, #fffdf9, #efe4d6);
+  border:1px solid var(--rule);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 14px rgba(27,22,25,.09);
+  overflow:visible;
+}
+.hito-gif-tag{
+  position:absolute;
+  top:-7px;
+  right:-6px;
+  background:var(--rose);
+  color:#fffaf7;
+  font-size:.58rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  padding:2px 5px;
+  border-radius:999px;
+  box-shadow:0 2px 6px rgba(27,22,25,.22);
+}
+.anim-icono{
+  font-size:1.55rem;
+  line-height:1;
+  display:inline-block;
+  will-change:transform;
+}
+.anim-latido{ animation:animLatido 1.4s ease-in-out infinite; }
+.anim-flotar{ animation:animFlotar 2.2s ease-in-out infinite; }
+.anim-pulso{ animation:animPulso 1.8s ease-in-out infinite; }
+.anim-inclinacion{ animation:animInclinacion 2.4s ease-in-out infinite; }
+
+@keyframes animLatido{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.18)}
+}
+@keyframes animFlotar{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-4px,0)}
+}
+@keyframes animPulso{
+  0%,100%{transform:scale(1) rotate(0deg)}
+  50%{transform:scale(1.12) rotate(6deg)}
+}
+@keyframes animInclinacion{
+  0%,100%{transform:rotate(-5deg)}
+  50%{transform:rotate(6deg)}
+}
+
+@media (max-width:500px){
+  .hito{grid-template-columns:1fr auto;gap:8px 10px}
+  .hito-fecha{grid-column:1 / -1}
 }
 
 /* Razones expresivas sin puntos ni comas */
@@ -492,7 +560,7 @@ h2.sec-titulo{
   color:var(--ink);
 }
 
-/* Sección de tiempo: rica, visual y con narrativa, no solo números */
+/* Sección de tiempo */
 .hitos-tiempo{
   display:grid;
   grid-template-columns:repeat(3, 1fr);
@@ -560,6 +628,43 @@ h2.sec-titulo{
   font-size:.92rem;
   color:var(--ink-soft);
   line-height:1.45;
+}
+
+/* Pestaña extra sugerida: Lo que me gustaría cuidar */
+.lista-cuidados{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:18px;
+}
+.cuidado-card{
+  background:#fffdf9;
+  border:1px solid var(--rule);
+  border-radius:16px;
+  padding:15px 16px;
+}
+.cuidado-card b{
+  display:block;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.18rem;
+  color:var(--rose);
+  margin-bottom:4px;
+}
+.cuidado-card span{
+  display:block;
+  font-size:.93rem;
+  color:var(--ink-soft);
+  line-height:1.5;
+}
+.nota-sello-extra{
+  background:var(--rose-soft);
+  border:1px solid rgba(122,56,88,.25);
+  border-radius:16px;
+  padding:16px;
+  font-size:.95rem;
+  line-height:1.6;
+  color:var(--ink);
 }
 
 /* Propuestas: Sábado 19 y Pregunta */
@@ -722,7 +827,7 @@ h2.sec-titulo{
   cursor:pointer;
 }
 
-/* Destellos ligeros al celebrar (pocos elementos, sin blur) */
+/* Destellos ligeros al tocar o celebrar (sin blur) */
 .chip-festejo{
   position:fixed;
   top:-14px;
@@ -734,6 +839,17 @@ h2.sec-titulo{
 }
 @keyframes caerChip{
   to{transform:translate3d(var(--dx), 105vh, 0) rotate(240deg);opacity:0}
+}
+.chispa-toque{
+  position:fixed;
+  z-index:70;
+  pointer-events:none;
+  font-size:15px;
+  animation:subirChispa .7s ease-out forwards;
+  will-change:transform,opacity;
+}
+@keyframes subirChispa{
+  to{transform:translate3d(var(--dx), -42px, 0);opacity:0}
 }
 
 /* Visor de foto simple */
@@ -817,6 +933,7 @@ h2.sec-titulo{
       <button data-go="razones">Razones</button>
       <button data-go="fotos">Recuerdos</button>
       <button data-go="tiempo">Tiempo</button>
+      <button data-go="detalles">Lo que cuido</button>
       <button data-go="sabado19">Sábado 19</button>
       <button data-go="pregunta">Enamorada</button>
     </nav>
@@ -887,17 +1004,115 @@ h2.sec-titulo{
     <section id="historia">
       <div class="hoja">
         <h2 class="sec-titulo">Lo que hemos vivido</h2>
-        <p class="sec-sub">Fechas que se quedaron marcadas desde esa primera noche.</p>
+        <p class="sec-sub">Momentos que se quedaron guardados paso a paso mientras nos íbamos conociendo.</p>
         <div class="cronologia">
-          <div class="hito"><div class="hito-fecha">29/09 · 9 p. m.</div><div class="hito-desc">Pizza — Nuestra primera salida</div></div>
-          <div class="hito"><div class="hito-fecha">07/10</div><div class="hito-desc">Pollito</div></div>
-          <div class="hito"><div class="hito-fecha">14/10</div><div class="hito-desc">Planchita</div></div>
-          <div class="hito"><div class="hito-fecha">28/10</div><div class="hito-desc">Café</div></div>
-          <div class="hito"><div class="hito-fecha">31/10</div><div class="hito-desc">Sauna</div></div>
-          <div class="hito"><div class="hito-fecha">02/11</div><div class="hito-desc">Cine</div></div>
-          <div class="hito especial"><div class="hito-fecha">03/11</div><div class="hito-desc">Nuestro primer beso en la madrugada</div></div>
-          <div class="hito"><div class="hito-fecha">19/11</div><div class="hito-desc">Pollito en Pollos Copacabana</div></div>
-          <div class="hito especial"><div class="hito-fecha">Sábado 19/12</div><div class="hito-desc">Un día entero para estar juntos</div></div>
+          <div class="hito">
+            <div class="hito-fecha">29/09 · 9 p. m.</div>
+            <div class="hito-cuerpo">
+              <b>Pizza y primera salida</b>
+              <span>Empezó a notarse que estar contigo tenía algo distinto</span>
+            </div>
+            <div class="hito-badge-gif" aria-hidden="true">
+              <span class="hito-gif-tag">GIF</span>
+              <span class="anim-icono anim-flotar">🍕</span>
+            </div>
+          </div>
+
+          <div class="hito">
+            <div class="hito-fecha">07/10</div>
+            <div class="hito-cuerpo">
+              <b>Pollito</b>
+              <span>Una salida sencilla donde la charla fluyó con naturalidad</span>
+            </div>
+            <div class="hito-badge-gif" aria-hidden="true">
+              <span class="hito-gif-tag">GIF</span>
+              <span class="anim-icono anim-inclinacion">🐥</span>
+            </div>
+          </div>
+
+          <div class="hito">
+            <div class="hito-fecha">14/10</div>
+            <div class="hito-cuerpo">
+              <b>Planchita</b>
+              <span>Más confianza y más ganas de seguir compartiendo</span>
+            </div>
+            <div class="hito-badge-gif" aria-hidden="true">
+              <span class="hito-gif-tag">GIF</span>
+              <span class="anim-icono anim-pulso">🔥</span>
+            </div>
+          </div>
+
+          <div class="hito">
+            <div class="hito-fecha">28/10</div>
+            <div class="hito-cuerpo">
+              <b>Café</b>
+              <span>Conversaciones tranquilas que hicieron más cercano cada encuentro</span>
+            </div>
+            <div class="hito-badge-gif" aria-hidden="true">
+              <span class="hito-gif-tag">GIF</span>
+              <span class="anim-icono anim-flotar">☕</span>
+            </div>
+          </div>
+
+          <div class="hito">
+            <div class="hito-fecha">31/10</div>
+            <div class="hito-cuerpo">
+              <b>Sauna</b>
+              <span>Un plan distinto para desconectarnos y disfrutar el rato</span>
+            </div>
+            <div class="hito-badge-gif" aria-hidden="true">
+              <span class="hito-gif-tag">GIF</span>
+              <span class="anim-icono anim-pulso">✨</span>
+            </div>
+          </div>
+
+          <div class="hito">
+            <div class="hito-fecha">02/11</div>
+            <div class="hito-cuerpo">
+              <b>Cine</b>
+              <span>Compartir pantalla y momentos que se quedaban grabados</span>
+            </div>
+            <div class="hito-badge-gif" aria-hidden="true">
+              <span class="hito-gif-tag">GIF</span>
+              <span class="anim-icono anim-inclinacion">🎬</span>
+            </div>
+          </div>
+
+          <div class="hito especial">
+            <div class="hito-fecha">03/11</div>
+            <div class="hito-cuerpo">
+              <b>Esa madrugada de nuestro primer beso</b>
+              <span>Un instante que todavía me cuesta creer de lo bonito que fue</span>
+            </div>
+            <div class="hito-badge-gif" aria-hidden="true">
+              <span class="hito-gif-tag">GIF</span>
+              <span class="anim-icono anim-latido">💗</span>
+            </div>
+          </div>
+
+          <div class="hito">
+            <div class="hito-fecha">19/11</div>
+            <div class="hito-cuerpo">
+              <b>Pollito en Pollos Copacabana</b>
+              <span>Seguir sumando días y confirmando lo bien que me haces</span>
+            </div>
+            <div class="hito-badge-gif" aria-hidden="true">
+              <span class="hito-gif-tag">GIF</span>
+              <span class="anim-icono anim-flotar">🍗</span>
+            </div>
+          </div>
+
+          <div class="hito especial">
+            <div class="hito-fecha">Sábado 19/12</div>
+            <div class="hito-cuerpo">
+              <b>Un día entero para estar juntos</b>
+              <span>Con calma y con ganas de dar el paso si tú también lo deseas</span>
+            </div>
+            <div class="hito-badge-gif" aria-hidden="true">
+              <span class="hito-gif-tag">GIF</span>
+              <span class="anim-icono anim-latido">🌹</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -970,6 +1185,36 @@ h2.sec-titulo{
             <b>Lo que viene si tú quieres</b>
             <span>Dar el paso con calma con respeto y con ganas de que seas mi enamorada.</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="detalles">
+      <div class="hoja">
+        <h2 class="sec-titulo">Lo que me gustaría cuidar</h2>
+        <p class="sec-sub">Aún no somos enamorados pero estas son las cosas que quiero ofrecerte con sinceridad desde hoy.</p>
+
+        <div class="lista-cuidados">
+          <div class="cuidado-card">
+            <b>Escucharte sin juicios ni apuros</b>
+            <span>Que puedas contarme tus miedos tus días buenos tus días pesados o tus historias con tus amistades sabiendo que te escucho de verdad.</span>
+          </div>
+          <div class="cuidado-card">
+            <b>Cuidar tu espacio y tu libertad</b>
+            <span>Que nunca te sientas presionada ni encerrada. Quiero ser alguien que suma tranquilidad y alegría no alguien que aprieta.</span>
+          </div>
+          <div class="cuidado-card">
+            <b>Decirte lo que siento sin vueltas</b>
+            <span>Que no tengas que adivinar si me importas. Prefiero demostrarte con hechos y palabras claras lo mucho que me gustas.</span>
+          </div>
+          <div class="cuidado-card">
+            <b>Ir paso a paso a nuestro ritmo</b>
+            <span>Construir esto con calma disfrutando cada salida y cada conversación sin forzar nada.</span>
+          </div>
+        </div>
+
+        <div class="nota-sello-extra">
+          Si te sirve de algo saberlo: no vengo a prometerte cuentos imposibles sino constancia cariño real y ganas de hacer las cosas bien contigo.
         </div>
       </div>
     </section>
@@ -1304,7 +1549,26 @@ function actualizarTiempo(){
 actualizarTiempo();
 setInterval(actualizarTiempo, 1000);
 
-/* Celebración ligera compatible con gama baja */
+/* Efecto sutil al tocar (máximo 1 elemento a la vez, ligero en gama baja) */
+let ultimoToqueEfecto = 0;
+document.addEventListener("pointerdown", e => {
+  if(e.target.closest("button, a, .hito, .razon-fila, .ficha-foto")) return;
+  const ahora = Date.now();
+  if(ahora - ultimoToqueEfecto < 260) return;
+  ultimoToqueEfecto = ahora;
+
+  const chip = document.createElement("span");
+  chip.className = "chispa-toque";
+  chip.textContent = "✦";
+  chip.style.left = e.clientX + "px";
+  chip.style.top = e.clientY + "px";
+  chip.style.color = "var(--rose)";
+  chip.style.setProperty("--dx", ((Math.random() * 24) - 12) + "px");
+  document.body.appendChild(chip);
+  setTimeout(() => chip.remove(), 750);
+});
+
+/* Celebración ligera al aceptar */
 function festejarSuave(){
   const iconos = ["💖", "🌹", "✨", "💗"];
   for(let i = 0; i < 16; i++){
