@@ -113,7 +113,7 @@ body{
   animation:destelloSec .45s ease-out forwards;
 }
 @keyframes destelloSec{
-  0%{opacity:.6;transform:scale(.96)}
+  0%{opacity:.65;transform:scale(.96)}
   100%{opacity:0;transform:scale(1.05)}
 }
 
@@ -133,14 +133,14 @@ body{
 }
 #portada.oculto{display:none}
 .portada-marco{
-  background:var(--card-bg);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.78);
-  border-top:5px solid var(--rose);
-  border-radius:26px;
-  padding:30px 22px;
-  box-shadow:0 18px 42px rgba(27,18,36,.12), 0 0 30px var(--glow);
+  background:linear-gradient(155deg, rgba(255,255,255,.95), rgba(244,225,255,.90));
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1.5px solid rgba(255,255,255,.92);
+  border-top:6px solid var(--rose);
+  border-radius:30px;
+  padding:34px 26px;
+  box-shadow:0 24px 52px rgba(27,18,36,.15), 0 0 42px var(--glow);
   animation:flotarMarco 4s ease-in-out infinite;
 }
 @keyframes flotarMarco{
@@ -183,10 +183,10 @@ body{
   border-radius:999px;
   border:0;
   cursor:pointer;
-  background:linear-gradient(135deg, var(--rose), #c084fc);
+  background:linear-gradient(135deg, #4c1d95, var(--rose), #d946ef);
   color:#ffffff;
   font:700 .98rem var(--sans);
-  box-shadow:0 10px 24px var(--glow);
+  box-shadow:0 12px 26px var(--glow);
   transition:transform .18s ease, box-shadow .18s ease;
   touch-action:manipulation;
 }
@@ -234,7 +234,7 @@ body{
   text-transform:uppercase;
   color:var(--rose);
   background:var(--rose-soft);
-  border:1px solid rgba(147,51,234,.25);
+  border:1px solid rgba(147,51,234,.28);
   padding:5px 11px;
   border-radius:999px;
   transition:all .35s ease;
@@ -243,7 +243,7 @@ body{
   content:var(--badge-sec);
 }
 .btn-volver-portada{
-  background:rgba(255,255,255,.85);
+  background:rgba(255,255,255,.88);
   border:1px solid var(--rule);
   border-radius:999px;
   padding:6px 13px;
@@ -255,7 +255,6 @@ body{
 }
 .btn-volver-portada:active{transform:scale(.96)}
 
-/* Pestañas de navegación con transformación dramática al activar */
 nav{
   display:flex;
   gap:7px;
@@ -270,7 +269,7 @@ nav button{
   flex:0 0 auto;
   font:600 .84rem var(--sans);
   color:var(--ink-soft);
-  background:rgba(255,255,255,.82);
+  background:rgba(255,255,255,.84);
   border:1px solid var(--rule);
   border-radius:999px;
   padding:8px 15px;
@@ -292,7 +291,6 @@ nav button.on{
   transform:translate3d(0,-3px,0) scale(1.07) rotate(-1.5deg);
 }
 
-/* Transiciones de entrada drásticas y distintas según la sección activa */
 section{display:none}
 section.on{display:block}
 body[data-sec="carta"] section.on{
@@ -359,15 +357,15 @@ body[data-sec="pregunta"] section.on{
 }
 
 .hoja{
-  background:var(--card-bg);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.78);
-  border-top:4px solid var(--rose);
-  border-radius:24px;
+  background:linear-gradient(160deg, rgba(255,255,255,.95), rgba(247,232,255,.89));
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1.5px solid rgba(255,255,255,.88);
+  border-top:5px solid var(--rose);
+  border-radius:26px;
   padding:24px 20px;
   margin-bottom:18px;
-  box-shadow:0 14px 32px rgba(27,18,36,.08), 0 0 24px var(--rose-soft);
+  box-shadow:0 16px 38px rgba(27,18,36,.11), 0 0 30px var(--rose-soft);
   transition:box-shadow .3s ease, border-top-color .35s ease;
 }
 
@@ -386,7 +384,6 @@ h2.sec-titulo{
   margin-bottom:20px;
 }
 
-/* Reproductor de video */
 .video-box{
   border:1px solid var(--rule);
   border-radius:20px;
@@ -488,7 +485,6 @@ h2.sec-titulo{
   line-height:1.5;
 }
 
-/* Carta editorial */
 .carta-texto p{
   font-size:1.02rem;
   line-height:1.78;
@@ -499,7 +495,7 @@ h2.sec-titulo{
   margin:22px 0;
   padding:15px 18px;
   border-left:4px solid var(--rose);
-  background:linear-gradient(90deg, var(--rose-soft), rgba(255,255,255,.72));
+  background:linear-gradient(90deg, var(--rose-soft), rgba(255,255,255,.78));
   border-radius:0 14px 14px 0;
   font-family:var(--serif);
   font-style:italic;
@@ -538,7 +534,6 @@ h2.sec-titulo{
   color:var(--rose);
 }
 
-/* Historia */
 .cronologia{
   display:flex;
   flex-direction:column;
@@ -649,7 +644,6 @@ h2.sec-titulo{
   .hito-fecha{grid-column:1 / -1}
 }
 
-/* Razones infinitas sin parar */
 .filtros-razones{
   display:flex;
   gap:6px;
@@ -793,7 +787,6 @@ h2.sec-titulo{
   border-radius:999px;
 }
 
-/* Galería */
 .aviso-recuerdo{
   padding:14px 16px;
   border-radius:16px;
@@ -845,7 +838,6 @@ h2.sec-titulo{
   color:var(--ink);
 }
 
-/* Tiempo */
 .hitos-tiempo{
   display:grid;
   grid-template-columns:repeat(3, 1fr);
@@ -918,7 +910,6 @@ h2.sec-titulo{
   line-height:1.45;
 }
 
-/* Pestaña extra: Lo que me gustaría cuidar */
 .lista-cuidados{
   display:flex;
   flex-direction:column;
@@ -958,7 +949,6 @@ h2.sec-titulo{
   color:var(--ink);
 }
 
-/* Pestaña de sorpresas inesperadas */
 .sorpresas-grid{
   display:grid;
   grid-template-columns:1fr;
@@ -1027,17 +1017,16 @@ h2.sec-titulo{
   min-height:48px;
 }
 
-/* Propuestas */
 .propuesta-card{
-  background:var(--card-bg);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.78);
-  border-top:4px solid var(--rose);
-  border-radius:24px;
-  padding:26px 20px;
+  background:linear-gradient(155deg, rgba(255,255,255,.96), rgba(244,224,255,.90));
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1.5px solid rgba(255,255,255,.92);
+  border-top:5px solid var(--rose);
+  border-radius:28px;
+  padding:28px 20px;
   text-align:center;
-  box-shadow:0 14px 34px rgba(27,18,36,.1), 0 0 26px var(--glow);
+  box-shadow:0 18px 38px rgba(27,18,36,.12), 0 0 32px var(--glow);
 }
 .etiqueta-propuesta{
   display:inline-block;
@@ -1114,7 +1103,7 @@ h2.sec-titulo{
   min-height:76px;
 }
 .btn-si{
-  background:linear-gradient(135deg, var(--rose), #c084fc);
+  background:linear-gradient(135deg, #4c1d95, var(--rose), #d946ef);
   color:#ffffff;
   border:0;
   border-radius:999px;
@@ -1744,9 +1733,7 @@ const FRASES_CORTAS = [
   "Contigo todo es más bonito y más real"
 ];
 
-/* Base rica de razones por faceta que se combina para que nunca dejen de aparecer nuevas razones */
 const RAZONES_BASE = [
-  /* Tierna */
   ["Tu dulzura sin filtro", "Hablas con una ternura que me desarma y me hace sentir en paz", "Tierna"],
   ["Cómo me pones nervioso", "Saber que te voy a ver me acelera el corazón de la forma más bonita", "Tierna"],
   ["La calma que me das", "Incluso en silencio estar cerca tuyo me da una tranquilidad enorme", "Tierna"],
@@ -1759,7 +1746,6 @@ const RAZONES_BASE = [
   ["Ese primer beso que no olvido", "Esa madrugada quedó marcada en mí de una manera que todavía me sorprende", "Tierna"],
   ["Lo bonito de verte ser tú", "No tienes que actuar ni aparentar nada y así tal cual me encantas", "Tierna"],
 
-  /* Atrevida */
   ["Tu lado pervertidito", "Que pases de lo más tierna a tirar comentarios picarescos me toma desprevenido y me encanta", "Atrevida"],
   ["El contraste de tus facetas", "Tener esa mezcla entre dulzura y picardía hace que contigo nunca haya monotonía", "Atrevida"],
   ["Cómo sueltas indirectas con chispa", "Cuando dices algo con doble sentido y mantienes la calma me haces reír y ponerme atento", "Atrevida"],
@@ -1772,7 +1758,6 @@ const RAZONES_BASE = [
   ["Cómo me haces sentir en la piel", "No es solo cabeza es sentirlo en la piel en las manos y en todo el cuerpo", "Atrevida"],
   ["Esa complicidad a solas", "Cuando estamos solos la confianza se nota en cada mirada y cada broma", "Atrevida"],
 
-  /* Divertida */
   ["Lo divertida que eres", "Contigo las risas salen solas sin forzar chistes ni actuar", "Divertida"],
   ["Las charlas contigo", "Contigo cualquier tema se vuelve interesante y las horas desaparecen", "Divertida"],
   ["Tu humor espontáneo", "Dices ocurrencias en el momento exacto y me sacas una risa genuina", "Divertida"],
@@ -1785,7 +1770,6 @@ const RAZONES_BASE = [
   ["Que haces simple lo cotidiano", "Incluso un café o una caminata contigo se siente distinto", "Divertida"],
   ["Las ganas de hacer locuras sanas", "Contigo me nace animarme a cosas inesperadas solo porque se trata de ti", "Divertida"],
 
-  /* Directa */
   ["Que dices las cosas directas", "No andas con rodeos raros cuando algo te gusta o te molesta y eso lo valoro muchísimo", "Directa"],
   ["Cómo te expresas de bien", "Sabes decir lo que piensas con claridad y sin complicar las cosas", "Directa"],
   ["Tu franqueza al hablar", "Prefiero mil veces tu sinceridad directa que palabras bonitas vacías", "Directa"],
@@ -1798,7 +1782,6 @@ const RAZONES_BASE = [
   ["El respeto con el que hablas", "Incluso cuando eres directa mantienes tu forma de ser", "Directa"],
   ["Que me hablas sin máscaras", "Estar contigo no se siente como un juego de apariencias", "Directa"],
 
-  /* Esfuerzo */
   ["Lo mucho que trabajas", "Ver que te esfuerzas en tu trabajo me genera un respeto enorme", "Esfuerzo"],
   ["Tu disciplina para estudiar", "Sacar tiempo y energía para estudiar dice mucho de lo que quieres lograr", "Esfuerzo"],
   ["Cómo te esfuerzas cada día", "No te quedas esperando que las cosas caigan del cielo sino que le metes ganas", "Esfuerzo"],
@@ -1811,7 +1794,6 @@ const RAZONES_BASE = [
   ["Tu constancia silenciosa", "No necesitas presumir tu esfuerzo para que se note que eres luchadora", "Esfuerzo"],
   ["Que me inspiras a ser mejor", "Ver tu esfuerzo me da ganas de demostrar con hechos hasta dónde puedo llegar", "Esfuerzo"],
 
-  /* Lo que quiero */
   ["Que seas mi enamorada", "Quiero dar el paso contigo con calma con cariño y sin presiones", "Lo que quiero"],
   ["Pasar todo el sábado 19 contigo", "Quiero un día entero sin reloj para estar solo contigo y cuidarte", "Lo que quiero"],
   ["Elegirnos todos los días", "Yo siempre te elegiré y quiero ser esa persona a la que tú eliges", "Lo que quiero"],
@@ -1861,7 +1843,6 @@ const FOTOS = [
 
 document.querySelectorAll(".nombre").forEach(el => el.textContent = NOMBRE);
 
-/* Portada <-> App */
 const portadaEl = document.getElementById("portada");
 const appEl = document.getElementById("app");
 const flashPestana = document.getElementById("flash-pestana");
@@ -1888,7 +1869,6 @@ function volverPortada(){
 document.getElementById("btn-entrar").addEventListener("click", entrarApp);
 document.getElementById("btn-portada").addEventListener("click", volverPortada);
 
-/* Rotador de frase */
 let idxFrase = 0;
 const rotadorEl = document.getElementById("rotador-frase");
 setInterval(() => {
@@ -1896,7 +1876,6 @@ setInterval(() => {
   rotadorEl.textContent = FRASES_CORTAS[idxFrase];
 }, 4500);
 
-/* Video */
 const videoMarco = document.getElementById("video-marco");
 const videoPoster = document.getElementById("video-poster");
 const videoAyuda = document.getElementById("video-ayuda");
@@ -1947,7 +1926,6 @@ videoPoster.addEventListener("keydown", e => {
 });
 document.getElementById("btn-abrir-pantalla-completa").addEventListener("click", abrirVideoCompleto);
 
-/* Navegación por pestañas */
 const resetCallbacks = [];
 function resetearHuidas(){
   resetCallbacks.forEach(fn => fn());
@@ -1956,19 +1934,19 @@ function resetearHuidas(){
 const navBtns = [...document.querySelectorAll("nav button")];
 const secciones = [...document.querySelectorAll("section")];
 
+function irASeccion(destino){
+  resetearHuidas();
+  navBtns.forEach(b => b.classList.toggle("on", b.dataset.go === destino));
+  secciones.forEach(sec => sec.classList.toggle("on", sec.id === destino));
+  document.body.dataset.sec = destino;
+  dispararFlashPestana();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
 navBtns.forEach(btn => {
-  btn.addEventListener("click", () => {
-    const destino = btn.dataset.go;
-    resetearHuidas();
-    navBtns.forEach(b => b.classList.toggle("on", b === btn));
-    secciones.forEach(sec => sec.classList.toggle("on", sec.id === destino));
-    document.body.dataset.sec = destino;
-    dispararFlashPestana();
-    window.scrollTo({top:0, behavior:"smooth"});
-  });
+  btn.addEventListener("click", () => irASeccion(btn.dataset.go));
 });
 
-/* Razones infinitas sin parar */
 let facetaActiva = "Todas";
 let textoBusqueda = "";
 let contadorSacadas = 1;
@@ -2081,7 +2059,6 @@ document.getElementById("btn-otra-razon").addEventListener("click", generarNueva
 
 generarNuevaRazon();
 
-/* Cofre de sorpresas */
 let idxSorpresa = 0;
 const cofreResultadoEl = document.getElementById("cofre-resultado");
 document.getElementById("btn-cofre").addEventListener("click", () => {
@@ -2090,7 +2067,6 @@ document.getElementById("btn-cofre").addEventListener("click", () => {
   dispararFlashPestana();
 });
 
-/* Fotos */
 const rejillaFotos = document.getElementById("rejilla-fotos");
 const visor = document.getElementById("visor");
 const visorImg = document.getElementById("visor-img");
@@ -2121,7 +2097,6 @@ visor.addEventListener("click", e => {
   if(e.target === visor) visor.classList.remove("abierto");
 });
 
-/* Tiempo y Sábado 19 */
 function getSabado19(){
   const hoy = new Date();
   let anio = hoy.getFullYear();
@@ -2164,7 +2139,6 @@ function actualizarTiempo(){
 actualizarTiempo();
 setInterval(actualizarTiempo, 1000);
 
-/* Efectos vivos al tocar */
 let ultimoToqueEfecto = 0;
 document.addEventListener("pointerdown", e => {
   if(e.target.closest("button, a, input, .hito, .razon-fila, .ficha-foto")) return;
@@ -2191,10 +2165,9 @@ document.addEventListener("pointerdown", e => {
   setTimeout(() => chip.remove(), 800);
 });
 
-/* Celebración al aceptar */
 function festejarVivo(){
   const iconos = ["💜", "🪻", "✨", "🔮", "🎉", "🌸"];
-  for(let i = 0; i < 28; i++){
+  for(let i = 0; i < 32; i++){
     const chip = document.createElement("div");
     chip.className = "chip-festejo";
     chip.textContent = iconos[i % iconos.length];
@@ -2206,7 +2179,6 @@ function festejarVivo(){
   }
 }
 
-/* Botones de propuesta */
 document.querySelectorAll(".propuesta-card").forEach(card => {
   const qBox = card.querySelector(".q");
   const okBox = card.querySelector(".respuesta-si");
