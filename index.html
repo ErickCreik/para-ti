@@ -263,6 +263,7 @@ section.on .ev:nth-child(9){transition-delay:1.34s}
 .btn{
   font:700 1.06rem var(--sans);border:0;border-radius:999px;padding:15px 30px;
   cursor:pointer;transition:transform .28s cubic-bezier(.2,1.35,.4,1),box-shadow .25s,background .25s;
+  touch-action:manipulation;
 }
 .si{
   position:relative;z-index:12;
@@ -283,10 +284,12 @@ section.on .ev:nth-child(9){transition-delay:1.34s}
 }
 .no.escapando{
   position:fixed;z-index:999;margin:0;
-  background:rgba(36,16,38,.88);color:#fff;
-  border:1px solid rgba(255,255,255,.5);
+  max-width:calc(100vw - 28px);
+  white-space:nowrap;
+  background:rgba(36,16,38,.92);color:#fff;
+  border:1px solid rgba(255,255,255,.55);
   box-shadow:0 14px 34px rgba(0,0,0,.55);
-  transition:left .26s cubic-bezier(.2,1.35,.4,1),top .26s cubic-bezier(.2,1.35,.4,1),transform .24s;
+  transition:left .18s cubic-bezier(.2,1.35,.4,1),top .18s cubic-bezier(.2,1.35,.4,1),transform .18s;
 }
 .ok{display:none;text-align:center;animation:zoomOk .7s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes zoomOk{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:none}}
@@ -714,8 +717,8 @@ mark.hl{background:linear-gradient(transparent 58%,rgba(255,110,170,.6) 58%);col
     <h1>Nuestra historia</h1>
     <div class="tl">
       <div class="ev" data-e="🍕"><b>29/09 — 9:00 p. m.</b><span>Pizza. Nuestra primera salida.</span></div>
-      <div class="ev" data-e="🐥"><b>04/10</b><span>Pollito</span></div>
-      <div class="ev" data-e="🥩 "><b>07/10</b><span>Planchita</span></div>
+      <div class="ev" data-e="🔥"><b>04/10</b><span>Planchita</span></div>
+      <div class="ev" data-e="🐥"><b>07/10</b><span>Pollito</span></div>
       <div class="ev" data-e="☕"><b>28/10</b><span>Café</span></div>
       <div class="ev" data-e="🧖"><b>31/10</b><span>Sauna</span></div>
       <div class="ev" data-e="🎬"><b>02/11</b><span>Cine</span></div>
@@ -987,9 +990,11 @@ document.querySelectorAll('#pregunta .card,#sabado19 .card').forEach(card=>{
   const acciones=card.querySelector('.acciones');
   const textoOrig=no.textContent;
   let intentos=0;
+  let ultimoToque=0;
 
   function restaurar(){
     intentos=0;
+    ultimoToque=0;
     no.classList.remove('escapando');
     no.style.left='';
     no.style.top='';
@@ -1002,15 +1007,22 @@ document.querySelectorAll('#pregunta .card,#sabado19 .card').forEach(card=>{
   controlesEscape.push(restaurar);
 
   function huir(e){
-    e.preventDefault();
+    const ahora=Date.now();
+    if(ahora - ultimoToque < 180) return;
+    ultimoToque=ahora;
+
+    if(e.cancelable) e.preventDefault();
     e.stopPropagation();
     intentos++;
     if (navigator.vibrate) navigator.vibrate(25);
 
     const rect=no.getBoundingClientRect();
-    pulseRing(rect.left+rect.width/2, rect.top+rect.height/2);
+    const cxActual=rect.left + rect.width/2;
+    const cyActual=rect.top + rect.height/2;
+    pulseRing(cxActual, cyActual);
 
-    const escalaSi=Math.min(2.45, 1 + intentos * 0.16);
+    const esMovil=innerWidth < 600;
+    const escalaSi=Math.min(esMovil ? 1.75 : 2.45, 1 + intentos * (esMovil ? 0.11 : 0.16));
     si.style.setProperty('--yes-scale', escalaSi.toFixed(2));
 
     no.textContent=FRASES_NO_BOTON[(intentos - 1) % FRASES_NO_BOTON.length];
@@ -1018,35 +1030,63 @@ document.querySelectorAll('#pregunta .card,#sabado19 .card').forEach(card=>{
 
     if(!no.classList.contains('escapando')){
       no.style.left=`${Math.max(16, rect.left).toFixed(0)}px`;
-      no.style.top=`${Math.max(84, rect.top).toFixed(0)}px`;
+      no.style.top=`${Math.max(92, rect.top).toFixed(0)}px`;
       document.body.appendChild(no);
       no.classList.add('escapando');
     }
 
-    const escalaNo=Math.max(0.75, 1 - intentos * 0.03);
-    const pad=20;
-    const w=no.offsetWidth || 130;
-    const hBtn=no.offsetHeight || 50;
-    const minX=pad;
-    const maxX=Math.max(pad+10, innerWidth - w - pad);
-    const minY=88;
-    const maxY=Math.max(minY+20, innerHeight - hBtn - pad);
+    const escalaNo=Math.max(0.82, 1 - intentos * 0.025);
+    const pad=14;
+    const w=(no.offsetWidth || 130) * escalaNo;
+    const hBtn=(no.offsetHeight || 48) * escalaNo;
 
-    const nx=minX + Math.random() * (maxX - minX);
-    const ny=minY + Math.random() * (maxY - minY);
+    const vw=window.visualViewport ? window.visualViewport.width : innerWidth;
+    const vh=window.visualViewport ? window.visualViewport.height : innerHeight;
+
+    const minX=pad;
+    const maxX=Math.max(minX + 8, vw - w - pad);
+    const minY=92;
+    const maxY=Math.max(minY + 16, vh - hBtn - 24);
+
+    const siRect=si.getBoundingClientRect();
+    const siCx=siRect.left + siRect.width/2;
+    const siCy=siRect.top + siRect.height/2;
+
+    let mejorX=minX;
+    let mejorY=minY;
+    let mejorPuntaje=-1;
+
+    for(let i=0;i<10;i++){
+      const candX=minX + Math.random() * (maxX - minX);
+      const candY=minY + Math.random() * (maxY - minY);
+      const candCx=candX + w/2;
+      const candCy=candY + hBtn/2;
+
+      const distAnterior=Math.hypot(candCx - cxActual, candCy - cyActual);
+      const distSi=Math.hypot(candCx - siCx, candCy - siCy);
+      const puntaje=distAnterior * 1.2 + distSi * 0.6;
+
+      if(puntaje > mejorPuntaje){
+        mejorPuntaje=puntaje;
+        mejorX=candX;
+        mejorY=candY;
+      }
+    }
 
     requestAnimationFrame(()=>{
-      no.style.left=`${nx.toFixed(0)}px`;
-      no.style.top=`${ny.toFixed(0)}px`;
-      no.style.transform=`scale(${escalaNo.toFixed(2)}) rotate(${(Math.random()*22-11).toFixed(0)}deg)`;
+      no.style.left=`${mejorX.toFixed(0)}px`;
+      no.style.top=`${mejorY.toFixed(0)}px`;
+      no.style.transform=`scale(${escalaNo.toFixed(2)}) rotate(${(Math.random()*16-8).toFixed(0)}deg)`;
     });
 
     burst(7);
   }
 
-  no.addEventListener('mouseenter',huir);
   no.addEventListener('touchstart',huir,{passive:false});
   no.addEventListener('click',huir);
+  if(!('ontouchstart' in window)){
+    no.addEventListener('mouseenter',huir);
+  }
 
   si.onclick=(ev)=>{
     if (navigator.vibrate) navigator.vibrate([40, 40, 80]);
