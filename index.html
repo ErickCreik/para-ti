@@ -29,49 +29,55 @@
 }
 
 body[data-sec="carta"]{
-  --rose:#9333ea; --rose-soft:rgba(147,51,234,.15); --brass:#c026d3; --glow:rgba(147,51,234,.30);
+  --rose:#9333ea; --rose-soft:rgba(147,51,234,.15); --brass:#c026d3; --glow:rgba(147,51,234,.32);
   --bg-a:rgba(192,132,252,.38); --bg-b:rgba(232,121,249,.26); --bg-c:rgba(139,92,246,.22);
   --bg-top:#faf2ff; --bg-bot:#efe2ff;
   --badge-sec:"CARTA · LILA BRUMA";
 }
 body[data-sec="historia"]{
-  --rose:#7e22ce; --rose-soft:rgba(126,34,206,.16); --brass:#a855f7; --glow:rgba(126,34,206,.32);
+  --rose:#7e22ce; --rose-soft:rgba(126,34,206,.16); --brass:#a855f7; --glow:rgba(126,34,206,.34);
   --bg-a:rgba(168,85,247,.38); --bg-b:rgba(129,140,248,.28); --bg-c:rgba(192,132,252,.26);
   --bg-top:#f5efff; --bg-bot:#e4d4ff;
   --badge-sec:"HISTORIA · LILA CREPÚSCULO";
 }
 body[data-sec="razones"]{
-  --rose:#a855f7; --rose-soft:rgba(168,85,247,.17); --brass:#db2777; --glow:rgba(168,85,247,.34);
+  --rose:#a855f7; --rose-soft:rgba(168,85,247,.17); --brass:#db2777; --glow:rgba(168,85,247,.36);
   --bg-a:rgba(217,70,239,.34); --bg-b:rgba(192,132,252,.36); --bg-c:rgba(244,114,182,.24);
   --bg-top:#fdf2ff; --bg-bot:#f3dcff;
   --badge-sec:"RAZONES · LILA ORQUÍDEA";
 }
 body[data-sec="fotos"]{
-  --rose:#6b21a8; --rose-soft:rgba(107,33,168,.16); --brass:#9333ea; --glow:rgba(107,33,168,.30);
+  --rose:#6b21a8; --rose-soft:rgba(107,33,168,.16); --brass:#9333ea; --glow:rgba(107,33,168,.32);
   --bg-a:rgba(139,92,246,.34); --bg-b:rgba(167,139,250,.30); --bg-c:rgba(99,102,241,.22);
   --bg-top:#f3ecff; --bg-bot:#dfd0ff;
   --badge-sec:"RECUERDOS · LILA VIOLETA";
 }
 body[data-sec="tiempo"]{
-  --rose:#86198f; --rose-soft:rgba(134,25,143,.16); --brass:#c026d3; --glow:rgba(134,25,143,.30);
+  --rose:#86198f; --rose-soft:rgba(134,25,143,.16); --brass:#c026d3; --glow:rgba(134,25,143,.32);
   --bg-a:rgba(232,121,249,.34); --bg-b:rgba(168,85,247,.28); --bg-c:rgba(192,38,211,.22);
   --bg-top:#fcf0ff; --bg-bot:#edd4ff;
   --badge-sec:"TIEMPO · LILA MAGENTA";
 }
 body[data-sec="detalles"]{
-  --rose:#7e22ce; --rose-soft:rgba(126,34,206,.16); --brass:#9333ea; --glow:rgba(126,34,206,.30);
+  --rose:#7e22ce; --rose-soft:rgba(126,34,206,.16); --brass:#9333ea; --glow:rgba(126,34,206,.32);
   --bg-a:rgba(196,181,253,.38); --bg-b:rgba(192,132,252,.30); --bg-c:rgba(216,180,254,.26);
   --bg-top:#f7f2ff; --bg-bot:#e7d9ff;
   --badge-sec:"LO QUE CUIDO · LILA LAVANDA";
 }
+body[data-sec="sorpresas"]{
+  --rose:#581c87; --rose-soft:rgba(88,28,135,.18); --brass:#c026d3; --glow:rgba(88,28,135,.36);
+  --bg-a:rgba(192,132,252,.42); --bg-b:rgba(232,121,249,.32); --bg-c:rgba(126,34,206,.26);
+  --bg-top:#f6ecff; --bg-bot:#e2cbff;
+  --badge-sec:"SORPRESAS · LILA REAL";
+}
 body[data-sec="sabado19"]{
-  --rose:#6d28d9; --rose-soft:rgba(109,40,217,.17); --brass:#a855f7; --glow:rgba(109,40,217,.34);
+  --rose:#6d28d9; --rose-soft:rgba(109,40,217,.17); --brass:#a855f7; --glow:rgba(109,40,217,.36);
   --bg-a:rgba(139,92,246,.38); --bg-b:rgba(192,132,252,.32); --bg-c:rgba(124,58,237,.26);
   --bg-top:#f2ecff; --bg-bot:#dcd0ff;
   --badge-sec:"SÁBADO 19 · LILA ÍNDIGO";
 }
 body[data-sec="pregunta"]{
-  --rose:#701a75; --rose-soft:rgba(112,26,117,.18); --brass:#c026d3; --glow:rgba(112,26,117,.35);
+  --rose:#701a75; --rose-soft:rgba(112,26,117,.18); --brass:#c026d3; --glow:rgba(112,26,117,.37);
   --bg-a:rgba(217,70,239,.36); --bg-b:rgba(147,51,234,.32); --bg-c:rgba(240,171,252,.28);
   --bg-top:#fdf0ff; --bg-bot:#ead0ff;
   --badge-sec:"ENAMORADA · LILA CORAZÓN";
@@ -104,11 +110,11 @@ body{
   will-change:opacity,transform;
 }
 #flash-pestana.activo{
-  animation:destelloSec .42s ease-out forwards;
+  animation:destelloSec .45s ease-out forwards;
 }
 @keyframes destelloSec{
-  0%{opacity:.55;transform:scale(.97)}
-  100%{opacity:0;transform:scale(1.04)}
+  0%{opacity:.6;transform:scale(.96)}
+  100%{opacity:0;transform:scale(1.05)}
 }
 
 .wrap{
@@ -249,6 +255,7 @@ body{
 }
 .btn-volver-portada:active{transform:scale(.96)}
 
+/* Pestañas de navegación con transformación dramática al activar */
 nav{
   display:flex;
   gap:7px;
@@ -268,27 +275,87 @@ nav button{
   border-radius:999px;
   padding:8px 15px;
   cursor:pointer;
-  transition:background .25s ease, color .25s ease, border-color .25s ease, transform .18s ease, box-shadow .25s ease;
+  transition:background .28s ease, color .28s ease, border-color .28s ease, transform .22s cubic-bezier(.2,1.4,.4,1), box-shadow .28s ease, letter-spacing .22s ease;
   touch-action:manipulation;
 }
-nav button:hover{transform:translate3d(0,-1px,0)}
+nav button:hover{transform:translate3d(0,-2px,0) scale(1.03)}
 nav button.on{
-  background:linear-gradient(135deg, var(--rose), #c084fc);
+  background:linear-gradient(135deg, #2e1065, var(--rose), #d946ef);
   color:#ffffff;
-  border-color:transparent;
-  font-weight:700;
-  box-shadow:0 6px 16px var(--glow);
-  transform:translate3d(0,-1px,0);
+  border-color:#f5d0fe;
+  border-radius:14px 20px 14px 20px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-size:.78rem;
+  box-shadow:0 10px 24px var(--glow), 0 0 0 3px rgba(217,70,239,.25);
+  transform:translate3d(0,-3px,0) scale(1.07) rotate(-1.5deg);
 }
 
+/* Transiciones de entrada drásticas y distintas según la sección activa */
 section{display:none}
-section.on{
-  display:block;
-  animation:entradaPestana .34s cubic-bezier(.2,1.2,.4,1) both;
+section.on{display:block}
+body[data-sec="carta"] section.on{
+  animation:entrarCaidaSuave .42s cubic-bezier(.2,1.25,.4,1) both;
 }
-@keyframes entradaPestana{
-  from{opacity:0;transform:translate3d(10px,8px,0) scale(.99)}
+body[data-sec="historia"] section.on{
+  animation:entrarDesplazDer .42s cubic-bezier(.2,1.25,.4,1) both;
+}
+body[data-sec="razones"] section.on{
+  animation:entrarZoomRebote .46s cubic-bezier(.2,1.45,.35,1) both;
+}
+body[data-sec="fotos"] section.on{
+  animation:entrarGiroSuave .45s cubic-bezier(.2,1.25,.4,1) both;
+}
+body[data-sec="tiempo"] section.on{
+  animation:entrarDesplazIzq .42s cubic-bezier(.2,1.25,.4,1) both;
+}
+body[data-sec="detalles"] section.on{
+  animation:entrarSubidaFirme .42s cubic-bezier(.2,1.25,.4,1) both;
+}
+body[data-sec="sorpresas"] section.on{
+  animation:entrarExplosionSuave .48s cubic-bezier(.2,1.5,.35,1) both;
+}
+body[data-sec="sabado19"] section.on{
+  animation:entrarZoomRebote .45s cubic-bezier(.2,1.4,.35,1) both;
+}
+body[data-sec="pregunta"] section.on{
+  animation:entrarLatidoSeccion .5s cubic-bezier(.2,1.45,.35,1) both;
+}
+
+@keyframes entrarCaidaSuave{
+  from{opacity:0;transform:translate3d(0,-22px,0) scale(.96)}
   to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes entrarDesplazDer{
+  from{opacity:0;transform:translate3d(42px,0,0) skewX(-3deg)}
+  to{opacity:1;transform:translate3d(0,0,0) skewX(0)}
+}
+@keyframes entrarDesplazIzq{
+  from{opacity:0;transform:translate3d(-42px,0,0) skewX(3deg)}
+  to{opacity:1;transform:translate3d(0,0,0) skewX(0)}
+}
+@keyframes entrarZoomRebote{
+  from{opacity:0;transform:scale(.86) translate3d(0,16px,0)}
+  65%{opacity:1;transform:scale(1.03) translate3d(0,-2px,0)}
+  to{opacity:1;transform:scale(1) translate3d(0,0,0)}
+}
+@keyframes entrarGiroSuave{
+  from{opacity:0;transform:rotate(-4deg) scale(.92)}
+  to{opacity:1;transform:rotate(0deg) scale(1)}
+}
+@keyframes entrarSubidaFirme{
+  from{opacity:0;transform:translate3d(0,30px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes entrarExplosionSuave{
+  from{opacity:0;transform:scale(.78) rotate(3deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes entrarLatidoSeccion{
+  from{opacity:0;transform:scale(.82)}
+  60%{opacity:1;transform:scale(1.05)}
+  to{opacity:1;transform:scale(1)}
 }
 
 .hoja{
@@ -582,7 +649,7 @@ h2.sec-titulo{
   .hito-fecha{grid-column:1 / -1}
 }
 
-/* Razones con filtros por faceta, buscador y lista de 65+ razones */
+/* Razones infinitas sin parar */
 .filtros-razones{
   display:flex;
   gap:6px;
@@ -617,7 +684,7 @@ h2.sec-titulo{
   animation:pulsoTarjeta .28s ease;
 }
 @keyframes pulsoTarjeta{
-  from{transform:scale(.98);opacity:.7}
+  from{transform:scale(.97);opacity:.7}
   to{transform:scale(1);opacity:1}
 }
 .razon-meta-fila{
@@ -891,6 +958,75 @@ h2.sec-titulo{
   color:var(--ink);
 }
 
+/* Pestaña de sorpresas inesperadas */
+.sorpresas-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  margin-bottom:18px;
+}
+.sorpresa-card{
+  background:#ffffff;
+  border:1px solid var(--rule);
+  border-radius:20px;
+  padding:18px 16px;
+  box-shadow:0 8px 20px var(--rose-soft);
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.sorpresa-card:hover{
+  transform:translate3d(0,-3px,0);
+  box-shadow:0 12px 26px var(--glow);
+}
+.sorpresa-tag{
+  display:inline-block;
+  font-size:.7rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--rose);
+  background:var(--rose-soft);
+  padding:3px 10px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.sorpresa-card b{
+  display:block;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.25rem;
+  color:var(--ink);
+  margin-bottom:5px;
+}
+.sorpresa-card span{
+  display:block;
+  font-size:.94rem;
+  color:var(--ink-soft);
+  line-height:1.5;
+}
+.cofre-interactivo{
+  background:linear-gradient(135deg, rgba(255,255,255,.96), var(--rose-soft));
+  border:1.5px solid var(--rose);
+  border-radius:22px;
+  padding:20px 18px;
+  text-align:center;
+  box-shadow:0 10px 24px var(--glow);
+}
+.cofre-titulo{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:700;
+  font-size:1.35rem;
+  color:var(--rose);
+  margin-bottom:8px;
+}
+.cofre-texto{
+  font-size:.96rem;
+  color:var(--ink);
+  line-height:1.55;
+  margin-bottom:14px;
+  min-height:48px;
+}
+
 /* Propuestas */
 .propuesta-card{
   background:var(--card-bg);
@@ -1158,9 +1294,9 @@ h2.sec-titulo{
   <div id="portada">
     <div class="portada-marco">
       <div class="kicker">Una nota personal para ti</div>
-      <h1>Hola, <em class="nombre">Caricia</em></h1>
+      <h1>Hola <em class="nombre">Caricia</em></h1>
       <p class="portada-bajada">
-        Me costó bastante poner esto en palabras sin sonar raro ni forzado. No somos enamorados todavía, pero me gustaría pedirte que seas mi enamorada y mostrarte, con toda sinceridad, lo que me haces sentir.
+        Me costó bastante poner esto en palabras sin sonar raro ni forzado No somos enamorados todavía pero me gustaría pedirte que seas mi enamorada y mostrarte con toda sinceridad lo que me haces sentir
       </p>
       <button class="btn-entrar" id="btn-entrar">Leer lo que escribí →</button>
     </div>
@@ -1182,6 +1318,7 @@ h2.sec-titulo{
       <button data-go="fotos">Recuerdos</button>
       <button data-go="tiempo">Tiempo</button>
       <button data-go="detalles">Lo que cuido</button>
+      <button data-go="sorpresas">Sorpresas</button>
       <button data-go="sabado19">Sábado 19</button>
       <button data-go="pregunta">Enamorada</button>
     </nav>
@@ -1208,41 +1345,41 @@ h2.sec-titulo{
           </div>
 
           <p class="video-ayuda" id="video-ayuda">
-            Toca reproducir para cargarlo aquí o usa <strong>Abrir video completo</strong> para verlo a pantalla completa o en YouTube si tu navegador bloquea reproductores incrustados.
+            Toca reproducir para cargarlo aquí o usa <strong>Abrir video completo</strong> para verlo a pantalla completa o en YouTube si tu navegador bloquea reproductores incrustados
           </p>
         </div>
 
         <div class="carta-texto">
-          <p>Perdón si mando esto tarde o de madrugada, pero de verdad me toma tiempo escribir algo así. No porque quiera que suene poético o perfecto —bueno, un poco sí, jeje—, sino porque cuando estoy contigo o pienso en ti a veces se me mezcla todo y no sé bien cómo poner en palabras lo que siento. Y aun así quería escribirte después de que me contaste tus miedos, porque no quiero prometerte nada que no sea real: me gustas, y poco a poco me gustas más.</p>
+          <p>Perdón si mando esto tarde o de madrugada pero de verdad me toma tiempo escribir algo así No porque quiera que suene poético o perfecto bueno un poco sí jeje sino porque cuando estoy contigo o pienso en ti a veces se me mezcla todo y no sé bien cómo poner en palabras lo que siento Y aun así quería escribirte después de que me contaste tus miedos porque no quiero prometerte nada que no sea real me gustas y poco a poco me gustas más</p>
 
-          <p>Me preguntaste por qué me gustas, y la verdad es que hay mil cosas, pero a veces no hace falta andar haciendo una lista ni enumerando nada. Cuando algo se siente de verdad, uno simplemente lo sabe, sin darle mil vueltas ni forzarlo. Contigo me pasa exactamente eso: no tengo que andar pensando tanto ni buscando frases rebuscadas, porque no es algo que se vaya armando de a poco. Es instantáneo; se siente en la piel, en el estómago, en las manos, en todo el cuerpo, como un río que pasa y te llena sin pedir permiso.</p>
+          <p>Me preguntaste por qué me gustas y la verdad es que hay mil cosas pero a veces no hace falta andar haciendo una lista ni enumerando nada Cuando algo se siente de verdad uno simplemente lo sabe sin darle mil vueltas ni forzarlo Contigo me pasa exactamente eso no tengo que andar pensando tanto ni buscando frases rebuscadas porque no es algo que se vaya armando de a poco Es instantáneo se siente en la piel en el estómago en las manos en todo el cuerpo como un río que pasa y te llena sin pedir permiso</p>
 
-          <div class="cita-destacada">Si tienes que pensarlo, es que no lo has sentido</div>
+          <div class="cita-destacada">Si tienes que pensarlo es que no lo has sentido</div>
 
-          <p>Viendo el video y pensando en todo esto, me di cuenta de que, aunque parezca loco por el tiempo que llevamos hablando, eres como esa palabra en alemán —<em>Lebenslanger Schicksalsschatz</em>, algo así como un tesoro eterno del destino—. No es una casualidad pasajera ni un capricho del momento; es una certeza tranquila que se queda.</p>
+          <p>Viendo el video y pensando en todo esto me di cuenta de que aunque parezca loco por el tiempo que llevamos hablando eres como esa palabra en alemán <em>Lebenslanger Schicksalsschatz</em> algo así como un tesoro eterno del destino No es una casualidad pasajera ni un capricho del momento es una certeza tranquila que se queda</p>
 
-          <p>Al principio yo quería parecer alguien más serio o más maduro, pero divertido, para no quedar mal. Al final no tuve que fingir nada: solo ser yo y verte ser tú. Eres tan dulce, tan sensible y tienes tantas cosas bonitas que no termino de explicarlas. Cuando estás cerca, todo se vuelve más suave.</p>
+          <p>Al principio yo quería parecer alguien más serio o más maduro pero divertido para no quedar mal Al final no tuve que fingir nada solo ser yo y verte ser tú Eres tan dulce tan sensible y tienes tantas cosas bonitas que no termino de explicarlas Cuando estás cerca todo se vuelve más suave</p>
 
-          <p>Me preguntaste qué pasaría si con el tiempo me canso, y te lo digo de frente: eso no va a pasar. Estoy tan seguro de lo que siento que de verdad sería capaz de gritarlo si hiciera falta, empezando por mis compañeros de trabajo si se diera el caso. Me encanta hablar contigo, te lo he dicho y te lo voy a repetir las veces que sean necesarias.</p>
+          <p>Me preguntaste qué pasaría si con el tiempo me canso y te lo digo de frente eso no va a pasar Estoy tan seguro de lo que siento que de verdad sería capaz de gritarlo si hiciera falta empezando por mis compañeros de trabajo si se diera el caso Me encanta hablar contigo te lo he dicho y te lo voy a repetir las veces que sean necesarias</p>
 
           <div class="cita-destacada">Me gustas y poco a poco me gustas más</div>
 
-          <p>Todavía no se me olvida la madrugada en que nos dimos nuestro primer beso. Honestamente no podía creerlo y a veces sigo sin creerlo. Me pregunto si tú también sientes algo parecido o si a ti también se te quedó marcado de alguna manera. Cada vez que sé que nos vamos a ver me pongo nervioso, no sé bien cómo esperarte, y me gusta ese nervio porque significa que me importas de verdad.</p>
+          <p>Todavía no se me olvida la madrugada en que nos dimos nuestro primer beso Honestamente no podía creerlo y a veces sigo sin creerlo Me pregunto si tú también sientes algo parecido o si a ti también se te quedó marcado de alguna manera Cada vez que sé que nos vamos a ver me pongo nervioso no sé bien cómo esperarte y me gusta ese nervio porque significa que me importas de verdad</p>
 
-          <p>Sé que tal vez no te guste hablar mucho de estos temas, o que puedas pensar que al principio todos dicen cosas bonitas y luego cambian. Entiendo esa desconfianza, pero yo no soy así y te lo voy a demostrar con hechos, no solo con palabras. Hablemos de lo que sea, o si quieres que baile en medio de una plaza o cante donde sea, créeme que soy capaz. Hagamos locuras, cosas inesperadas; no por presumir ni por probar nada, sino porque me nace hacerlas cuando se trata de ti. Déjame mostrarte hasta dónde puedo llegar y cómo puedo mejorar cada día.</p>
+          <p>Sé que tal vez no te guste hablar mucho de estos temas o que puedas pensar que al principio todos dicen cosas bonitas y luego cambian Entiendo esa desconfianza pero yo no soy así y te lo voy a demostrar con hechos no solo con palabras Hablemos de lo que sea o si quieres que baile en medio de una plaza o cante donde sea créeme que soy capaz Hagamos locuras cosas inesperadas no por presumir ni por probar nada sino porque me nace hacerlas cuando se trata de ti Déjame mostrarte hasta dónde puedo llegar y cómo puedo mejorar cada día</p>
 
-          <p>No sé si hoy sientas algo más que gusto por mí, y está bien; no te apuro. Como te dije, no me voy a rendir. Soy capaz de correr hacia donde sea por ti si hace falta. Y si en algún momento me gustó tanto pensar en esa historia de cómo se conocen las personas que importan, es porque contigo siento que cada tropiezo del pasado me trajo hasta este punto: verte, escucharte, reírme contigo y quererte bien.</p>
+          <p>No sé si hoy sientas algo más que gusto por mí y está bien no te apuro Como te dije no me voy a rendir Soy capaz de correr hacia donde sea por ti si hace falta Y si en algún momento me gustó tanto pensar en esa historia de cómo se conocen las personas que importan es porque contigo siento que cada tropiezo del pasado me trajo hasta este punto verte escucharte reírme contigo y quererte bien</p>
 
           <div class="cita-destacada">Siempre te elegiré</div>
 
-          <p>No te pido que te alejes de nadie ni que dejes de ser tú: ten tus amigos, cuéntame tus historias, sé libre. Solo quiero ser esa persona a la que eliges, así como yo siempre te voy a elegir. Quiero abrazarte cuando lo necesites y cuando no también, recordarte que eres hermosa por fuera y por dentro, y que me gusta todo de ti, incluso las partes que tú creas que son tus defectos.</p>
+          <p>No te pido que te alejes de nadie ni que dejes de ser tú ten tus amigos cuéntame tus historias sé libre Solo quiero ser esa persona a la que eliges así como yo siempre te voy a elegir Quiero abrazarte cuando lo necesites y cuando no también recordarte que eres hermosa por fuera y por dentro y que me gusta todo de ti incluso las partes que tú creas que son tus defectos</p>
 
-          <p>No recuerdo exactamente la primera vez que entraste a mi trabajo, te mentiría si dijera que sí. Pero en algún momento te volviste el motivo de esperar a que llegaras y de hacer mis noches mejores. Nunca voy a olvidar ese martes 29 de septiembre a las 9 de la noche, ni nuestra primera salida, ni nuestro primer beso.</p>
+          <p>No recuerdo exactamente la primera vez que entraste a mi trabajo te mentiría si dijera que sí Pero en algún momento te volviste el motivo de esperar a que llegaras y de hacer mis noches mejores Nunca voy a olvidar ese martes 29 de septiembre a las 9 de la noche ni nuestra primera salida ni nuestro primer beso</p>
 
-          <p>Si algún día dudas de lo que vales o de lo que significas para mí, ojalá vuelvas aquí y recuerdes esto: tienes un lugar muy especial en mi vida y en mis pensamientos de todos los días. Apuesto por ti y estoy dispuesto a quedarme aquí para ti.</p>
+          <p>Si algún día dudas de lo que vales o de lo que significas para mí ojalá vuelvas aquí y recuerdes esto tienes un lugar muy especial en mi vida y en mis pensamientos de todos los días Apuesto por ti y estoy dispuesto a quedarme aquí para ti</p>
 
           <div class="despedida">
-            <span class="saludo">Que descanses bien, linda noche</span>
+            <span class="saludo">Que descanses bien linda noche</span>
             <span class="firma">— Erick</span>
           </div>
         </div>
@@ -1252,7 +1389,7 @@ h2.sec-titulo{
     <section id="historia">
       <div class="hoja">
         <h2 class="sec-titulo">Lo que hemos vivido</h2>
-        <p class="sec-sub">Momentos que se quedaron guardados paso a paso mientras nos íbamos conociendo.</p>
+        <p class="sec-sub">Momentos que se quedaron guardados paso a paso mientras nos íbamos conociendo</p>
         <div class="cronologia">
           <div class="hito">
             <div class="hito-fecha">29/09 · 9 p. m.</div>
@@ -1368,7 +1505,7 @@ h2.sec-titulo{
     <section id="razones">
       <div class="hoja">
         <h2 class="sec-titulo">Lo que me encanta de ti</h2>
-        <p class="sec-sub">Todas tus facetas me fascinan: lo tierna lo atrevida lo divertida lo directa que eres y cómo te esfuerzas en todo.</p>
+        <p class="sec-sub">Cada vez que sigo tocando nunca paran de aparecer más razones porque contigo siempre descubro algo que me gusta más</p>
 
         <div class="filtros-razones" id="filtros-razones">
           <button class="filtro-btn on" data-faceta="Todas">Todas</button>
@@ -1382,7 +1519,7 @@ h2.sec-titulo{
 
         <div class="razon-destacada-card" id="razon-card">
           <div class="razon-meta-fila">
-            <span class="razon-numero" id="razon-indice">Razón 1 de 65</span>
+            <span class="razon-numero" id="razon-indice">Razón #1 · Sin fin</span>
             <span class="razon-faceta-tag" id="razon-faceta">Tierna</span>
           </div>
           <div class="razon-frase" id="razon-titulo">Tu dulzura sin filtro</div>
@@ -1390,11 +1527,11 @@ h2.sec-titulo{
         </div>
 
         <div class="razones-controles">
-          <button class="btn-si" id="btn-otra-razon">Ver otra razón más</button>
+          <button class="btn-si" id="btn-otra-razon">Sacar otra razón más ∞</button>
           <input type="search" class="buscador-razon" id="buscador-razon" placeholder="Buscar por palabra o faceta...">
         </div>
 
-        <div class="contador-filtrados" id="contador-filtrados">Mostrando 65 razones</div>
+        <div class="contador-filtrados" id="contador-filtrados">Razones generadas sin parar · Toca sacar otra razón más</div>
         <div class="razones-lista" id="razones-lista"></div>
       </div>
     </section>
@@ -1403,7 +1540,7 @@ h2.sec-titulo{
       <div class="hoja">
         <h2 class="sec-titulo">Nuestros momentos</h2>
         <div class="aviso-recuerdo">No tengo fotos de esos días pero sí están en mi mente y en mi corazón</div>
-        <p class="sec-sub">Toca cualquier tarjeta para ampliarla.</p>
+        <p class="sec-sub">Toca cualquier tarjeta para ampliarla</p>
         <div class="rejilla-fotos" id="rejilla-fotos"></div>
       </div>
     </section>
@@ -1411,7 +1548,7 @@ h2.sec-titulo{
     <section id="tiempo">
       <div class="hoja">
         <h2 class="sec-titulo">El recorrido de este tiempo</h2>
-        <p class="sec-sub">No es solo un reloj avanzando es todo lo que ha cambiado desde el martes 29 de septiembre a las 9 de la noche.</p>
+        <p class="sec-sub">No es solo un reloj avanzando es todo lo que ha cambiado desde el martes 29 de septiembre a las 9 de la noche</p>
 
         <div class="hitos-tiempo">
           <div class="bloque-tiempo">
@@ -1438,15 +1575,15 @@ h2.sec-titulo{
         <div class="capitulos-tiempo">
           <div class="cap-item">
             <b>De esperar tus visitas a esperar cada salida</b>
-            <span>Pasaste de alegrarme las noches en el trabajo a convertirte en la persona que más ilusión me da ver.</span>
+            <span>Pasaste de alegrarme las noches en el trabajo a convertirte en la persona que más ilusión me da ver</span>
           </div>
           <div class="cap-item">
             <b>Del 29 de septiembre al 3 de noviembre</b>
-            <span>Entre charlas largas cafés y risas llegó esa madrugada que todavía se siente increíble.</span>
+            <span>Entre charlas largas cafés y risas llegó esa madrugada que todavía se siente increíble</span>
           </div>
           <div class="cap-item">
             <b>Lo que viene si tú quieres</b>
-            <span>Dar el paso con calma con respeto y con ganas de que seas mi enamorada.</span>
+            <span>Dar el paso con calma con respeto y con ganas de que seas mi enamorada</span>
           </div>
         </div>
       </div>
@@ -1455,29 +1592,65 @@ h2.sec-titulo{
     <section id="detalles">
       <div class="hoja">
         <h2 class="sec-titulo">Lo que me gustaría cuidar</h2>
-        <p class="sec-sub">Aún no somos enamorados pero estas son las cosas que quiero ofrecerte con sinceridad desde hoy.</p>
+        <p class="sec-sub">Aún no somos enamorados pero estas son las cosas que quiero ofrecerte con sinceridad desde hoy</p>
 
         <div class="lista-cuidados">
           <div class="cuidado-card">
             <b>Escucharte sin juicios ni apuros</b>
-            <span>Que puedas contarme tus miedos tus días buenos tus días pesados o tus historias con tus amistades sabiendo que te escucho de verdad.</span>
+            <span>Que puedas contarme tus miedos tus días buenos tus días pesados o tus historias con tus amistades sabiendo que te escucho de verdad</span>
           </div>
           <div class="cuidado-card">
             <b>Cuidar tu espacio y tu libertad</b>
-            <span>Que nunca te sientas presionada ni encerrada. Quiero ser alguien que suma tranquilidad y alegría no alguien que aprieta.</span>
+            <span>Que nunca te sientas presionada ni encerrada Quiero ser alguien que suma tranquilidad y alegría no alguien que aprieta</span>
           </div>
           <div class="cuidado-card">
             <b>Demostrar que no es solo al inicio</b>
-            <span>Que veas con hechos que sigo estando ahí, mejorando cada día y disfrutando hacer cosas por ti sin que sea una carga.</span>
+            <span>Que veas con hechos que sigo estando ahí mejorando cada día y disfrutando hacer cosas por ti sin que sea una carga</span>
           </div>
           <div class="cuidado-card">
             <b>Ir paso a paso a nuestro ritmo</b>
-            <span>Construir esto con calma disfrutando cada salida y cada conversación sin forzar nada.</span>
+            <span>Construir esto con calma disfrutando cada salida y cada conversación sin forzar nada</span>
           </div>
         </div>
 
         <div class="nota-sello-extra">
-          Si te sirve de algo saberlo: no vengo a prometerte cuentos imposibles sino constancia cariño real y ganas de hacer las cosas bien contigo.
+          Si te sirve de algo saberlo no vengo a prometerte cuentos imposibles sino constancia cariño real y ganas de hacer las cosas bien contigo
+        </div>
+      </div>
+    </section>
+
+    <section id="sorpresas">
+      <div class="hoja">
+        <h2 class="sec-titulo">Cosas que se me ocurrieron para sorprenderte</h2>
+        <p class="sec-sub">Pensé en detalles inesperados y distintos para que veas lo mucho que me nace hacer cosas bonitas contigo</p>
+
+        <div class="sorpresas-grid">
+          <div class="sorpresa-card">
+            <span class="sorpresa-tag">Locura sana</span>
+            <b>El reto de la plaza o la canción</b>
+            <span>Si un día te da risa o ganas de verme hacerlo de verdad me animo a bailar en medio de una plaza o cantarte sin vergüenza</span>
+          </div>
+          <div class="sorpresa-card">
+            <span class="sorpresa-tag">Detalle de madrugada</span>
+            <b>Un mensaje o nota cuando menos lo esperes</b>
+            <span>Que abras el teléfono después de un día pesado de trabajo y estudio y encuentres algo que te saque una sonrisa sin que sea un cumpleaños ni fecha especial</span>
+          </div>
+          <div class="sorpresa-card">
+            <span class="sorpresa-tag">Plan improvisado</span>
+            <b>Salida de antojo sin planear tanto</b>
+            <span>Decir un día vamos por algo rico o a caminar un rato y que salga uno de esos momentos que se quedan guardados solos</span>
+          </div>
+          <div class="sorpresa-card">
+            <span class="sorpresa-tag">Cómplice</span>
+            <b>Nuestra propia clave de bromas</b>
+            <span>Tener chistes internos miradas cómplices y comentarios que solo tú y yo entendemos en medio de cualquier charla</span>
+          </div>
+        </div>
+
+        <div class="cofre-interactivo">
+          <div class="cofre-titulo">Ruleta de ideas inesperadas</div>
+          <div class="cofre-texto" id="cofre-resultado">Toca el botón para descubrir una idea sorpresa que me nace hacer contigo</div>
+          <button class="btn-si" id="btn-cofre">Abrir otra sorpresa</button>
         </div>
       </div>
     </section>
@@ -1487,7 +1660,7 @@ h2.sec-titulo{
         <div class="q">
           <span class="etiqueta-propuesta">Sábado 19 de diciembre</span>
           <h2 id="titulo-sabado">¿Me regalas todo este sábado 19 para estar solo contigo?</h2>
-          <p class="sub-propuesta" id="cuenta-sabado">Quiero pasar el día completo a tu lado sin prisas y cuidando cada detalle.</p>
+          <p class="sub-propuesta" id="cuenta-sabado">Quiero pasar el día completo a tu lado sin prisas y cuidando cada detalle</p>
 
           <div class="plan-grid">
             <div class="plan-item">
@@ -1518,7 +1691,7 @@ h2.sec-titulo{
         <div class="respuesta-si">
           <span class="marca-celebracion">Plan confirmado</span>
           <h3>¡Qué alegría me da!</h3>
-          <p>Ya tengo ganas de que llegue ese sábado 19 de diciembre para pasar todo el día contigo y cuidarte en cada detalle.</p>
+          <p>Ya tengo ganas de que llegue ese sábado 19 de diciembre para pasar todo el día contigo y cuidarte en cada detalle</p>
           <button class="btn-reiniciar" data-reset>Volver a ver la pregunta</button>
         </div>
       </div>
@@ -1529,7 +1702,7 @@ h2.sec-titulo{
         <div class="q">
           <span class="etiqueta-propuesta">De corazón a corazón</span>
           <h2>¿Quieres ser mi enamorada?</h2>
-          <p class="sub-propuesta">Aún no somos novios pero me encantaría dar ese paso contigo sin presiones y con todo lo que siento.</p>
+          <p class="sub-propuesta">Aún no somos novios pero me encantaría dar ese paso contigo sin presiones y con todo lo que siento</p>
 
           <div class="aviso-escape"></div>
           <div class="zona-botones">
@@ -1541,7 +1714,7 @@ h2.sec-titulo{
         <div class="respuesta-si">
           <span class="marca-celebracion">¡Dijiste que sí!</span>
           <h3>¡Me hiciste inmensamente feliz!</h3>
-          <p>Gracias por dar este paso conmigo. Te elijo hoy mañana y siempre con toda la sinceridad que puedo darte.</p>
+          <p>Gracias por dar este paso conmigo Te elijo hoy mañana y siempre con toda la sinceridad que puedo darte</p>
           <button class="btn-reiniciar" data-reset>Volver a ver la pregunta</button>
         </div>
       </div>
@@ -1571,8 +1744,8 @@ const FRASES_CORTAS = [
   "Contigo todo es más bonito y más real"
 ];
 
-/* 65 razones organizadas por facetas: Tierna, Atrevida, Divertida, Directa, Esfuerzo y Lo que quiero */
-const RAZONES = [
+/* Base rica de razones por faceta que se combina para que nunca dejen de aparecer nuevas razones */
+const RAZONES_BASE = [
   /* Tierna */
   ["Tu dulzura sin filtro", "Hablas con una ternura que me desarma y me hace sentir en paz", "Tierna"],
   ["Cómo me pones nervioso", "Saber que te voy a ver me acelera el corazón de la forma más bonita", "Tierna"],
@@ -1586,7 +1759,7 @@ const RAZONES = [
   ["Ese primer beso que no olvido", "Esa madrugada quedó marcada en mí de una manera que todavía me sorprende", "Tierna"],
   ["Lo bonito de verte ser tú", "No tienes que actuar ni aparentar nada y así tal cual me encantas", "Tierna"],
 
-  /* Atrevida (lado picaresco / pervertidito / cómplice) */
+  /* Atrevida */
   ["Tu lado pervertidito", "Que pases de lo más tierna a tirar comentarios picarescos me toma desprevenido y me encanta", "Atrevida"],
   ["El contraste de tus facetas", "Tener esa mezcla entre dulzura y picardía hace que contigo nunca haya monotonía", "Atrevida"],
   ["Cómo sueltas indirectas con chispa", "Cuando dices algo con doble sentido y mantienes la calma me haces reír y ponerme atento", "Atrevida"],
@@ -1625,7 +1798,7 @@ const RAZONES = [
   ["El respeto con el que hablas", "Incluso cuando eres directa mantienes tu forma de ser", "Directa"],
   ["Que me hablas sin máscaras", "Estar contigo no se siente como un juego de apariencias", "Directa"],
 
-  /* Esfuerzo (trabajo duro, estudio y dedicación) */
+  /* Esfuerzo */
   ["Lo mucho que trabajas", "Ver que te esfuerzas en tu trabajo me genera un respeto enorme", "Esfuerzo"],
   ["Tu disciplina para estudiar", "Sacar tiempo y energía para estudiar dice mucho de lo que quieres lograr", "Esfuerzo"],
   ["Cómo te esfuerzas cada día", "No te quedas esperando que las cosas caigan del cielo sino que le metes ganas", "Esfuerzo"],
@@ -1638,7 +1811,7 @@ const RAZONES = [
   ["Tu constancia silenciosa", "No necesitas presumir tu esfuerzo para que se note que eres luchadora", "Esfuerzo"],
   ["Que me inspiras a ser mejor", "Ver tu esfuerzo me da ganas de demostrar con hechos hasta dónde puedo llegar", "Esfuerzo"],
 
-  /* Lo que quiero contigo */
+  /* Lo que quiero */
   ["Que seas mi enamorada", "Quiero dar el paso contigo con calma con cariño y sin presiones", "Lo que quiero"],
   ["Pasar todo el sábado 19 contigo", "Quiero un día entero sin reloj para estar solo contigo y cuidarte", "Lo que quiero"],
   ["Elegirnos todos los días", "Yo siempre te elegiré y quiero ser esa persona a la que tú eliges", "Lo que quiero"],
@@ -1649,6 +1822,22 @@ const RAZONES = [
   ["Estar en los días buenos y difíciles", "Quiero acompañarte no solo cuando todo es fácil sino también cuando pesa", "Lo que quiero"],
   ["Seguir sumando salidas y risas", "Desde la primera pizza hasta todo lo que está por venir contigo", "Lo que quiero"],
   ["Que sepas lo mucho que vales", "Quiero recordarte siempre lo valiosa que eres por fuera y por dentro", "Lo que quiero"]
+];
+
+const MATICES_EXTRA = [
+  "Y cada vez que lo pienso me sigue gustando más",
+  "Es de esas cosas tuyas que no pasan desapercibidas",
+  "Cuando lo noto confirma aún más lo mucho que me atraes",
+  "Me hace querer cuidarte y estar más presente para ti",
+  "Hace que cualquier rato a tu lado valga doble"
+];
+
+const SORPRESAS_COFRE = [
+  "Sorpresa 1: Caer de improviso con un detalle rico o una nota en un día normal solo para verte sonreír",
+  "Sorpresa 2: Cumplir lo de bailar en medio de una plaza o cantarte si tú me das luz verde",
+  "Sorpresa 3: Armar un plan sin horario el sábado 19 donde el único objetivo sea disfrutar el rato",
+  "Sorpresa 4: Mandarte una nota de voz o mensaje de madrugada diciéndote todo lo que no cupo en el día",
+  "Sorpresa 5: Inventar un plan de comida o café en un lugar nuevo que no hayamos visitado juntos"
 ];
 
 const BURLAS_NO = [
@@ -1728,7 +1917,7 @@ function montarIframeVideo(){
 function reproducirVideo(){
   if(location.protocol === "file:"){
     window.open(YT_URL, "_blank", "noopener,noreferrer");
-    videoAyuda.textContent = "Como abriste el archivo local desde el teléfono o PC, se abrió directo en YouTube para evitar bloqueos de reproducción.";
+    videoAyuda.textContent = "Como abriste el archivo local desde el teléfono o PC se abrió directo en YouTube para evitar bloqueos de reproducción";
     return;
   }
   montarIframeVideo();
@@ -1779,10 +1968,11 @@ navBtns.forEach(btn => {
   });
 });
 
-/* Razones con filtros por faceta y búsqueda */
+/* Razones infinitas sin parar */
 let facetaActiva = "Todas";
 let textoBusqueda = "";
-let razonSeleccionadaGlobal = 0;
+let contadorSacadas = 1;
+let historialRazones = [];
 
 const razonCardEl = document.getElementById("razon-card");
 const razonIndiceEl = document.getElementById("razon-indice");
@@ -1794,59 +1984,82 @@ const contadorFiltradosEl = document.getElementById("contador-filtrados");
 const buscadorRazonEl = document.getElementById("buscador-razon");
 const filtroBtns = [...document.querySelectorAll(".filtro-btn")];
 
-function obtenerRazonesFiltradas(){
+function poolPorFiltro(){
   const q = textoBusqueda.trim().toLowerCase();
-  return RAZONES
-    .map((item, globalIdx) => ({ item, globalIdx }))
-    .filter(({ item: [tit, det, fac] }) => {
-      const okFaceta = facetaActiva === "Todas" || fac === facetaActiva;
-      const okTexto = !q || tit.toLowerCase().includes(q) || det.toLowerCase().includes(q) || fac.toLowerCase().includes(q);
-      return okFaceta && okTexto;
-    });
+  const base = RAZONES_BASE.filter(([, , fac]) => facetaActiva === "Todas" || fac === facetaActiva);
+  if(!q) return base.length ? base : RAZONES_BASE;
+  const filtradas = base.filter(([tit, det, fac]) =>
+    tit.toLowerCase().includes(q) || det.toLowerCase().includes(q) || fac.toLowerCase().includes(q)
+  );
+  if(filtradas.length) return filtradas;
+  const globalMatch = RAZONES_BASE.filter(([tit, det, fac]) =>
+    tit.toLowerCase().includes(q) || det.toLowerCase().includes(q) || fac.toLowerCase().includes(q)
+  );
+  return globalMatch.length ? globalMatch : base;
 }
 
-function mostrarRazonGlobal(globalIdx){
-  razonSeleccionadaGlobal = ((globalIdx % RAZONES.length) + RAZONES.length) % RAZONES.length;
-  const [tit, det, fac] = RAZONES[razonSeleccionadaGlobal];
-  razonIndiceEl.textContent = `Razón ${razonSeleccionadaGlobal + 1} de ${RAZONES.length}`;
-  razonFacetaEl.textContent = fac;
-  razonTituloEl.textContent = tit;
-  razonTextoEl.textContent = det;
+function generarNuevaRazon(){
+  const pool = poolPorFiltro();
+  const idxBase = Math.floor(Math.random() * pool.length);
+  const [titBase, detBase, fac] = pool[idxBase];
+
+  let titulo = titBase;
+  let detalle = detBase;
+
+  if(contadorSacadas > RAZONES_BASE.length){
+    const vuelta = Math.floor((contadorSacadas - 1) / RAZONES_BASE.length);
+    const matiz = MATICES_EXTRA[(contadorSacadas + idxBase) % MATICES_EXTRA.length];
+    titulo = `${titBase} · parte ${vuelta + 1}`;
+    detalle = `${detBase} ${matiz}`;
+  }
+
+  const entrada = {
+    nro: contadorSacadas,
+    titulo,
+    detalle,
+    faceta: fac
+  };
+  contadorSacadas++;
+
+  historialRazones.unshift(entrada);
+  if(historialRazones.length > 90) historialRazones.pop();
+
+  renderizarRazonPrincipal(entrada);
+  renderizarHistorialRazones();
+}
+
+function renderizarRazonPrincipal(entrada){
+  razonIndiceEl.textContent = `Razón #${entrada.nro} · Sigue creciendo`;
+  razonFacetaEl.textContent = entrada.faceta;
+  razonTituloEl.textContent = entrada.titulo;
+  razonTextoEl.textContent = entrada.detalle;
   razonCardEl.style.animation = "none";
   void razonCardEl.offsetWidth;
   razonCardEl.style.animation = "";
 
   [...razonesListaEl.children].forEach(el => {
-    el.classList.toggle("activa", Number(el.dataset.gidx) === razonSeleccionadaGlobal);
+    el.classList.toggle("activa", Number(el.dataset.nro) === entrada.nro);
   });
 }
 
-function renderizarListaRazones(){
-  const filtradas = obtenerRazonesFiltradas();
-  contadorFiltradosEl.textContent = filtradas.length === RAZONES.length
-    ? `Mostrando las ${RAZONES.length} razones`
-    : `Mostrando ${filtradas.length} de ${RAZONES.length} razones (${facetaActiva})`;
-
+function renderizarHistorialRazones(){
+  contadorFiltradosEl.textContent = `Has descubierto ${historialRazones.length} razones en esta sesión · Nunca paran de salir más`;
   razonesListaEl.innerHTML = "";
-  if(!filtradas.length){
-    razonesListaEl.innerHTML = `<div class="razon-fila">No encontré ninguna razón con ese filtro — prueba borrar o cambiar de pestaña de faceta</div>`;
-    return;
-  }
 
-  filtradas.forEach(({ item: [tit, , fac], globalIdx }) => {
+  historialRazones.forEach(item => {
     const fila = document.createElement("div");
-    fila.className = "razon-fila" + (globalIdx === razonSeleccionadaGlobal ? " activa" : "");
-    fila.dataset.gidx = String(globalIdx);
+    fila.className = "razon-fila" + (Number(razonIndiceEl.textContent.replace(/\D/g, "")) === item.nro ? " activa" : "");
+    fila.dataset.nro = String(item.nro);
 
     const spanTit = document.createElement("span");
-    spanTit.textContent = tit;
+    spanTit.textContent = `#${item.nro} ${item.titulo}`;
 
     const spanFac = document.createElement("span");
     spanFac.className = "razon-fila-faceta";
-    spanFac.textContent = fac;
+    spanFac.textContent = item.faceta;
 
     fila.append(spanTit, spanFac);
-    fila.addEventListener("click", () => mostrarRazonGlobal(globalIdx));
+    fila.addEventListener("click", () => renderizarRazonPrincipal(item));
     razonesListaEl.appendChild(fila);
   });
 }
@@ -1855,29 +2068,27 @@ filtroBtns.forEach(btn => {
   btn.addEventListener("click", () => {
     facetaActiva = btn.dataset.faceta;
     filtroBtns.forEach(b => b.classList.toggle("on", b === btn));
-    renderizarListaRazones();
-    const filtradas = obtenerRazonesFiltradas();
-    if(filtradas.length){
-      mostrarRazonGlobal(filtradas[0].globalIdx);
-    }
+    generarNuevaRazon();
   });
 });
 
 buscadorRazonEl.addEventListener("input", () => {
   textoBusqueda = buscadorRazonEl.value;
-  renderizarListaRazones();
+  generarNuevaRazon();
 });
 
-document.getElementById("btn-otra-razon").addEventListener("click", () => {
-  const filtradas = obtenerRazonesFiltradas();
-  if(!filtradas.length) return;
-  const posActual = filtradas.findIndex(x => x.globalIdx === razonSeleccionadaGlobal);
-  const siguiente = filtradas[(posActual + 1) % filtradas.length];
-  mostrarRazonGlobal(siguiente.globalIdx);
-});
+document.getElementById("btn-otra-razon").addEventListener("click", generarNuevaRazon);
 
-renderizarListaRazones();
-mostrarRazonGlobal(0);
+generarNuevaRazon();
+
+/* Cofre de sorpresas */
+let idxSorpresa = 0;
+const cofreResultadoEl = document.getElementById("cofre-resultado");
+document.getElementById("btn-cofre").addEventListener("click", () => {
+  cofreResultadoEl.textContent = SORPRESAS_COFRE[idxSorpresa % SORPRESAS_COFRE.length];
+  idxSorpresa++;
+  dispararFlashPestana();
+});
 
 /* Fotos */
 const rejillaFotos = document.getElementById("rejilla-fotos");
@@ -1934,7 +2145,7 @@ function actualizarTiempo(){
   document.getElementById("t-dias").textContent = dias;
   document.getElementById("t-semanas").textContent = semanas;
   document.getElementById("reloj-exacto").innerHTML =
-    `Tiempo exacto transcurrido: <strong>${dias} días, ${horas} h, ${mins} min y ${segs} s</strong> desde el 29 de septiembre a las 9:00 p. m.`;
+    `Tiempo exacto transcurrido: <strong>${dias} días ${horas} h ${mins} min y ${segs} s</strong> desde el 29 de septiembre a las 9:00 p. m.`;
 
   const hoyCero = new Date();
   hoyCero.setHours(0,0,0,0);
@@ -1943,12 +2154,12 @@ function actualizarTiempo(){
 
   document.getElementById("t-faltan").textContent = faltan;
   document.getElementById("cuenta-sabado").textContent = faltan > 1
-    ? `Faltan ${faltan} días para ese sábado 19 de diciembre. Quiero pasar el día completo a tu lado sin prisas.`
+    ? `Faltan ${faltan} días para ese sábado 19 de diciembre Quiero pasar el día completo a tu lado sin prisas`
     : faltan === 1
-      ? "¡Mañana es sábado 19 de diciembre! Quiero pasar el día completo a tu lado."
+      ? "¡Mañana es sábado 19 de diciembre! Quiero pasar el día completo a tu lado"
       : faltan === 0
-        ? "¡Hoy es sábado 19 de diciembre! Un día entero para compartir juntos."
-        : "Un día pensado para estar contigo sin prisas.";
+        ? "¡Hoy es sábado 19 de diciembre! Un día entero para compartir juntos"
+        : "Un día pensado para estar contigo sin prisas";
 }
 actualizarTiempo();
 setInterval(actualizarTiempo, 1000);
