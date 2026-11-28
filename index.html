@@ -7,27 +7,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#fff4f7;
-  --paper-2:#ffe6d6;
-  --ink:#1b1218;
-  --ink-soft:#573d4c;
-  --rose:#e11d58;
-  --rose-soft:rgba(225,29,88,.14);
-  --brass:#d97706;
-  --rule:rgba(27,18,24,.15);
-  --card-bg:rgba(255,250,252,.88);
+  --paper:#faf2ff;
+  --paper-2:#efe2ff;
+  --ink:#1b1224;
+  --ink-soft:#543d68;
+  --rose:#9333ea;
+  --rose-soft:rgba(147,51,234,.15);
+  --brass:#c026d3;
+  --rule:rgba(27,18,36,.15);
+  --card-bg:rgba(253,249,255,.90);
   --serif:'Fraunces',Georgia,serif;
   --sans:'Plus Jakarta Sans',system-ui,sans-serif;
-  --glow:rgba(225,29,88,.24);
+  --glow:rgba(147,51,234,.28);
 }
 
-body[data-sec="historia"]{ --rose:#2563eb; --rose-soft:rgba(37,99,235,.14); --glow:rgba(37,99,235,.25); }
-body[data-sec="razones"]{ --rose:#db2777; --rose-soft:rgba(219,39,119,.14); --glow:rgba(219,39,119,.25); }
-body[data-sec="fotos"]{ --rose:#7c3aed; --rose-soft:rgba(124,58,237,.14); --glow:rgba(124,58,237,.25); }
-body[data-sec="tiempo"]{ --rose:#ea580c; --rose-soft:rgba(234,88,12,.14); --glow:rgba(234,88,12,.25); }
-body[data-sec="sabado19"]{ --rose:#e11d48; --rose-soft:rgba(225,29,72,.14); --glow:rgba(225,29,72,.25); }
-body[data-sec="pregunta"]{ --rose:#0d9488; --rose-soft:rgba(13,148,136,.15); --glow:rgba(13,148,136,.25); }
-body[data-sec="detalles"]{ --rose:#c026d3; --rose-soft:rgba(192,38,211,.14); --glow:rgba(192,38,211,.25); }
+body[data-sec="historia"]{ --rose:#7e22ce; --rose-soft:rgba(126,34,206,.15); --glow:rgba(126,34,206,.28); }
+body[data-sec="razones"]{ --rose:#a855f7; --rose-soft:rgba(168,85,247,.16); --glow:rgba(168,85,247,.30); }
+body[data-sec="fotos"]{ --rose:#6b21a8; --rose-soft:rgba(107,33,168,.16); --glow:rgba(107,33,168,.28); }
+body[data-sec="tiempo"]{ --rose:#9d174d; --rose-soft:rgba(157,23,77,.15); --glow:rgba(157,23,77,.26); }
+body[data-sec="sabado19"]{ --rose:#7c3aed; --rose-soft:rgba(124,58,237,.16); --glow:rgba(124,58,237,.30); }
+body[data-sec="pregunta"]{ --rose:#6d28d9; --rose-soft:rgba(109,40,217,.17); --glow:rgba(109,40,217,.32); }
+body[data-sec="detalles"]{ --rose:#c026d3; --rose-soft:rgba(192,38,211,.15); --glow:rgba(192,38,211,.28); }
 
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -35,12 +35,12 @@ body{
   font-family:var(--sans);
   color:var(--ink);
   background:
-    radial-gradient(circle at 10% 10%, rgba(255,77,136,.28), transparent 46%),
-    radial-gradient(circle at 90% 16%, rgba(251,146,60,.26), transparent 48%),
-    radial-gradient(circle at 50% 92%, rgba(168,85,247,.18), transparent 52%),
+    radial-gradient(circle at 12% 10%, rgba(192,132,252,.34), transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(232,121,249,.26), transparent 48%),
+    radial-gradient(circle at 50% 92%, rgba(139,92,246,.22), transparent 54%),
     linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
   min-height:100vh;
-  padding:max(14px,env(safe-area-inset-top)) 14px max(80px,env(safe-area-inset-bottom));
+  padding:max(14px,env(safe-area-inset-top)) 14px max(82px,env(safe-area-inset-bottom));
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
   transition:background .35s ease;
@@ -53,7 +53,7 @@ body{
   position:relative;
 }
 
-/* Portada vibrante para gama media */
+/* Portada vibrante lila */
 #portada{
   min-height:calc(100dvh - 48px);
   display:flex;
@@ -66,11 +66,11 @@ body{
   background:var(--card-bg);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.78);
   border-top:5px solid var(--rose);
   border-radius:26px;
   padding:30px 22px;
-  box-shadow:0 18px 42px rgba(27,18,24,.12), 0 0 28px var(--glow);
+  box-shadow:0 18px 42px rgba(27,18,36,.12), 0 0 30px var(--glow);
   animation:flotarMarco 4s ease-in-out infinite;
 }
 @keyframes flotarMarco{
@@ -113,7 +113,7 @@ body{
   border-radius:999px;
   border:0;
   cursor:pointer;
-  background:linear-gradient(135deg, var(--rose), #f43f5e);
+  background:linear-gradient(135deg, var(--rose), #c084fc);
   color:#ffffff;
   font:700 .98rem var(--sans);
   box-shadow:0 10px 24px var(--glow);
@@ -153,7 +153,7 @@ body{
 }
 .brand-title span{color:var(--rose)}
 .btn-volver-portada{
-  background:rgba(255,255,255,.8);
+  background:rgba(255,255,255,.85);
   border:1px solid var(--rule);
   border-radius:999px;
   padding:6px 13px;
@@ -179,7 +179,7 @@ nav button{
   flex:0 0 auto;
   font:600 .84rem var(--sans);
   color:var(--ink-soft);
-  background:rgba(255,255,255,.76);
+  background:rgba(255,255,255,.82);
   border:1px solid var(--rule);
   border-radius:999px;
   padding:8px 15px;
@@ -189,7 +189,7 @@ nav button{
 }
 nav button:hover{transform:translate3d(0,-1px,0)}
 nav button.on{
-  background:linear-gradient(135deg, var(--rose), #fb7185);
+  background:linear-gradient(135deg, var(--rose), #c084fc);
   color:#ffffff;
   border-color:transparent;
   font-weight:700;
@@ -207,11 +207,11 @@ section.on{
   background:var(--card-bg);
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.68);
+  border:1px solid rgba(255,255,255,.76);
   border-radius:24px;
   padding:24px 20px;
   margin-bottom:18px;
-  box-shadow:0 14px 32px rgba(27,18,24,.08), 0 0 22px var(--rose-soft);
+  box-shadow:0 14px 32px rgba(27,18,36,.08), 0 0 24px var(--rose-soft);
   transition:box-shadow .25s ease;
 }
 
@@ -237,7 +237,7 @@ h2.sec-titulo{
   padding:16px;
   background:#ffffff;
   margin-bottom:22px;
-  box-shadow:0 8px 22px rgba(27,18,24,.06);
+  box-shadow:0 8px 22px rgba(27,18,36,.06);
 }
 .video-top{
   display:flex;
@@ -276,7 +276,7 @@ h2.sec-titulo{
 }
 .btn-mini:hover{transform:translate3d(0,-1px,0)}
 .btn-mini.primario{
-  background:linear-gradient(135deg, var(--rose), #fb7185);
+  background:linear-gradient(135deg, var(--rose), #c084fc);
   color:#ffffff;
   border-color:transparent;
   box-shadow:0 6px 14px var(--glow);
@@ -287,7 +287,7 @@ h2.sec-titulo{
   aspect-ratio:16/9;
   border-radius:16px;
   overflow:hidden;
-  background:#181216;
+  background:#181224;
 }
 .video-poster{
   width:100%;
@@ -309,7 +309,7 @@ h2.sec-titulo{
 .video-play-overlay{
   position:relative;
   z-index:2;
-  background:rgba(27,18,24,.84);
+  background:rgba(27,18,36,.84);
   color:#ffffff;
   border:1px solid rgba(255,255,255,.32);
   padding:12px 22px;
@@ -343,7 +343,7 @@ h2.sec-titulo{
   margin:22px 0;
   padding:15px 18px;
   border-left:4px solid var(--rose);
-  background:linear-gradient(90deg, var(--rose-soft), rgba(255,255,255,.65));
+  background:linear-gradient(90deg, var(--rose-soft), rgba(255,255,255,.72));
   border-radius:0 14px 14px 0;
   font-family:var(--serif);
   font-style:italic;
@@ -401,12 +401,12 @@ h2.sec-titulo{
 }
 .hito:hover{
   transform:translate3d(0,-3px,0) scale(1.01);
-  box-shadow:0 10px 24px rgba(27,18,24,.1), 0 0 16px var(--rose-soft);
-  border-color:rgba(37,99,235,.38);
+  box-shadow:0 10px 24px rgba(27,18,36,.1), 0 0 18px var(--rose-soft);
+  border-color:rgba(147,51,234,.42);
 }
 .hito.especial{
-  background:linear-gradient(135deg, rgba(255,255,255,.95), var(--rose-soft));
-  border-color:rgba(37,99,235,.4);
+  background:linear-gradient(135deg, rgba(255,255,255,.96), var(--rose-soft));
+  border-color:rgba(147,51,234,.45);
   box-shadow:0 10px 24px var(--rose-soft);
 }
 .hito-fecha{
@@ -434,32 +434,32 @@ h2.sec-titulo{
   width:58px;
   height:58px;
   border-radius:16px;
-  background:linear-gradient(145deg, #ffffff, #dbeafe);
-  border:1px solid rgba(37,99,235,.22);
+  background:linear-gradient(145deg, #ffffff, #f3e8ff);
+  border:1px solid rgba(147,51,234,.28);
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  box-shadow:0 8px 18px rgba(37,99,235,.16);
+  box-shadow:0 8px 18px rgba(147,51,234,.18);
   overflow:visible;
 }
 .hito.especial .hito-badge-gif{
-  background:linear-gradient(145deg, #ffffff, #fbcfe8);
-  border-color:rgba(225,29,88,.3);
-  box-shadow:0 8px 20px rgba(225,29,88,.22);
+  background:linear-gradient(145deg, #ffffff, #e9d5ff);
+  border-color:rgba(126,34,206,.38);
+  box-shadow:0 8px 20px rgba(126,34,206,.24);
 }
 .hito-gif-tag{
   position:absolute;
   top:-7px;
   right:-6px;
-  background:linear-gradient(135deg, var(--rose), #38bdf8);
+  background:linear-gradient(135deg, var(--rose), #d946ef);
   color:#ffffff;
   font-size:.58rem;
   font-weight:800;
   letter-spacing:.06em;
   padding:2px 6px;
   border-radius:999px;
-  box-shadow:0 3px 8px rgba(27,18,24,.24);
+  box-shadow:0 3px 8px rgba(27,18,36,.24);
 }
 .anim-icono{
   font-size:1.6rem;
@@ -583,7 +583,7 @@ h2.sec-titulo{
   padding:8px;
   cursor:pointer;
   text-align:left;
-  box-shadow:0 6px 18px rgba(27,18,24,.06);
+  box-shadow:0 6px 18px rgba(27,18,36,.06);
   transition:transform .2s ease, box-shadow .2s ease;
   touch-action:manipulation;
 }
@@ -597,7 +597,7 @@ h2.sec-titulo{
   object-fit:cover;
   border-radius:12px;
   display:block;
-  background:#eadfd2;
+  background:#eadbf8;
 }
 .ficha-foto span{
   display:block;
@@ -651,7 +651,7 @@ h2.sec-titulo{
 .reloj-vivo-linea{
   padding:13px 16px;
   border-radius:14px;
-  background:rgba(255,255,255,.78);
+  background:rgba(255,255,255,.82);
   border:1px solid var(--rule);
   font-size:.92rem;
   color:var(--ink-soft);
@@ -726,11 +726,11 @@ h2.sec-titulo{
   background:var(--card-bg);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.78);
   border-radius:24px;
   padding:26px 20px;
   text-align:center;
-  box-shadow:0 14px 34px rgba(27,18,24,.1), 0 0 24px var(--glow);
+  box-shadow:0 14px 34px rgba(27,18,36,.1), 0 0 26px var(--glow);
 }
 .etiqueta-propuesta{
   display:inline-block;
@@ -807,7 +807,7 @@ h2.sec-titulo{
   min-height:76px;
 }
 .btn-si{
-  background:linear-gradient(135deg, var(--rose), #fb7185);
+  background:linear-gradient(135deg, var(--rose), #c084fc);
   color:#ffffff;
   border:0;
   border-radius:999px;
@@ -832,7 +832,7 @@ h2.sec-titulo{
 .btn-no.huyendo{
   position:fixed;
   z-index:90;
-  box-shadow:0 12px 26px rgba(27,18,24,.25);
+  box-shadow:0 12px 26px rgba(27,18,36,.25);
   transition:left .14s ease-out, top .14s ease-out;
   will-change:left,top;
 }
@@ -885,7 +885,7 @@ h2.sec-titulo{
   cursor:pointer;
 }
 
-/* Ondas y chispas animadas para gama media */
+/* Ondas y chispas animadas lila para gama media */
 .onda-toque{
   position:fixed;
   z-index:65;
@@ -931,7 +931,7 @@ h2.sec-titulo{
   position:fixed;
   inset:0;
   z-index:100;
-  background:rgba(22,15,20,.88);
+  background:rgba(22,14,30,.88);
   display:none;
   align-items:center;
   justify-content:center;
@@ -953,7 +953,7 @@ h2.sec-titulo{
   object-fit:contain;
   border-radius:14px;
   display:block;
-  background:#181216;
+  background:#181224;
 }
 .visor-pie{
   display:flex;
@@ -1161,7 +1161,7 @@ h2.sec-titulo{
             </div>
             <div class="hito-badge-gif" aria-hidden="true">
               <span class="hito-gif-tag">GIF</span>
-              <span class="anim-icono anim-latido">💗</span>
+              <span class="anim-icono anim-latido">💜</span>
             </div>
           </div>
 
@@ -1185,7 +1185,7 @@ h2.sec-titulo{
             </div>
             <div class="hito-badge-gif" aria-hidden="true">
               <span class="hito-gif-tag">GIF</span>
-              <span class="anim-icono anim-latido">🌹</span>
+              <span class="anim-icono anim-latido">🪻</span>
             </div>
           </div>
         </div>
@@ -1639,7 +1639,7 @@ document.addEventListener("pointerdown", e => {
   document.body.appendChild(onda);
   setTimeout(() => onda.remove(), 600);
 
-  const simbolos = ["✦", "💖", "✨", "🌸"];
+  const simbolos = ["✦", "💜", "✨", "🪻"];
   const chip = document.createElement("span");
   chip.className = "chispa-toque";
   chip.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
@@ -1653,7 +1653,7 @@ document.addEventListener("pointerdown", e => {
 
 /* Celebración al aceptar */
 function festejarVivo(){
-  const iconos = ["💖", "🌹", "✨", "💗", "🎉", "🌸"];
+  const iconos = ["💜", "🪻", "✨", "🔮", "🎉", "🌸"];
   for(let i = 0; i < 28; i++){
     const chip = document.createElement("div");
     chip.className = "chip-festejo";
